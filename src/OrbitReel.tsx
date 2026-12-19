@@ -79,6 +79,16 @@ export function OrbitReel(props: AvatarProps) {
   const { fps } = useVideoConfig();
   const index = Math.floor(frame / step);
   const turnFrames = Math.min(24, step);
+  // Start only once the next card has settled at twelve o'clock.
+  const sinceLock = index === 0 ? -1 : (frame % step) - turnFrames;
+  const zoomPhase = (delay: number, duration: number) =>
+    spring({
+      fps,
+      frame: Math.max(0, sinceLock - delay),
+      durationInFrames: duration,
+      config: { damping: 22, stiffness: 120, overshootClamping: true },
+    });
+  const avatarFocus = zoomPhase(0, 15) * (1 - zoomPhase(15, 24));
   const active = items[index];
   const progress =
     index === 0
@@ -278,11 +288,7 @@ export function OrbitReel(props: AvatarProps) {
           </div>
         );
       })}
-      <Avatar
-        {...props}
-        color={color}
-        sinceLock={index === 0 ? -1 : (frame % step) - turnFrames}
-      />
+      <Avatar {...props} color={color} focus={avatarFocus} />
       <div
         style={{
           position: "absolute",
