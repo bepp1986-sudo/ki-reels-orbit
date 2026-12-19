@@ -16,8 +16,6 @@ import {
   Orbit,
 } from "lucide-react";
 import episode from "./data/episode.json";
-import { Avatar } from "./Avatar";
-import type { AvatarProps } from "./Root";
 
 const { items } = episode;
 export const step = Math.round(episode.secondsPerItem * 30);
@@ -74,21 +72,11 @@ function Core({ color, frame }: { color: string; frame: number }) {
   );
 }
 
-export function OrbitReel(props: AvatarProps) {
+export function OrbitReel() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const index = Math.floor(frame / step);
   const turnFrames = Math.min(24, step);
-  // Start only once the next card has settled at twelve o'clock.
-  const sinceLock = index === 0 ? -1 : (frame % step) - turnFrames;
-  const zoomPhase = (delay: number, duration: number) =>
-    spring({
-      fps,
-      frame: Math.max(0, sinceLock - delay),
-      durationInFrames: duration,
-      config: { damping: 22, stiffness: 120, overshootClamping: true },
-    });
-  const avatarFocus = zoomPhase(0, 15) * (1 - zoomPhase(15, 24));
   const active = items[index];
   const progress =
     index === 0
@@ -288,13 +276,13 @@ export function OrbitReel(props: AvatarProps) {
           </div>
         );
       })}
-      <Avatar {...props} color={color} focus={avatarFocus} />
       <div
         style={{
-          position: "absolute",
-          bottom: 300,
-          right: 50,
-          width: 620,
+          ...center,
+          bottom: 380,
+          width: 880,
+          textAlign: "center",
+          textWrap: "balance",
           fontSize: 38,
           lineHeight: 1.55,
           letterSpacing: -0.9,
@@ -310,7 +298,7 @@ export function OrbitReel(props: AvatarProps) {
                 borderRadius: 10,
                 boxShadow: "0 0 21px " + active.color + "60",
                 color: "#090B10",
-                WebkitBoxDecorationBreak: "clone",
+                whiteSpace: "nowrap",
               }}
             >
               {part}

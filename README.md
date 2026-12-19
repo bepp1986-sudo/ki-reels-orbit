@@ -22,4 +22,4 @@ Linux verwendet vorhandenes Chromium unter `/usr/bin/chromium`. Sonst lädt Remo
 
 In `src/data/episode.json` Titel, Kategorie, Kanal und `secondsPerItem` ändern. Die Länge ergibt sich aus der Anzahl der Einträge in `items`. Verwende mindestens einen Eintrag, kurze Labels und Farben im Format `#RRGGBB`. Ein Beispiel für eine Hervorhebung ist `Dein *erstes Reel* ist fertig.`. Die unterstützten Lucide-Icons stehen in `icons` in `src/OrbitReel.tsx`. Weitere Icons dort importieren und ergänzen.
 
-Optional ein nahtlos geschnittenes H.264-Video mit dunklem Hintergrund als `public/avatar-loop.mp4` oder ein freigestelltes Bild als `public/avatar.png` ablegen. Studio danach neu laden. Das Video hat Vorrang. Ohne Datei erscheint der animierte Roboter.
+Der Untertitelblock ist 880 px breit und zentriert. Die Schrittanzeige endet 380 px über dem unteren Bildrand.
