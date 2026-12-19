@@ -80,9 +80,13 @@ function TechCard({
   index,
   focus,
   opacity,
+  entrance,
+  pulse,
 }: {
   index: number;
   focus: number;
+  entrance: number;
+  pulse: number;
   opacity: number;
 }) {
   const card = episode.cards[index];
@@ -110,10 +114,15 @@ function TechCard({
           "inset 0 1px 0 #ffffff0a,0 0 36px rgba(245,158,11," +
           0.24 * focus +
           ")",
-        opacity,
+        opacity: opacity * entrance,
         transformOrigin:
           index === 0 ? "left center" : index === 2 ? "right center" : "center",
-        transform: "scale(" + (1 + 0.04 * focus) + ")",
+        transform:
+          "translateY(" +
+          35 * (1 - entrance) +
+          "px) scale(" +
+          (1 + 0.05 * focus) +
+          ")",
         display: "flex",
         alignItems: "center",
         flexDirection: "column",
@@ -154,7 +163,10 @@ function TechCard({
         <Icon
           size={54}
           strokeWidth={2.2}
-          style={{ filter: "drop-shadow(0 0 12px #f59e0b55)" }}
+          style={{
+            transform: "scale(" + (1 + 0.12 * pulse) + ")",
+            filter: "drop-shadow(0 0 12px #f59e0b55)",
+          }}
         />
       </div>
       <div style={{ fontWeight: 700, fontSize: 28, marginTop: 23 }}>
@@ -180,22 +192,36 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const outro = frame >= durationInFrames - outroFrames;
-  const active = Math.floor((frame - coverFrames) / cardFrames);
   const cover = frame < coverFrames;
-  const elapsed = outro
-    ? frame - durationInFrames + outroFrames
-    : (frame - coverFrames) % cardFrames;
+  const active = outro
+    ? episode.cards.length
+    : Math.floor((frame - coverFrames) / cardFrames);
+  const elapsed = frame - coverFrames - active * cardFrames;
+  const ease = (age: number, duration: number) =>
+    age <= 0
+      ? 0
+      : age >= duration
+        ? 1
+        : spring({
+            frame: age,
+            fps,
+            durationInFrames: duration,
+            config: { damping: 20, stiffness: 150, overshootClamping: true },
+          });
+  const rise = (amount: number, distance: number) => ({
+    opacity: amount,
+    transform: "translateY(" + distance * (1 - amount) + "px)",
+  });
   const progress = cover
     ? 0
-    : spring({
-        frame: elapsed,
-        fps,
-        durationInFrames: Math.min(14, cardFrames),
-        config: { damping: 20, stiffness: 180, overshootClamping: true },
-      });
+    : ease(elapsed, outro ? 26 : Math.min(20, cardFrames));
+  const pulse =
+    Math.sin(Math.PI * Math.min(1, elapsed / Math.min(18, cardFrames))) ** 2;
+  const captionIn = ease(elapsed, 12);
+  const captionOut = ease(cardFrames - elapsed, 7);
   const breathing =
     1 + 0.0075 * (1 - Math.cos((2 * Math.PI * frame) / (fps * 4)));
-  const closing = outro ? progress : 0;
+  const closing = outro ? ease(elapsed, 12) : 0;
   return (
     <AbsoluteFill
       style={{
@@ -238,7 +264,12 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
         />
         {episode.tag}
       </div>
-      <AbsoluteFill style={{ opacity: 1 - closing }}>
+      <AbsoluteFill
+        style={{
+          ...rise(ease(frame, 22), 35),
+          opacity: ease(frame, 22) * (1 - closing),
+        }}
+      >
         <div style={heading}>{highlight(episode.headline)}</div>
         <div
           style={{
@@ -258,8 +289,7 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
       {outro && (
         <AbsoluteFill
           style={{
-            opacity: closing,
-            transform: "translateY(" + 18 * (1 - closing) + "px)",
+            ...rise(ease(elapsed - 7, 20), 18),
           }}
         >
           <div style={heading}>{highlight(episode.outroTitle)}</div>
@@ -267,6 +297,7 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
             style={{
               ...pill,
               position: "absolute",
+              ...rise(ease(elapsed - 12, 18), 12),
               top: 575,
               left: 70,
               padding: "16px 28px",
@@ -296,6 +327,8 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
             <TechCard
               key={i}
               index={i}
+              entrance={ease(frame - 4 - i * 3, 20)}
+              pulse={i === active ? pulse : 0}
               focus={focus}
               opacity={1 - 0.45 * (dim - focus)}
             />
@@ -330,6 +363,8 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
         <div
           style={{
             position: "absolute",
+            ...rise(captionIn, 18),
+            opacity: captionIn * captionOut,
             bottom: 240,
             left: 70,
             textAlign: "left",
