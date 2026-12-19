@@ -78,6 +78,7 @@ export function OrbitReel(props: AvatarProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const index = Math.floor(frame / step);
+  const turnFrames = Math.min(24, step);
   const active = items[index];
   const progress =
     index === 0
@@ -85,7 +86,7 @@ export function OrbitReel(props: AvatarProps) {
       : spring({
           frame: frame % step,
           fps,
-          durationInFrames: Math.min(24, step),
+          durationInFrames: turnFrames,
           config: { damping: 22, stiffness: 125, overshootClamping: true },
         });
   const color = interpolateColors(
@@ -277,7 +278,11 @@ export function OrbitReel(props: AvatarProps) {
           </div>
         );
       })}
-      <Avatar {...props} color={color} />
+      <Avatar
+        {...props}
+        color={color}
+        sinceLock={index === 0 ? -1 : (frame % step) - turnFrames}
+      />
       <div
         style={{
           position: "absolute",

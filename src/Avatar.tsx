@@ -1,5 +1,7 @@
 import {
   Img,
+  spring,
+  useVideoConfig,
   Loop,
   OffthreadVideo,
   staticFile,
@@ -11,12 +13,38 @@ export function Avatar({
   asset,
   loopFrames,
   color,
-}: AvatarProps & { color: string }) {
+  sinceLock,
+}: AvatarProps & { sinceLock: number; color: string }) {
   const frame = useCurrentFrame();
   const blink = 1 - 0.93 * Math.max(0, 1 - Math.abs((frame % 92) - 76) / 4);
+
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const breath = (1 - Math.cos((2 * Math.PI * t) / 3.8)) / 2;
+  const lift =
+    7 * Math.sin((2 * Math.PI * t) / 4.7) +
+    2 * Math.sin((2 * Math.PI * t) / 2.3);
+  // A fast lean followed by a softer return, triggered by the wheel settling.
+  const impulse = (delay: number, duration: number) =>
+    spring({
+      fps,
+      frame: Math.max(0, sinceLock - delay),
+      durationInFrames: duration,
+      config: { stiffness: 220, damping: 19 },
+    });
+  const nod = impulse(0, 10) - impulse(6, 19);
+  const pulse = 0.5 + 0.5 * Math.sin(t * 2.15);
   const floating = {
-    transform: "translateY(" + 7 * Math.sin(frame / 17) + "px)",
-    filter: "drop-shadow(0 0 12px " + color + ")",
+    transformOrigin: "50% 86%",
+    transform:
+      "translateY(" +
+      (-lift - 11 * nod) +
+      "px) rotate(" +
+      4.5 * nod +
+      "deg) scale(" +
+      (1 + 0.03 * breath) +
+      ")",
+    filter: "drop-shadow(2px -3px " + (6 + 3 * pulse) + "px " + color + ")",
   };
   return (
     <div
@@ -27,10 +55,19 @@ export function Avatar({
         width: 340,
         height: 420,
         display: "flex",
-        alignItems: "end",
+        alignItems: "center",
         mixBlendMode: asset.endsWith("mp4") ? "lighten" : "normal",
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          inset: "-15px -34px",
+          background:
+            "radial-gradient(ellipse closest-side," + color + ",transparent)",
+          opacity: 0.34 + 0.19 * pulse + 0.12 * nod,
+        }}
+      />
       {asset.endsWith("mp4") ? (
         <Loop durationInFrames={loopFrames}>
           <OffthreadVideo
@@ -44,9 +81,10 @@ export function Avatar({
           src={staticFile(asset)}
           style={{
             width: "100%",
-            height: "100%",
             objectFit: "contain",
             ...floating,
+            height: "auto",
+            maskImage: "linear-gradient(black 74%,transparent 98%)",
           }}
         />
       ) : (
