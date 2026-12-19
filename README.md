@@ -1,7 +1,7 @@
 # ki-reels-orbit
 ## 3-Card Tech Stage – Amber-Gold
 
-Vertikales Remotion-Reel in React und TypeScript. Das Beispiel läuft 9,5 Sekunden bei 1080 × 1920 Pixeln und 30 fps. Die Ausgabe ist stumm.
+Vertikales Remotion-Reel in React und TypeScript. Das Beispiel läuft 60 Sekunden bei 1080 × 1920 Pixeln und 30 fps. Die Ausgabe ist stumm.
 
 Mit Node.js 24 und npm im Repository ausführen:
 
@@ -20,6 +20,8 @@ Linux verwendet vorhandenes Chromium unter `/usr/bin/chromium`. Sonst lädt Remo
 
 ### Eigene Folge
 
-In `src/data/episode.json` stehen `tag`, `headline`, `subHeadline`, `secondsPerCard`, `cards` und `outroTitle`. Die Komposition zeigt das Cover 45 Frames lang, danach jede Karte für die eingestellte Dauer und das Outro für 60 Frames.
+In `src/data/episode.json` stehen `tag`, `headline`, `subHeadline`, `secondsPerCard`, `cards` und `outroTitle`. Die Komposition zeigt das Cover 90 Frames lang, danach jede Karte für die eingestellte Dauer und das Outro für 60 Frames.
 
-Verwende genau drei Karten mit `icon`, `title`, `description` und `caption`. Die Lucide-Symbole sind in `src/OrbitReel.tsx` definiert. Sternchen markieren goldene Wörter in Überschriften und Untertiteln. Mit `\n` lässt sich ein Zeilenumbruch setzen. Das freigestellte Profilbild liegt in `public/avatar.png`.
+Verwende mindestens drei Karten mit `icon`, `title`, `description` und `caption`. Die Lucide-Symbole sind in `src/OrbitReel.tsx` definiert. Sternchen markieren goldene Wörter in Überschriften und Untertiteln. Mit `\n` lässt sich ein Zeilenumbruch setzen. Das freigestellte Profilbild liegt in `public/avatar.png`.
+
+Die ersten drei Karten bilden die Übersicht in Intro und Outro. Im Hauptteil folgen Orbit, Stufen-Timeline und Hologramm im Wechsel. Ab Karte vier beginnt die Abfolge erneut. Jede Szene hat drei gleich lange Phasen. Bei 18 Sekunden pro Karte dauern sie jeweils sechs Sekunden.

@@ -4,9 +4,9 @@ import episode from "./data/episode.json";
 
 const fps = 30;
 const cardFrames = Math.round(episode.secondsPerCard * fps);
-if (episode.cards.length !== 3 || cardFrames < 1)
+if (episode.cards.length < 3 || cardFrames < 1)
   throw new Error(
-    "Bitte genau drei Karten und eine positive Anzeigedauer angeben.",
+    "Bitte mindestens drei Karten und eine positive Anzeigedauer angeben.",
   );
 
 export const Root = () => (

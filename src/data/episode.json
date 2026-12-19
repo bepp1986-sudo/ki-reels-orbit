@@ -1,27 +1,27 @@
 {
   "tag": "KI-Grundlagen",
-  "headline": "KI-Agenten\n*sparen dir*\n*jeden Tag* Zeit.",
-  "subHeadline": "So macht ein Agent aus einem Meeting\nin *drei Schritten* einen klaren Plan.",
-  "secondsPerCard": 2,
+  "headline": "Nicht jedes *KI-Modell* kann das Gleiche",
+  "subHeadline": "Verschiedene KI-Modelle sind auf unterschiedliche *Aufgaben* und Arten von Daten spezialisiert.",
+  "secondsPerCard": 18,
   "cards": [
     {
-      "icon": "AudioLines",
-      "title": "Mitschreiben",
-      "description": "Das Gespräch in\nText umwandeln",
-      "caption": "Der Agent erstellt ein\n*Transkript*."
+      "icon": "MessageSquare",
+      "title": "Sprachmodelle",
+      "description": "Texte verstehen und schreiben",
+      "caption": "Die Spezialisten für *Sprache*"
     },
     {
-      "icon": "ListChecks",
-      "title": "Sortieren",
-      "description": "Aufgaben und\nFristen erkennen",
-      "caption": "Er markiert *Aufgaben*\nund *Termine*."
+      "icon": "Image",
+      "title": "Bildmodelle",
+      "description": "Bilder analysieren und erzeugen",
+      "caption": "Künstliche Intelligenz für *Bilder*"
     },
     {
-      "icon": "Send",
-      "title": "Versenden",
-      "description": "Das Protokoll mit\ndem Team teilen",
-      "caption": "Du prüfst die Mail\nund *gibst sie frei*."
+      "icon": "Layers",
+      "title": "Multimodale Modelle",
+      "description": "Mehrere Datentypen gemeinsam verarbeiten",
+      "caption": "Mehrere *Fähigkeiten* vereint"
     }
   ],
-  "outroTitle": "Welchen Schritt\nübernimmt *dein Agent*\n*zuerst?*"
+  "outroTitle": "Welches *KI-Modell* nutzt du?"
 }
