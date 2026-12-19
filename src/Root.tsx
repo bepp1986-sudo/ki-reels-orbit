@@ -1,13 +1,24 @@
 import { Composition } from "remotion";
-import { OrbitReel, step, introFrames, outroFrames } from "./OrbitReel";
+import { OrbitReel, coverFrames, outroFrames } from "./OrbitReel";
 import episode from "./data/episode.json";
+
+const fps = 30;
+const cardFrames = Math.round(episode.secondsPerCard * fps);
+if (episode.cards.length !== 3 || cardFrames < 1)
+  throw new Error(
+    "Bitte genau drei Karten und eine positive Anzeigedauer angeben.",
+  );
+
 export const Root = () => (
   <Composition
     id="OrbitReel"
     component={OrbitReel}
     width={1080}
     height={1920}
-    fps={30}
-    durationInFrames={introFrames + episode.items.length * step + outroFrames}
+    fps={fps}
+    defaultProps={{ cardFrames }}
+    durationInFrames={
+      coverFrames + episode.cards.length * cardFrames + outroFrames
+    }
   />
 );

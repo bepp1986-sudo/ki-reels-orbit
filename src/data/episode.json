@@ -1,40 +1,27 @@
 {
-  "category": "KI-GRUNDLAGEN · #01",
-  "title": "5 KI-Tools für deinen Alltag",
-  "channelHandle": "",
-  "outroTitle": "Welches Tool nutzt du?",
-  "outroSubtitle": "Speichern & folgen",
-  "secondsPerItem": 4,
-  "items": [
+  "tag": "KI-Grundlagen",
+  "headline": "KI-Agenten\n*sparen dir*\n*jeden Tag* Zeit.",
+  "subHeadline": "So macht ein Agent aus einem Meeting\nin *drei Schritten* einen klaren Plan.",
+  "secondsPerCard": 2,
+  "cards": [
     {
-      "label": "ChatGPT",
-      "icon": "MessagesSquare",
-      "color": "#10A37F",
-      "text": "Lass dir von ChatGPT *fünf Ideen* für dein nächstes Reel vorschlagen."
+      "icon": "AudioLines",
+      "title": "Mitschreiben",
+      "description": "Das Gespräch in\nText umwandeln",
+      "caption": "Der Agent erstellt ein\n*Transkript*."
     },
     {
-      "label": "Claude",
-      "icon": "Sun",
-      "color": "#D97757",
-      "text": "Mit Claude machst du aus langen Notizen eine *kurze Gliederung*."
+      "icon": "ListChecks",
+      "title": "Sortieren",
+      "description": "Aufgaben und\nFristen erkennen",
+      "caption": "Er markiert *Aufgaben*\nund *Termine*."
     },
     {
-      "label": "Gemini",
-      "icon": "Sparkles",
-      "color": "#4285F4",
-      "text": "Zeig Gemini ein Diagramm und frag nach dem *wichtigsten Trend*."
-    },
-    {
-      "label": "Canva",
-      "icon": "Palette",
-      "color": "#00C4CC",
-      "text": "Entwirf mit Canva ein *Titelbild* in den Farben deiner Marke."
-    },
-    {
-      "label": "Veo",
-      "icon": "Clapperboard",
-      "color": "#F59E0B",
-      "text": "Beschreibe Veo die Szene und die *Kamerafahrt* für deinen ersten Clip."
+      "icon": "Send",
+      "title": "Versenden",
+      "description": "Das Protokoll mit\ndem Team teilen",
+      "caption": "Du prüfst die Mail\nund *gibst sie frei*."
     }
-  ]
+  ],
+  "outroTitle": "Welchen Schritt\nübernimmt *dein Agent*\n*zuerst?*"
 }
