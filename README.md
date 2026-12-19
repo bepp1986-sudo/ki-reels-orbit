@@ -1,7 +1,7 @@
 # ki-reels-orbit
 ## AI Orbit Carousel
 
-Vertikales Remotion-Reel in React und TypeScript. Das Beispiel läuft 20 Sekunden bei 1080 × 1920 Pixeln und 30 fps. Die Ausgabe ist stumm.
+Vertikales Remotion-Reel in React und TypeScript. Das Beispiel läuft 24,67 Sekunden bei 1080 × 1920 Pixeln und 30 fps. Die Ausgabe ist stumm.
 
 Mit Node.js 24 und npm im Repository ausführen:
 
@@ -16,10 +16,12 @@ In Remotion Studio die Komposition **OrbitReel** wählen. Weitere Befehle in ein
 - `npm run still -- --frame=150` schreibt ein Standbild nach `out/frame.png`.
 - `npm run render` exportiert das H.264-Video nach `out/orbit.mp4`.
 
-Linux verwendet vorhandenes Chromium unter `/usr/bin/chromium`. Sonst lädt Remotion beim ersten Render seinen Browser herunter. Inter ist lokal im npm-Paket enthalten.
+Linux verwendet vorhandenes Chromium unter `/usr/bin/chromium`. Sonst lädt Remotion beim ersten Render seinen Browser herunter. Playfair Display (800 normal und kursiv) und Plus Jakarta Sans (700 und 800) sind über Fontsource lokal eingebunden.
 
 ### Eigene Folge
 
-In `src/data/episode.json` Titel, Kategorie, Kanal und `secondsPerItem` ändern. Die Länge ergibt sich aus der Anzahl der Einträge in `items`. Verwende mindestens einen Eintrag, kurze Labels und Farben im Format `#RRGGBB`. Ein Beispiel für eine Hervorhebung ist `Dein *erstes Reel* ist fertig.`. Die unterstützten Lucide-Icons stehen in `icons` in `src/OrbitReel.tsx`. Weitere Icons dort importieren und ergänzen.
+In `src/data/episode.json` Titel, Kategorie, Kanal und `secondsPerItem` ändern. Die Länge umfasst 65 Frames Intro, die Laufzeit aller Einträge in `items` und 75 Frames Outro. Verwende mindestens einen Eintrag, kurze Labels und Farben im Format `#RRGGBB`. Ein Beispiel für eine Hervorhebung ist `Dein *erstes Reel* ist fertig.`. Die Marken und Lucide-Ersatzsymbole stehen in `src/components/BrandIcons.tsx`. Weitere Icons dort importieren und ergänzen.
 
-Der Untertitelblock ist 880 px breit und zentriert. Die Schrittanzeige endet 380 px über dem unteren Bildrand.
+Das runde Profil verwendet `public/avatar.png`. Der optionale `channelHandle` bleibt standardmäßig leer. Für die Schlussfrage und die leuchtende Pill bearbeite `outroTitle` und `outroSubtitle`.
+
+Die Markenlogos stammen aus `react-icons/si` (5.5.0). Veo verwendet das Google-G. Die Farben werden in `src/data/episode.json` festgelegt.

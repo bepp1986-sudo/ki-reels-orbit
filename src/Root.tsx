@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { OrbitReel, step } from "./OrbitReel";
+import { OrbitReel, step, introFrames, outroFrames } from "./OrbitReel";
 import episode from "./data/episode.json";
 export const Root = () => (
   <Composition
@@ -8,6 +8,6 @@ export const Root = () => (
     width={1080}
     height={1920}
     fps={30}
-    durationInFrames={episode.items.length * step}
+    durationInFrames={introFrames + episode.items.length * step + outroFrames}
   />
 );

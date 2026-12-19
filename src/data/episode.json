@@ -1,7 +1,9 @@
 {
   "category": "KI-GRUNDLAGEN · #01",
   "title": "5 KI-Tools für deinen Alltag",
-  "channelHandle": "@ki.reels.orbit",
+  "channelHandle": "",
+  "outroTitle": "Welches Tool nutzt du?",
+  "outroSubtitle": "Speichern & folgen",
   "secondsPerItem": 4,
   "items": [
     {
@@ -19,13 +21,13 @@
     {
       "label": "Gemini",
       "icon": "Sparkles",
-      "color": "#3B82F6",
+      "color": "#4285F4",
       "text": "Zeig Gemini ein Diagramm und frag nach dem *wichtigsten Trend*."
     },
     {
       "label": "Canva",
       "icon": "Palette",
-      "color": "#E1306C",
+      "color": "#00C4CC",
       "text": "Entwirf mit Canva ein *Titelbild* in den Farben deiner Marke."
     },
     {
