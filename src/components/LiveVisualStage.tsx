@@ -1,6 +1,6 @@
 import { assignHeroes, type Hero } from "../data/heroes";
 import { HeroModel } from "./HeroModel";
-import { Hologram } from "./Hologram";
+import { Device, Compare, Steps, Signal } from "./Hologram";
 import { plan } from "../data/motifs";
 import { KeywordText } from "./KeywordText";
 import { resolveBrandLogo } from "./brandLogo";
@@ -774,6 +774,39 @@ function Beam({ age }: { age: number }) {
     </svg>
   );
 }
+const layouts = {
+  "laptop-screen": Device,
+  "cursor-click": Device,
+  "api-chip": Device,
+  "video-lens": Device,
+  "code-prism": Device,
+  "globe-languages": Device,
+  "camera-motion": Device,
+  "photo-frame": Device,
+  "design-palette": Device,
+  "scale-balance": Compare,
+  "diff-scan": Compare,
+  "glass-layers": Compare,
+  "coins-chart": Compare,
+  "film-strip": Compare,
+  "lab-microscope": Compare,
+  "gold-medal": Compare,
+  checklist: Steps,
+  "document-page": Steps,
+  "idea-bulb": Steps,
+  "workflow-nodes": Steps,
+  "mail-inbox": Steps,
+  "download-box": Steps,
+  "shield-guard": Steps,
+  "server-stacks": Steps,
+  "voice-mic": Signal,
+  "audio-speaker": Signal,
+  "search-radar": Signal,
+  "multimodal-orbit": Signal,
+  "neural-network": Signal,
+  "dna-helix": Signal,
+} satisfies Record<import("../data/motifs").Motif, typeof Device>;
+
 function SceneTransition({
   index,
   time,
@@ -787,6 +820,7 @@ function SceneTransition({
     age = time % step;
   const mix = ramp(age / 16);
   return scenes[index].map((kind, i) => {
+    const Layout = layouts[kind];
     const outgoing = i === current - 1;
     if (i !== current && !(outgoing && mix < 1)) return null;
     const amount = outgoing ? mix : 1 - mix;
@@ -801,7 +835,7 @@ function SceneTransition({
           transform: `perspective(1050px) translateX(${direction * 84 * amount}px) rotateY(${direction * 78 * amount}deg) scale(${1 - 0.38 * amount})`,
         }}
       >
-        <Hologram kind={kind} t={time - i * step} />
+        <Layout kind={kind} t={time - i * step} />
       </AbsoluteFill>
     );
   });
@@ -969,9 +1003,16 @@ export function LiveVisualStage(props: Props) {
         />
         <div
           style={{
-            fontSize: 46,
+            width: "fit-content",
+            maxWidth: "100%",
+            boxSizing: "border-box",
+            background: "rgba(255, 215, 110, 0.08)",
+            border: "1px solid rgba(255, 215, 110, 0.25)",
+            borderRadius: 16,
+            padding: "10px 18px",
+            fontSize: 30,
             lineHeight: 1.52,
-            fontWeight: 700,
+            fontWeight: 600,
             color: "#fff6e6",
             textWrap: "balance",
           }}

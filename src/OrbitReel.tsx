@@ -32,8 +32,8 @@ import {
 import { LiveVisualStage } from "./components/LiveVisualStage";
 import episode from "./data/episode";
 
-export const coverFrames = 90;
-export const outroFrames = 90;
+export const coverFrames = 54;
+export const outroFrames = 126;
 const gold = "#FBBF24";
 const gray = "#9CA3AF";
 const icons = new Map(
@@ -456,16 +456,45 @@ export function OrbitReel({ cardFrames }: { cardFrames: number }) {
             position: "absolute",
             ...rise(captionIn, 18),
             opacity: orbit * captionIn * captionOut,
-            bottom: 240,
+            bottom: 365,
             left: 70,
             textAlign: "left",
-            width: 540,
+            width: "51%",
+            maxWidth: 610,
             textWrap: "balance",
-            fontSize: 34,
-            lineHeight: 1.62,
-            fontWeight: 700,
+            boxSizing: "border-box",
+            background: "rgba(14, 12, 8, 0.88)",
+            border: "1px solid rgba(251, 191, 36, 0.45)",
+            borderRadius: 24,
+            padding: "20px 26px",
+            boxShadow: "0 14px 34px rgba(0,0,0,0.65)",
+            fontSize: 46,
+            lineHeight: 1.18,
+            fontWeight: 800,
+            textShadow: "0 3px 4px #000, 0 6px 16px #000, 0 0 24px #000",
           }}
         >
+          <div
+            style={{
+              width: "100%",
+              height: 7,
+              borderRadius: 8,
+              background: "#ffd26a35",
+              marginTop: -12,
+              marginBottom: 16,
+            }}
+          >
+            <div
+              style={{
+                height: "100%",
+                borderRadius: 8,
+                transformOrigin: "left",
+                transform: `scaleX(${phaseTime / (phaseFrames - 1)})`,
+                background: "linear-gradient(90deg, #e79112, #ffca43, #fff1ad)",
+                boxShadow: "0 0 12px #fbbf24a6",
+              }}
+            />
+          </div>
           <KeywordText
             text={episode.cards[active].captions[phase].text}
             age={phaseTime}
