@@ -42,14 +42,7 @@ export type Card = {
   description: string;
   icon: string;
   brand?: string;
-  heroVisual?: string;
   visualType?: string;
   captions: [Caption, Caption, Caption];
 };
-function validate(card: Omit<Card, "captions"> & { captions: Input[] }): Card {
-  const captions = card.captions.map(resolveCaption);
-  if (captions.length !== 3 || captions.some((c) => !c.text.trim()))
-    throw new Error(card.title + " braucht drei Untertitel.");
-  return { ...card, captions: [captions[0], captions[1], captions[2]] };
-}
-export default { ...data, cards: data.cards.map(validate) };
+export default data;

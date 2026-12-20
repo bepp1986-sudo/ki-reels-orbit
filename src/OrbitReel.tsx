@@ -1,505 +1,235 @@
-import { KeywordText } from "./components/KeywordText";
-import { resolveBrandLogo } from "./components/brandLogo";
-import "@fontsource/plus-jakarta-sans/600.css";
-import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/plus-jakarta-sans/800.css";
+import "@fontsource/plus-jakarta-sans/600.css";
 import {
   AbsoluteFill,
   Audio,
   Sequence,
   Img,
-  spring,
   staticFile,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
-import {
-  AudioLines,
-  MessageSquare,
-  Image,
-  Layers,
-  ListChecks,
-  Send,
-  Bookmark,
-  BrainCircuit,
-  Clock,
-  CalendarDays,
-  Mail,
-  Workflow,
-  FileText,
-  Sparkles,
-} from "lucide-react";
-import { LiveVisualStage } from "./components/LiveVisualStage";
 import episode from "./data/episode";
+import cues from "./data/cues.json";
+import {
+  LiveVisualStage,
+  Logo,
+  gold,
+  box,
+  pulse,
+} from "./components/LiveVisualStage";
+import { Bookmark } from "lucide-react";
 
-export const coverFrames = 54;
-export const outroFrames = 126;
-const gold = "#FBBF24";
-const gray = "#9CA3AF";
-const icons = new Map(
-  Object.entries({
-    AudioLines,
-    MessageSquare,
-    Image,
-    Layers,
-    ListChecks,
-    Send,
-    BrainCircuit,
-    Clock,
-    CalendarDays,
-    Mail,
-    Workflow,
-    FileText,
-    Sparkles,
-  }),
-);
-const pill = {
-  display: "flex",
-  alignItems: "center",
-  gap: 14,
-  border: "1.5px solid #f59e0b52",
-  background: "rgba(245,158,11,.08)",
-  borderRadius: 60,
-  color: gold,
-  padding: "10px 22px",
-  fontWeight: 700,
-};
-const heading = {
-  position: "absolute",
-  top: 230,
-  left: 70,
-  width: 940,
-  textWrap: "balance",
-  fontSize: 86,
-  lineHeight: 1.06,
-  fontWeight: 800,
-} as const;
-
-function highlight(text: string, color = gold) {
-  return text.split(/\*([^*]+)\*/g).map((part, i) =>
-    i % 2 ? (
-      <span key={i} style={{ color, whiteSpace: "nowrap" }}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
+function Words({ value, at }: { value: string; at: number }) {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {value.split("*").map((word, i, parts) =>
+        i % 2 ? (
+          <span key={i} style={{ whiteSpace: "nowrap" }}>
+            <span
+              style={{
+                display: "inline-block",
+                border: "0.065em solid " + gold,
+                borderRadius: ".28em",
+                padding: "0 .14em",
+                color: "#ffe095",
+                background: "#39280e",
+                lineHeight: 1.26,
+                transform: "scale(" + pulse(f - at) + ")",
+              }}
+            >
+              {word}
+            </span>
+            {parts[i + 1]?.match(/^[,.:?!]/)?.[0]}
+          </span>
+        ) : i ? (
+          word.replace(/^[,.:?!]/, "")
+        ) : (
+          word
+        ),
+      )}
+    </>
   );
 }
-
-function Overview({ outro }: { outro: boolean }) {
-  const count = episode.cards.length;
-  const columns = Math.min(2, count);
-  const rows = Math.ceil(count / columns);
-  const scale = Math.min(1, 450 / (rows * 156 - 18));
+function Overview({ f }: { f: number }) {
+  const outro = f >= 1680;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: "50%",
-        top: outro ? 743 : 878,
-        width: columns * 480 - 20,
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "center",
-        gap: "18px 20px",
-        transform: "translate(-50%,-50%) scale(" + scale + ")",
-      }}
-    >
-      {episode.cards.map((card, i) => {
-        const Icon = icons.get(card.icon) ?? Sparkles;
-        const logo = resolveBrandLogo(card.brand);
-        return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          top: 172,
+          width: "100%",
+          fontSize: outro ? 83 : 88,
+          lineHeight: 1.21,
+          textWrap: "balance",
+        }}
+      >
+        <Words
+          value={outro ? episode.outroTitle : episode.headline}
+          at={outro ? 1690 : 6}
+        />
+      </div>
+      <div
+        style={{ position: "absolute", top: 430, width: "100%", fontSize: 37 }}
+      >
+        <Words value={episode.subHeadline} at={outro ? 1700 : 12} />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 562,
+          left: 70,
+          width: 940,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 20,
+        }}
+      >
+        {episode.cards.map((c, i) => (
           <div
             key={i}
             style={{
-              width: 460,
-              height: 138,
-              boxSizing: "border-box",
+              ...box,
+              height: 240,
               position: "relative",
-              display: "flex",
-              alignItems: "center",
-              padding: "0 22px",
-              gap: 22,
-              borderRadius: 24,
-              border: "1.5px solid " + (outro ? "#F59E0B" : "#f59e0b65"),
-              background:
-                "radial-gradient(ellipse at 12% 10%,#f59e0b21,transparent 70%),#12100B",
-              boxShadow: outro
-                ? "0 0 24px #f59e0b33"
-                : "inset 0 1px 0 #ffffff0a",
+              overflow: "hidden",
+              background: "linear-gradient(115deg,#332810,#17140f 95%)",
             }}
           >
-            <span
-              style={{
-                position: "absolute",
-                top: 14,
-                right: 18,
-                color: gold,
-                fontSize: 17,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
             <div
               style={{
-                display: "grid",
-                placeItems: "center",
-                width: 76,
-                flexShrink: 0,
-                color: logo?.color ?? gold,
-                filter: "drop-shadow(0 0 10px " + (logo?.color ?? gold) + "55)",
+                position: "absolute",
+                top: 20,
+                right: 25,
+                fontSize: 23,
+                color: gold,
               }}
             >
-              {logo ? (
-                <svg
-                  style={{ overflow: "visible" }}
-                  width={64}
-                  height={64}
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-label={card.title}
-                >
-                  <path d={logo.path} />
-                </svg>
-              ) : (
-                <Icon size={56} />
-              )}
+              0{i + 1}
             </div>
-            <div style={{ maxWidth: 308 }}>
-              <div
-                style={{
-                  fontSize: Math.min(32, 395 / card.title.length),
-                  marginBottom: 8,
-                }}
-              >
-                {card.title}
-              </div>
-              <div
-                style={{
-                  fontSize: 21,
-                  fontWeight: 600,
-                  color: gray,
-                  lineHeight: 1.55,
-                  textWrap: "balance",
-                }}
-              >
-                <KeywordText text={card.description} />
-              </div>
+            <div style={{ margin: "22px auto 8px" }}>
+              <Logo i={i} size={76} />
             </div>
+            <div style={{ fontSize: 37 }}>{c.title}</div>
+            <div style={{ fontSize: 26, marginTop: 12 }}>
+              <Words value={c.description} at={(outro ? 1680 : 0) + i * 4} />
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(110deg,transparent 40%,#ffdfa72c,transparent 60%)",
+                transform: "translateX(" + ((f % 60) * 7 - 125 - i * 10) + "%)",
+              }}
+            />
           </div>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+      {outro && (
+        <div
+          style={{
+            position: "absolute",
+            top: 1370,
+            left: 205,
+            width: 670,
+            borderRadius: 80,
+            background: "linear-gradient(#ffe49b,#ffb51e)",
+            color: "#1f1909",
+            fontSize: 52,
+            padding: "20px 0",
+            boxShadow: "0 8px #92600e,0 0 42px #ffbd2344",
+            transform: "scale(" + pulse(f - 1734) + ")",
+          }}
+        >
+          <Bookmark size={46} /> Speichern &amp; folgen
+        </div>
+      )}
+    </>
   );
 }
-
-const amber = "#F59E0B";
-function smooth(value: number) {
-  const t = Math.max(0, Math.min(1, value));
-  return t * t * (3 - 2 * t);
-}
-export function OrbitReel({ cardFrames }: { cardFrames: number }) {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const outro = frame >= durationInFrames - outroFrames;
-  const cover = frame < coverFrames;
-  const active = outro
-    ? episode.cards.length
-    : Math.floor((frame - coverFrames) / cardFrames);
-  const elapsed = frame - coverFrames - active * cardFrames;
-  const ease = (age: number, duration: number) =>
-    age <= 0
-      ? 0
-      : age >= duration
-        ? 1
-        : spring({
-            frame: age,
-            fps,
-            durationInFrames: duration,
-            config: { damping: 20, stiffness: 150, overshootClamping: true },
-          });
-  const rise = (amount: number, distance: number) => ({
-    opacity: amount,
-    transform: "translateY(" + distance * (1 - amount) + "px)",
-  });
-  // Three frames out, three frames in. Titles never share a frame.
-  const halfCut = 3;
-  const introEnd = frame - coverFrames;
-  const outroStart = durationInFrames - outroFrames;
-  const orbit =
-    smooth((introEnd + halfCut) / 6) *
-    smooth((outroStart - frame + halfCut) / 6);
-  const titleOpacity = smooth(
-    Math.min(elapsed, cardFrames - elapsed) / halfCut,
-  );
-  const phaseFrames = cardFrames / 3;
-  const phase = Math.floor(elapsed / phaseFrames);
-  const phaseTime = elapsed - phase * phaseFrames;
-  const accent = amber;
-  const ctaPop = outro
-    ? spring({
-        frame: elapsed,
-        fps,
-        durationInFrames: 18,
-        config: { damping: 14, stiffness: 190 },
-      })
-    : 0;
-  const captionIn = ease(phaseTime, 6);
-  const captionOut = smooth((phaseFrames - phaseTime) / halfCut);
+const effects: [string, number, number, ...number[]][] = [
+  ["whoosh", 1, 0.19, 36, 186, 456, 906, 1266, 1618],
+  ["pop", 0.65, 0.24, 55, 78, 111, 390, 638, 854, 940, 952, 1530, 1560, 1590],
+  ["chime", 1.3, 0.12, 210, 278, 986, 1136, 1456, 1640],
+  ["whoosh", 0.58, 0.09, 680, 738, 795],
+  ["pop", 1.8, 0.11, 979, 1130, 1160, 1190, 1220, 1250],
+  ...[480, 529, 580, 814, 1390, 1430].map(
+    (start) =>
+      [
+        "pop",
+        1.6,
+        0.065,
+        ...Array.from({ length: 8 }, (_, i) => start + i * 4),
+      ] as [string, number, number, ...number[]],
+  ),
+  ["chime", 1.9, 0.065, 506, 521, 543, 567, 590, 610],
+];
+export function OrbitReel() {
+  const f = useCurrentFrame();
+  const [_, line, at] =
+    [...cues].reverse().find(([start]) => f >= Number(start)) ?? [];
   return (
     <AbsoluteFill
       style={{
-        fontFamily: "'Plus Jakarta Sans', sans-serif",
-        fontStyle: "normal",
-        letterSpacing: "-0.03em",
+        background: "radial-gradient(ellipse at 50% 42%,#1F1909,#090805 74%)",
+        fontFamily: "Plus Jakarta Sans",
         fontWeight: 800,
-        color: "#FFFFFF",
-        whiteSpace: "pre-line",
-        background:
-          "radial-gradient(ellipse 75% 47% at 50% 77%,#1F1909,transparent),#090805",
+        color: "white",
+        textAlign: "center",
       }}
     >
-      {episode.cards.flatMap((card, i) =>
-        card.captions.map((_, j) => {
-          const start =
-            coverFrames + i * cardFrames + Math.round(j * phaseFrames);
-          return (
-            <Sequence
-              key={start}
-              from={start}
-              durationInFrames={Math.ceil(fps * (j === 0 ? 0.35 : 0.08))}
-              layout="none"
-            >
-              <Audio
-                src={staticFile(
-                  j === 0 ? "sounds/whoosh.wav" : "sounds/pop.wav",
-                )}
-                volume={j === 0 ? 0.28 : 0.2}
-              />
-            </Sequence>
-          );
-        }),
-      )}
-      <Sequence
-        from={outroStart}
-        durationInFrames={Math.ceil(0.55 * fps)}
-        layout="none"
-      >
-        <Audio src={staticFile("sounds/chime.wav")} volume={0.32} />
-      </Sequence>
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "linear-gradient(#f59e0b09 1px,transparent 1px),linear-gradient(90deg,#f59e0b09 1px,transparent 1px)",
-          backgroundSize: "68px 68px",
-          maskImage:
-            "linear-gradient(transparent,#000 38%,#000 73%,transparent)",
-        }}
-      />
       <div
         style={{
-          ...pill,
-          color: accent,
-          borderColor: accent,
-          background: "color-mix(in srgb," + accent + " 8%,transparent)",
           position: "absolute",
-          top: 150,
+          top: 85,
           left: 70,
-          fontSize: 23,
+          right: 70,
+          display: "flex",
+          alignItems: "center",
+          gap: 28,
+          color: gold,
+          fontSize: 29,
+          letterSpacing: 5,
+          textTransform: "uppercase",
         }}
       >
-        <span
-          style={{
-            width: 11,
-            height: 11,
-            borderRadius: "50%",
-            background: accent,
-            boxShadow: "0 0 14px " + accent,
-          }}
-        />
+        <div style={{ flex: 1, height: 2, background: "#856531" }} />
         {episode.tag}
+        <div style={{ flex: 1, height: 2, background: "#856531" }} />
       </div>
-      <AbsoluteFill
-        style={{
-          opacity: smooth(-introEnd / halfCut),
-        }}
-      >
-        <div style={heading}>{highlight(episode.headline)}</div>
+      {f < 36 || f >= 1680 ? <Overview f={f} /> : <LiveVisualStage frame={f} />}
+      <Img
+        src={staticFile("avatar.png")}
+        style={{ position: "absolute", width: 390, right: -55, bottom: 0 }}
+      />
+      {line && (
         <div
           style={{
             position: "absolute",
-            left: 70,
-            top: 516,
-            width: 900,
-            textWrap: "balance",
-            fontSize: 36,
-            fontWeight: 600,
-            color: gray,
-            lineHeight: 1.36,
-          }}
-        >
-          {highlight(episode.subHeadline)}
-        </div>
-      </AbsoluteFill>
-      {!cover && !outro && (
-        <div
-          style={{
-            ...heading,
-            opacity: titleOpacity,
-            fontSize: 62,
-            color: accent,
-          }}
-        >
-          {episode.cards[active].title}
-        </div>
-      )}
-      {outro && (
-        <AbsoluteFill
-          style={{
-            ...rise(ease(elapsed, halfCut), 18),
-          }}
-        >
-          <div style={heading}>{highlight(episode.outroTitle)}</div>
-          <div
-            style={{
-              ...pill,
-              position: "absolute",
-              top: 1008,
-              left: "50%",
-              transform: `translateX(-50%) scale(${0.78 + 0.22 * ctaPop})`,
-              width: 690,
-              boxSizing: "border-box",
-              justifyContent: "center",
-              whiteSpace: "nowrap",
-              letterSpacing: "-0.01em",
-              padding: "22px 54px",
-              background: "linear-gradient(135deg,#FBBF24 0%,#F59E0B 100%)",
-              borderRadius: 999,
-              color: "#090805",
-              fontWeight: 800,
-              boxShadow: "0 12px 32px rgba(245, 158, 11, 0.45)",
-              fontSize: 36,
-            }}
-          >
-            <Bookmark size={34} strokeWidth={2.5} />
-            Speichern &amp; folgen
-          </div>
-        </AbsoluteFill>
-      )}
-
-      {episode.cards.map((_, i) => {
-        const time = frame - coverFrames - i * cardFrames;
-        if (time < 0 || time >= cardFrames) return null;
-        const opacity = titleOpacity;
-        return (
-          <AbsoluteFill
-            key={i}
-            style={{
-              opacity,
-              transformOrigin: "540px 790px",
-              transform: "scale(" + (0.88 + 0.12 * opacity) + ")",
-            }}
-          >
-            <LiveVisualStage
-              accent={accent}
-              index={i}
-              time={time}
-              phaseFrames={phaseFrames}
-              Icon={icons.get(episode.cards[i].icon) ?? Sparkles}
-            />
-          </AbsoluteFill>
-        );
-      })}
-      {(cover || outro) && (
-        <AbsoluteFill
-          style={{
-            opacity: cover
-              ? smooth(-introEnd / halfCut)
-              : smooth(elapsed / halfCut),
-          }}
-        >
-          <Overview outro={outro} />
-        </AbsoluteFill>
-      )}
-      <div
-        style={{
-          position: "absolute",
-          right: 30,
-          bottom: 160,
-          width: 535,
-          height: 660,
-          transformOrigin: "bottom right",
-          transform: "scale(0.94)",
-          background:
-            "radial-gradient(ellipse closest-side, " +
-            accent +
-            "21, transparent)",
-          maskImage: "linear-gradient(black 68%,transparent 100%)",
-        }}
-      >
-        <Img
-          src={staticFile("avatar.png")}
-          style={{
-            height: 660,
-            width: "100%",
-            objectFit: "cover",
-            maskImage:
-              "linear-gradient(90deg,transparent,black 22%,black 90%,transparent)",
-          }}
-        />
-      </div>
-      {!cover && !outro && (
-        <div
-          style={{
-            position: "absolute",
-            ...rise(captionIn, 18),
-            opacity: orbit * captionIn * captionOut,
-            bottom: 365,
-            left: 70,
+            bottom: 136,
+            left: 62,
+            width: 710,
             textAlign: "left",
-            width: "51%",
-            maxWidth: 610,
+            fontSize: 56,
+            lineHeight: 1.4,
             textWrap: "balance",
-            boxSizing: "border-box",
-            background: "rgba(14, 12, 8, 0.88)",
-            border: "1px solid rgba(251, 191, 36, 0.45)",
-            borderRadius: 24,
-            padding: "20px 26px",
-            boxShadow: "0 14px 34px rgba(0,0,0,0.65)",
-            fontSize: 46,
-            lineHeight: 1.18,
-            fontWeight: 800,
-            textShadow: "0 3px 4px #000, 0 6px 16px #000, 0 0 24px #000",
           }}
         >
-          <div
-            style={{
-              width: "100%",
-              height: 7,
-              borderRadius: 8,
-              background: "#ffd26a35",
-              marginTop: -12,
-              marginBottom: 16,
-            }}
-          >
-            <div
-              style={{
-                height: "100%",
-                borderRadius: 8,
-                transformOrigin: "left",
-                transform: `scaleX(${phaseTime / (phaseFrames - 1)})`,
-                background: "linear-gradient(90deg, #e79112, #ffca43, #fff1ad)",
-                boxShadow: "0 0 12px #fbbf24a6",
-              }}
-            />
-          </div>
-          <KeywordText
-            text={episode.cards[active].captions[phase].text}
-            age={phaseTime}
-          />
+          <Words value={String(line)} at={Number(at)} />
         </div>
+      )}
+      {effects.flatMap(([name, rate, volume, ...starts]) =>
+        starts.map((start) => (
+          <Sequence key={name + start} from={start} durationInFrames={30}>
+            <Audio
+              src={staticFile("sounds/" + name + ".wav")}
+              playbackRate={rate}
+              volume={volume}
+            />
+          </Sequence>
+        )),
       )}
     </AbsoluteFill>
   );

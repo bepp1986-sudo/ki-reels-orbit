@@ -1,135 +1,44 @@
 {
-  "tag": "KI-Hacks",
-  "headline": "6 *KI-Tricks*, die dir Zeit sparen",
-  "subHeadline": "So nutzt du *KI* clever im Alltag.",
-  "outroTitle": "Welchen *Trick* nutzt du schon?",
-  "secondsPerCard": 9,
+  "tag": "KI-News | KW 51",
+  "headline": "6 *KI-News*, die du kennen musst!",
+  "subHeadline": "Die wichtigsten *Updates* vom 14.–20. Dezember",
+  "outroTitle": "Welches Update ist dein *Favorit*?",
   "cards": [
     {
       "brand": "openai",
-      "icon": "sparkles",
-      "title": "ChatGPT Vision",
-      "description": "Fotos sofort *erklären*",
-      "captions": [
-        {
-          "text": "Fotografiere das *Etikett* deines Pullovers",
-          "visual": "photo-frame"
-        },
-        {
-          "text": "und frag ChatGPT, was die *Symbole*",
-          "visual": "search-radar"
-        },
-        {
-          "text": "für die nächste *Wäsche* bedeuten.",
-          "visual": "multimodal-orbit"
-        }
-      ],
-      "heroVisual": "vr-headset"
-    },
-    {
-      "brand": "claude",
-      "icon": "layers",
-      "title": "Claude Analyse",
-      "description": "Lange PDFs *vergleichen*",
-      "captions": [
-        {
-          "text": "Lade beide *Vertragsfassungen* hoch",
-          "visual": "scale-balance"
-        },
-        {
-          "text": "und lass Claude geänderte *Fristen*",
-          "visual": "diff-scan"
-        },
-        {
-          "text": "mit den jeweiligen *Seitenzahlen* auflisten.",
-          "visual": "document-page"
-        }
-      ],
-      "heroVisual": "book-hologram"
+      "icon": "mic",
+      "title": "GPT-Live-1.2",
+      "description": "Sprache und *Livevideo*"
     },
     {
       "brand": "googlegemini",
-      "icon": "mic",
-      "title": "Gemini Live",
-      "description": "Frei per *Sprache* brainstormen",
-      "captions": [
-        {
-          "text": "Erzähl Gemini von deiner *Party*,",
-          "visual": "voice-mic"
-        },
-        {
-          "text": "nenne die Interessen deiner *Gäste*",
-          "visual": "globe-languages"
-        },
-        {
-          "text": "und sammle gemeinsam passende *Spielideen*.",
-          "visual": "idea-bulb"
-        }
-      ],
-      "heroVisual": "sound-wave-tower"
-    },
-    {
-      "brand": "canva",
-      "icon": "sparkles",
-      "title": "Canva Magic",
-      "description": "Designs in *Sekunden* bauen",
-      "captions": [
-        {
-          "text": "Beschreibe Canva deine gewünschte *Einladung*,",
-          "visual": "mail-inbox"
-        },
-        {
-          "text": "wähle einen passenden *Entwurf*",
-          "visual": "design-palette"
-        },
-        {
-          "text": "und ergänze Ort und *Uhrzeit*.",
-          "visual": "glass-layers"
-        }
-      ],
-      "heroVisual": "magic-wand"
-    },
-    {
-      "brand": "zapier",
-      "icon": "zap",
-      "title": "Zapier KI",
-      "description": "Routine-Aufgaben *automatisieren*",
-      "captions": [
-        {
-          "text": "Lass Zapier neue *Anfragen*",
-          "visual": "api-chip"
-        },
-        {
-          "text": "aus deinem Postfach automatisch *sortieren*",
-          "visual": "workflow-nodes"
-        },
-        {
-          "text": "und als *Aufgaben* anlegen.",
-          "visual": "checklist"
-        }
-      ],
-      "heroVisual": "lightning-reactor"
-    },
-    {
-      "brand": "apple",
       "icon": "cpu",
-      "title": "Apple Intelligence",
-      "description": "Texte direkt *zusammenfassen*",
-      "captions": [
-        {
-          "text": "Markiere eine lange *Mail*",
-          "visual": "cursor-click"
-        },
-        {
-          "text": "und lass dir mit *Apple* Intelligence",
-          "visual": "neural-network"
-        },
-        {
-          "text": "die wichtigsten *Punkte* zusammenfassen.",
-          "visual": "laptop-screen"
-        }
-      ],
-      "heroVisual": "super-chip"
+      "title": "Gemini Helium",
+      "description": "Eine Million *Tokens*"
+    },
+    {
+      "brand": "claude",
+      "icon": "flask-conical",
+      "title": "Claude Conjectures",
+      "description": "100 Mio. $ für *Forschung*"
+    },
+    {
+      "brand": "mistral",
+      "icon": "unlock",
+      "title": "Mistral 5",
+      "description": "Zwei *Open-Weight-Modelle*"
+    },
+    {
+      "brand": "meta",
+      "icon": "audio-lines",
+      "title": "Muse Realtime",
+      "description": "Voice-API für *Entwickler*"
+    },
+    {
+      "brand": "",
+      "icon": "brain-circuit",
+      "title": "Inkling Interaction",
+      "description": "KI mit *Parallelverarbeitung*"
     }
   ]
 }

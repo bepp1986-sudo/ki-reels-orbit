@@ -4,20 +4,18 @@ import {
   Globe,
   Check,
   Camera,
-  MousePointer2,
-  Palette,
-  Cpu,
   CodeXml,
-  Mic,
   Volume2,
-  Lightbulb,
-  Mail,
-  FileText,
-  Workflow,
-  ShieldCheck,
-  Download,
-  Server,
   ListChecks,
+  Cloud,
+  RefreshCw,
+  Shield,
+  ArrowDown,
+  Mic,
+  Rocket,
+  Image,
+  Coins,
+  MousePointer2,
 } from "lucide-react";
 import type { Motif } from "../data/motifs";
 type Props = { kind: Motif; t: number };
@@ -111,19 +109,11 @@ function laser(t: number, w: number, h: number) {
     </g>
   );
 }
-export function Device({ kind, t }: Props) {
-  const phone = kind === "globe-languages";
-  const camera = ["camera-motion", "photo-frame", "video-lens"].includes(kind);
-  const Symbol =
-    kind === "api-chip"
-      ? Cpu
-      : kind === "design-palette"
-        ? Palette
-        : kind === "cursor-click"
-          ? MousePointer2
-          : CodeXml;
+function Device({ kind, t }: Props) {
+  const phone = kind === "smartphone-app";
+  const camera = kind === "photo-frame";
   return (
-    <Stage kind={kind} t={t}>
+    <>
       {phone ? (
         <g transform="rotate(9)">
           {panel(kind, -97, -164, 194, 324, gold, 32)}
@@ -199,7 +189,7 @@ export function Device({ kind, t }: Props) {
               fill={[gold, cyan, violet][i]}
             />
           ))}
-          <Symbol x={-150} y={-56} size={110} color={gold} style={glow} />
+          <CodeXml x={-150} y={-56} size={110} color={gold} style={glow} />
           {rows(6, (i) => (
             <rect
               x={-12 + (i % 2) * 20}
@@ -213,13 +203,13 @@ export function Device({ kind, t }: Props) {
           {laser(t, 163, 75)}
         </g>
       )}
-    </Stage>
+    </>
   );
 }
-export function Compare({ kind, t }: Props) {
+function Compare({ kind, t }: Props) {
   const progress = clamp((t - 23) / 12);
   return (
-    <Stage kind={kind} t={t} tilt={0.3}>
+    <>
       {rows(2, (i) => (
         <g
           transform={`translate(${i ? 105 : -105} -14) rotate(${(i ? 1 : -1) * (5 + 2 * cos(t / 18))})`}
@@ -264,24 +254,12 @@ export function Compare({ kind, t }: Props) {
           style={glow}
         />
       </g>
-    </Stage>
+    </>
   );
 }
-export function Steps({ kind, t }: Props) {
-  const Symbol =
-    (
-      {
-        "document-page": FileText,
-        "idea-bulb": Lightbulb,
-        "workflow-nodes": Workflow,
-        "mail-inbox": Mail,
-        "shield-guard": ShieldCheck,
-        "download-box": Download,
-        "server-stacks": Server,
-      } as Record<string, typeof Check>
-    )[kind] ?? ListChecks;
+function Steps({ kind, t }: Props) {
   return (
-    <Stage kind={kind} t={t}>
+    <>
       {rows(3, (i) => {
         const u = clamp((t - 12 * i) / 11),
           done = clamp((t - 12 * i - 10) / 9);
@@ -291,7 +269,7 @@ export function Steps({ kind, t }: Props) {
             transform={`translate(${78 * (1 - u) ** 3} ${(i - 1) * 100})`}
           >
             {panel(kind, -182, -38, 364, 76, [cyan, violet, gold][i], 16)}
-            <Symbol
+            <ListChecks
               x={-162}
               y={-22}
               size={44}
@@ -327,14 +305,13 @@ export function Steps({ kind, t }: Props) {
           </g>
         );
       })}
-    </Stage>
+    </>
   );
 }
-export function Signal({ kind, t }: Props) {
-  const audio = ["voice-mic", "audio-speaker", "dna-helix"].includes(kind);
-  const Symbol = kind === "voice-mic" ? Mic : Volume2;
+function Signal({ kind, t }: Props) {
+  const audio = kind === "audio-speaker";
   return (
-    <Stage kind={kind} t={t} tilt={0.55}>
+    <>
       {audio ? (
         <g>
           {rows(31, (i) => {
@@ -353,9 +330,7 @@ export function Signal({ kind, t }: Props) {
               />
             );
           })}
-          {kind !== "dna-helix" && (
-            <Symbol x={-32} y={-161} size={64} color={gold} />
-          )}
+          <Volume2 x={-32} y={-161} size={64} color={gold} />
           <path d="M-182 126H182" stroke={violet} strokeWidth={4} />
           <circle cx={-182 + 364 * clamp(t / 90)} cy={126} r={9} fill={gold} />
         </g>
@@ -422,6 +397,498 @@ export function Signal({ kind, t }: Props) {
           })}
         </g>
       )}
+    </>
+  );
+}
+const move = (x: number, y: number, a = 0) =>
+  `translate(${x} ${y}) rotate(${a})`;
+const dot = (x: number, y: number, r = 6, color = gold) => (
+  <circle cx={x} cy={y} r={r} fill={color} color={color} style={glow} />
+);
+const stroke = (d: string, c = cyan, w = 4) => (
+  <path d={d} stroke={c} strokeWidth={w} fill="none" />
+);
+
+export function RightScene({ kind, t }: Props) {
+  const p = sin(t / 14),
+    f = t / 12,
+    metal = `url(#${kind}-metal)`,
+    glass = `url(#${kind}-glass)`;
+  function content() {
+    switch (kind) {
+      case "smartphone-app":
+      case "photo-frame":
+      case "laptop-screen":
+        return <Device kind={kind} t={t} />;
+      case "search-radar":
+      case "audio-speaker":
+        return <Signal kind={kind} t={t} />;
+      case "diff-scan":
+        return <Compare kind={kind} t={t} />;
+      case "checklist":
+        return <Steps kind={kind} t={t} />;
+      case "api-chip":
+        return (
+          <g transform="rotate(-12)">
+            {rows(4, (i) => (
+              <g transform={move(0, 0, i * 90)}>
+                {rows(8, (j) => (
+                  <g transform={move(j * 23 - 80, 0)}>
+                    {stroke("M0 -110V-147", gold, 10)}
+                    {dot(0, -110 - ((t + j * 5) % 40), 4, cyan)}
+                  </g>
+                ))}
+              </g>
+            ))}
+            {panel(kind, -114, -114, 228, 228)}
+            {panel(kind, -78, -80, 156, 151, cyan)}
+            <text
+              fontSize={80}
+              fill={metal}
+              textAnchor="middle"
+              y={26}
+              fontWeight={900}
+            >
+              AI
+            </text>
+            {laser(t, 91, 61)}
+          </g>
+        );
+      case "globe-languages":
+        return (
+          <>
+            <circle r={135} fill={glass} stroke={cyan} strokeWidth={4} />
+            {rows(6, (i) => (
+              <ellipse
+                rx={135 * Math.abs(sin(f * 0.3 + (i * PI) / 6))}
+                ry={135}
+                stroke={cyan}
+                opacity={0.55}
+                strokeWidth={2}
+                fill="none"
+              />
+            ))}
+            {rows(5, (i) => (
+              <ellipse
+                rx={Math.sqrt(135 ** 2 - ((i - 2) * 46) ** 2)}
+                ry={24}
+                cy={(i - 2) * 46}
+                stroke={mint}
+                opacity={0.55}
+                fill="none"
+                strokeWidth={2}
+              />
+            ))}
+            {rows(3, (i) => (
+              <g transform={move(0, 0, i * 52 - 41)}>
+                <ellipse
+                  rx={181}
+                  ry={57}
+                  fill="none"
+                  stroke={gold}
+                  strokeWidth={3}
+                />
+                {dot(181 * cos(f + i), 57 * sin(f + i), 9)}
+              </g>
+            ))}
+          </>
+        );
+      case "coins-chart":
+        return (
+          <>
+            {rows(4, (i) =>
+              rows(2 + i * 2, (j) => (
+                <g
+                  opacity={clamp((t - j * 4) / 6)}
+                  transform={move(-150 + 100 * i, 123 - j * 25)}
+                >
+                  <rect
+                    x={-43}
+                    y={-11}
+                    width={86}
+                    height={22}
+                    fill={metal}
+                    rx={6}
+                  />
+                  <ellipse
+                    rx={43}
+                    ry={11}
+                    cy={-11}
+                    fill={gold}
+                    stroke="#fff1ba"
+                    strokeWidth={2}
+                  />
+                </g>
+              )),
+            )}
+            {stroke(
+              "M-194 22L-80 -51L-28 -29L166 -152H118 M166 -152V-104",
+              mint,
+              8,
+            )}
+            <Coins x={-190} y={-146} size={67} color={gold} />
+          </>
+        );
+      case "dna-helix":
+        return (
+          <g transform="rotate(-29)">
+            {rows(19, (i) => {
+              const x = 93 * sin(i * 0.36 + f),
+                y = i * 16 - 144;
+              return (
+                <g>
+                  {stroke(`M${-x} ${y}h${2 * x}`, gold, 4)}
+                  {dot(x, y, 9, cyan)}
+                  {dot(-x, y, 9, violet)}
+                </g>
+              );
+            })}
+            {laser(t, 133, 126)}
+          </g>
+        );
+      case "shield-guard":
+        return (
+          <>
+            <Shield
+              size={310}
+              x={-155}
+              y={-155}
+              color={gold}
+              fill={glass}
+              strokeWidth={1}
+            />
+            <path
+              d="M-65 -8l46 46 88 -99"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={1 - clamp(t / 28)}
+              stroke={mint}
+              strokeWidth={17}
+              fill="none"
+              color={mint}
+              style={glow}
+            />
+            {laser(t, 145, 105)}
+          </>
+        );
+      case "server-stacks":
+        return (
+          <g transform="skewY(-7)">
+            {rows(3, (i) => (
+              <g transform={move(-28, (i - 1) * 95)}>
+                {panel(kind, -142, -34, 284, 68, cyan, 12)}
+                {rows(10, (j) => stroke(`M${j * 13 - 116} -13v26`, gold, 5))}
+                {rows(3, (j) =>
+                  dot(
+                    60 + j * 28,
+                    0,
+                    7,
+                    sin(f * 4 + j + i) > 0 ? mint : violet,
+                  ),
+                )}
+                {stroke("M142 0h60v-50", violet, 3)}
+                {dot(202, -(t * 2 + i * 8) % 50)}
+              </g>
+            ))}
+          </g>
+        );
+      case "cloud-sync":
+        return (
+          <>
+            {rows(3, (i) => (
+              <g transform={move((i - 1) * 149, 100)}>
+                {stroke(`M0 0V-66L${(1 - i) * 83} -123`, cyan, 4)}
+                {dot(0, -(t * 2 + i * 23) % 66, 6, mint)}
+                {panel(kind, -46, -26, 92, 55, i === 1 ? gold : cyan, 12)}
+                {rows(2, (j) =>
+                  stroke(
+                    `M-23 ${j * 16 - 9}h${45 - j * 14}`,
+                    i === 1 ? gold : cyan,
+                    5,
+                  ),
+                )}
+              </g>
+            ))}
+            <Cloud
+              x={-157}
+              y={-203}
+              size={314}
+              color={gold}
+              fill={glass}
+              strokeWidth={0.85}
+            />
+            <g transform={move(0, -46, t * 4)}>
+              <RefreshCw size={85} x={-42} y={-42} color={mint} style={glow} />
+            </g>
+          </>
+        );
+      case "download-box":
+        return (
+          <g transform={move(0, 24)}>
+            <path
+              d="M-139 -47L0 -103L139 -47V63L0 123L-139 63Z"
+              fill={glass}
+              stroke={gold}
+              strokeWidth={5}
+            />
+            {stroke("M-139 -47L0 12L139 -47M0 12V123", cyan, 5)}
+            <path
+              d="M-139 -47L-193 -95L-58 -151L0 -103L58 -151L193 -95L139 -47L0 -103Z"
+              fill={metal}
+            />
+            <ArrowDown
+              x={-54}
+              y={-143 + 39 * p}
+              size={108}
+              color={mint}
+              strokeWidth={3}
+              style={glow}
+            />
+          </g>
+        );
+      case "document-page":
+        return (
+          <>
+            {panel(kind, -148, -152, 239, 291)}
+            {rows(7, (i) =>
+              stroke(
+                `M-116 ${i * 33 - 105}h${145 + 24 * cos(i)}`,
+                i === 3 ? gold : cyan,
+                7,
+              ),
+            )}
+            <g transform={move(30 + 56 * p, 18 + 29 * cos(f))}>
+              {stroke("M47 48L120 121", metal, 24)}
+              <circle r={76} fill="#124266dd" stroke={gold} strokeWidth={9} />
+              {rows(3, (i) =>
+                stroke(
+                  `M-47 ${i * 27 - 27}h${94 - i * 9}`,
+                  i === 1 ? gold : mint,
+                  9,
+                ),
+              )}
+            </g>
+          </>
+        );
+      case "scale-balance":
+        return (
+          <>
+            {panel(kind, -107, 111, 214, 31)}
+            {stroke("M0 -122V116", gold, 14)}
+            <g transform={move(0, -85, 11 * p)}>
+              {stroke("M-135 0H135", metal, 12)}
+              {dot(0, 0, 15)}
+              {rows(2, (i) => (
+                <g transform={move(i ? 133 : -133, 0, -11 * p)}>
+                  {stroke("M-67 130L0 0L67 130", cyan, 3)}
+                  <path d="M-70 130H70Q0 232 -70 130" fill={metal} />
+                </g>
+              ))}
+            </g>
+          </>
+        );
+      case "compass-nav":
+        return (
+          <>
+            <circle r={151} fill={glass} stroke={gold} strokeWidth={7} />
+            {rows(32, (i) => (
+              <g transform={move(0, 0, i * 11.25)}>
+                {stroke("M0 -139v" + (i % 4 ? 11 : 25), cyan, 4)}
+              </g>
+            ))}
+            <g transform={move(0, 0, 30 + 42 * p)}>
+              <path d="M0 -120L34 0L0 120L-34 0Z" fill={metal} />
+              <path d="M0 120L34 0H-34Z" fill={cyan} />
+              {dot(0, 0, 12)}
+            </g>
+          </>
+        );
+      case "voice-mic":
+        return (
+          <>
+            {rows(2, (i) => (
+              <g transform={move(i ? 109 : -109, 0)}>
+                {rows(6, (j) => {
+                  const h = 12 + 56 * sin(j + f * 2) ** 2;
+                  return stroke(
+                    `M${j * 17 * (i ? 1 : -1)} ${-h}v${2 * h}`,
+                    cyan,
+                    8,
+                  );
+                })}
+              </g>
+            ))}
+            <Mic
+              x={-116}
+              y={-116}
+              size={232}
+              color={gold}
+              strokeWidth={1.6}
+              style={glow}
+            />
+          </>
+        );
+      case "glass-layers":
+        return (
+          <>
+            {rows(3, (i) => (
+              <g
+                transform={move(
+                  -49 + i * 49,
+                  43 - i * 43 + 10 * sin(f + i),
+                  -10 + i * 8,
+                )}
+              >
+                {panel(kind, -124, -88, 248, 176, [violet, cyan, gold][i])}
+                {i === 2 && (
+                  <Image
+                    x={-78}
+                    y={-77}
+                    size={154}
+                    color={mint}
+                    strokeWidth={1.3}
+                  />
+                )}
+              </g>
+            ))}
+            <MousePointer2
+              x={65 + 41 * p}
+              y={5}
+              size={81}
+              color={gold}
+              fill={glass}
+            />
+          </>
+        );
+      case "calendar-matrix":
+        return (
+          <>
+            {panel(kind, -172, -128, 344, 270)}
+            {rows(2, (i) => stroke(`M${i ? 104 : -104} -153v50`, gold, 16))}
+            {stroke("M-167 -78H167", cyan, 3)}
+            {rows(28, (i) => (
+              <rect
+                x={-151 + (i % 7) * 44}
+                y={-55 + Math.floor(i / 7) * 45}
+                width={36}
+                height={34}
+                rx={6}
+                fill={
+                  i === Math.floor(t / 3) % 28
+                    ? gold
+                    : i % 5 === 0
+                      ? mint
+                      : "#44506a"
+                }
+              />
+            ))}
+          </>
+        );
+      case "prompt-terminal":
+        return (
+          <>
+            {panel(kind, -192, -126, 384, 252, mint)}
+            {rows(3, (i) =>
+              dot(-162 + i * 23, -99, 6, [gold, cyan, violet][i]),
+            )}
+            {stroke("M-158 -53l28 22 -28 22", gold, 8)}
+            <text
+              x={-109}
+              y={-14}
+              fill={mint}
+              fontSize={40}
+              fontFamily="monospace"
+            >
+              {"Prompt".slice(0, Math.floor(t / 4))}
+              {sin(f * 4) > 0 ? "_" : ""}
+            </text>
+            {rows(2, (i) =>
+              stroke(
+                `M-149 ${i * 33 + 37}h${(285 - i * 87) * clamp((t - 24 - i * 12) / 16)}`,
+                cyan,
+                10,
+              ),
+            )}
+          </>
+        );
+      case "rocket-growth":
+        return (
+          <>
+            <path
+              d="M-182 128Q0 119 141 -132"
+              stroke={cyan}
+              strokeWidth={6}
+              fill="none"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={1 - clamp(t / 72)}
+            />
+            {rows(5, (i) => dot(-170 + i * 58, 123 - 9 * i * i, 7))}
+            <Rocket
+              x={-112 + 190 * clamp(t / 72)}
+              y={-8 - 155 * clamp(t / 72) ** 2}
+              size={129}
+              color={gold}
+              fill={glass}
+              style={glow}
+            />
+          </>
+        );
+      case "crystal-prism":
+        return (
+          <>
+            {rows(5, (i) => {
+              const y = (i - 2) * 60;
+              return (
+                <g>
+                  {stroke(
+                    `M25 0L185 ${y}`,
+                    [violet, cyan, mint, gold, "#fc869e"][i],
+                    4,
+                  )}
+                  {dot(185, y, 8, [violet, cyan, mint, gold, "#fc869e"][i])}
+                </g>
+              );
+            })}
+            {rows(4, (i) => (
+              <g transform={move(-197, i * 33 - 49)}>
+                {stroke("M0 0h128", cyan, 2)}
+                {dot((t * 3 + i * 24) % 122, 0, 5)}
+              </g>
+            ))}
+            <g transform={move(-12, 0, 10 * p)}>
+              <path
+                d="M0 -153L110 40L0 152L-110 40Z"
+                fill={glass}
+                stroke={gold}
+                strokeWidth={5}
+              />
+              <path
+                d={`M0 -153L${48 * p} 41L0 152L-110 40Z`}
+                fill="#8859efaa"
+                stroke={cyan}
+                strokeWidth={3}
+              />
+              {stroke("M-110 40H110", mint, 3)}
+              {dot(48 * p, 40, 12)}
+            </g>
+          </>
+        );
+      default: {
+        const missing: never = kind;
+        throw Error(missing);
+      }
+    }
+  }
+  const tilt =
+    kind === "diff-scan"
+      ? 0.3
+      : kind === "search-radar" || kind === "audio-speaker"
+        ? 0.55
+        : 1;
+  return (
+    <Stage kind={kind} t={t} tilt={tilt}>
+      {content()}
     </Stage>
   );
 }

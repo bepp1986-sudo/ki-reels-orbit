@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "start": "remotion studio src/index.ts",
-    "render": "npx remotion render OrbitReel out/orbit.mp4 --concurrency=4 --image-format=jpeg --jpeg-quality=90",
+    "render": "npx remotion render OrbitReel out/orbit.mp4 --concurrency=2 --image-format=jpeg --jpeg-quality=90",
     "still": "remotion still src/index.ts OrbitReel out/frame.png",
     "check": "tsc --noEmit"
   },
