@@ -1,4 +1,4 @@
-import { assignHeroes } from "../data/heroes";
+import { assignHeroes, type Hero } from "../data/heroes";
 import { HeroModel } from "./HeroModel";
 import { Hologram } from "./Hologram";
 import { plan } from "../data/motifs";
@@ -591,11 +591,230 @@ function BrandBadge({ index, time }: Pick<Props, "index" | "time">) {
   );
 }
 
+const modes = {
+  "orbit-sphere": "spin-3d",
+  "gold-medal": "spin-3d",
+  "holo-globe": "spin-3d",
+  "crystal-prism": "spin-3d",
+  "code-cube": "spin-3d",
+  "ai-brain": "pulse-energy",
+  "quantum-core": "pulse-energy",
+  "lightning-reactor": "pulse-energy",
+  "sound-wave-tower": "pulse-energy",
+  "vr-headset": "tilt-pan",
+  "cinema-camera": "tilt-pan",
+  "book-hologram": "tilt-pan",
+  "shield-fortress": "tilt-pan",
+  "rocket-launch": "thrust-rise",
+  "glass-layers": "thrust-rise",
+  "server-monolith": "thrust-rise",
+  "gold-coins-stack": "thrust-rise",
+  "scales-justice": "pendulum-snap",
+  "compass-nav": "pendulum-snap",
+  "cyber-vault": "pendulum-snap",
+  "robot-hand": "pendulum-snap",
+  "puzzle-matrix": "pendulum-snap",
+  "hourglass-time": "pendulum-snap",
+  "satellite-dish": "pendulum-snap",
+  "target-bulls-eye": "pendulum-snap",
+  "dna-helix": "spiral-flow",
+  "microscope-lab": "spiral-flow",
+  "super-chip": "spiral-flow",
+  "magic-wand": "spiral-flow",
+  "cloud-cluster": "spiral-flow",
+} as const satisfies Record<Hero, string>;
+type Mode = (typeof modes)[Hero];
+
+function motion(mode: Mode, t: number) {
+  const angle = (t * PI) / 60;
+  switch (mode) {
+    case "spin-3d":
+      return `rotateX(${16 * sin(angle)}deg) rotateY(${t * 2.4}deg) rotateZ(${9 * cos(angle)}deg)`;
+    case "pulse-energy": {
+      const beat = t % 45;
+      const hit = (offset: number) => Math.exp(-(((beat - offset) / 4) ** 2));
+      return `scale(${1 + 0.085 * hit(10) + 0.046 * hit(20)}) rotateY(${7 * sin(angle)}deg)`;
+    }
+    case "tilt-pan":
+      return `translateX(${21 * sin(angle)}px) rotateY(${29 * sin(angle)}deg) rotateX(${9 * cos(angle)}deg)`;
+    case "thrust-rise": {
+      const u = (t % 90) / 90;
+      const lift = ramp(u * 4) - ramp((u - 0.34) / 0.66);
+      return `translateY(${28 - 90 * lift}px) rotateX(${12 * lift}deg)`;
+    }
+    case "pendulum-snap": {
+      const u = t % 45;
+      const direction = Math.floor(t / 45) % 2 ? -1 : 1;
+      const settle = Math.max(0, u - 17);
+      const swing =
+        direction *
+        (1 -
+          2 * ramp(u / 17) -
+          0.29 * sin(settle * 0.66) * Math.exp(-settle / 6));
+      return `rotateZ(${12 * swing}deg) rotateY(${-14 * swing}deg)`;
+    }
+    case "spiral-flow":
+      return `rotateY(${14 * cos(angle)}deg) rotateZ(${4 * sin(angle)}deg)`;
+  }
+}
+const energyColors = ["#ffd064", "#66faff"];
+function Energy({
+  mode,
+  t,
+  front = false,
+}: {
+  mode: Mode;
+  t: number;
+  front?: boolean;
+}) {
+  if (
+    mode !== "spiral-flow" &&
+    (front || (mode !== "pulse-energy" && mode !== "thrust-rise"))
+  )
+    return null;
+  return (
+    <svg
+      width={540}
+      height={780}
+      style={{ position: "absolute", left: 12, top: 400, overflow: "visible" }}
+    >
+      {mode === "pulse-energy"
+        ? range(4).map((i) => {
+            const u = ((t + 35 + i * 11.25) % 45) / 45;
+            return (
+              <ellipse
+                key={i}
+                cx={270}
+                cy={390}
+                rx={92 + 170 * u}
+                ry={45 + 150 * u}
+                transform={`rotate(-16 270 390)`}
+                fill="none"
+                stroke={energyColors[i % 2]}
+                strokeWidth={5 - 4 * u}
+                opacity={0.84 * sin(PI * u)}
+              />
+            );
+          })
+        : range(mode === "spiral-flow" ? 66 : 32).map((i) => {
+            const spiral = mode === "spiral-flow";
+            const u = (i * 0.618 + t / (spiral ? 110 : 38)) % 1;
+            const a = 4 * PI * u + t * 0.038 + (i % 2) * PI;
+            if (spiral && sin(a) > 0 !== front) return null;
+            const x =
+              270 + (spiral ? 218 * cos(a) : (28 + 86 * u) * sin(i * 77));
+            const y = spiral ? 675 - 570 * u : 498 + 250 * u;
+            const c = energyColors[i % 2];
+            return (
+              <g key={i} opacity={sin(PI * u)} stroke={c} strokeLinecap="round">
+                <path
+                  d={`M${x} ${y}l${spiral ? 34 * sin(a) : 0} ${spiral ? 8 : -32}`}
+                  strokeWidth={2}
+                />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={3 + (i % 3)}
+                  fill="white"
+                  strokeWidth={3}
+                />
+              </g>
+            );
+          })}
+    </svg>
+  );
+}
+function Beam({ age }: { age: number }) {
+  const u = ramp(age / 21),
+    x = 380 + 326 * u,
+    y = 754 - 250 * u + 104 * u * u;
+  const light = 1 - ramp((age - 15) / 9);
+  const d = "M380 754 Q543 629 706 608";
+  return (
+    <svg
+      width={1080}
+      height={900}
+      style={{ position: "absolute", top: 0, left: 0, overflow: "visible" }}
+    >
+      <defs>
+        <linearGradient id="linkEnergy">
+          <stop stopColor="#ffc041" stopOpacity={0} />
+          <stop offset=".31" stopColor="#ffdc72" />
+          <stop offset=".75" stopColor="#58f6ff" />
+          <stop offset="1" stopColor="#58f6ff" stopOpacity={0} />
+        </linearGradient>
+        <radialGradient id="linkFlash">
+          <stop stopColor="white" />
+          <stop offset=".18" stopColor="#fff5aa" />
+          <stop
+            offset=".42"
+            stopColor={u < 0.5 ? "#ffbf43" : "#5eeeff"}
+            stopOpacity={0.6}
+          />
+          <stop offset="1" stopColor="#ffffff00" />
+        </radialGradient>
+      </defs>
+      {[19, 8, 2].map((w, i) => (
+        <path
+          key={w}
+          d={d}
+          fill="none"
+          stroke="url(#linkEnergy)"
+          strokeWidth={w}
+          opacity={[0.07, 0.2, 0.9][i] * (0.24 + 0.76 * light)}
+        />
+      ))}
+      <g
+        opacity={light}
+        transform={`translate(${x} ${y}) rotate(${(Math.atan2(-250 + 208 * u, 326) * 180) / PI})`}
+      >
+        <ellipse rx={57} ry={30} fill="url(#linkFlash)" />
+        <path d="M-65 0 L0 -4 L28 0 L0 4Z" fill="#ffffeb" />
+      </g>
+    </svg>
+  );
+}
+function SceneTransition({
+  index,
+  time,
+  step,
+}: {
+  index: number;
+  time: number;
+  step: number;
+}) {
+  const current = Math.floor(time / step),
+    age = time % step;
+  const mix = ramp(age / 16);
+  return scenes[index].map((kind, i) => {
+    const outgoing = i === current - 1;
+    if (i !== current && !(outgoing && mix < 1)) return null;
+    const amount = outgoing ? mix : 1 - mix;
+    const direction = outgoing ? 1 : -1;
+    return (
+      <AbsoluteFill
+        key={i}
+        style={{
+          overflow: "visible",
+          transformOrigin: "785px 595px",
+          opacity: 1 - amount,
+          transform: `perspective(1050px) translateX(${direction * 84 * amount}px) rotateY(${direction * 78 * amount}deg) scale(${1 - 0.38 * amount})`,
+        }}
+      >
+        <Hologram kind={kind} t={time - i * step} />
+      </AbsoluteFill>
+    );
+  });
+}
+
 const heroPlan = assignHeroes(episode.cards);
 export function LiveVisualStage(props: Props) {
   const { index, time } = props;
   const card = episode.cards[index];
   const hero = heroPlan[index];
+  const mode = modes[hero];
+  const clock =
+    time * (hero === "book-hologram" ? 0.78 : hero === "magic-wand" ? 1.14 : 1);
   const scene = ["orbit-sphere", "gold-medal", "glass-layers"].indexOf(hero);
   const Stage = [Sphere, Medal, Architecture][scene];
   const phase = time / props.phaseFrames;
@@ -639,6 +858,8 @@ export function LiveVisualStage(props: Props) {
           }}
         />
       }
+      <Beam age={time % props.phaseFrames} />
+      <Energy mode={mode} t={clock} />
       {scene === 1 && satellites}
       <AbsoluteFill
         style={{
@@ -655,11 +876,16 @@ export function LiveVisualStage(props: Props) {
             (-5 * close + enter * 12) +
             "deg) scale(" +
             scale +
-            ")",
+            ") " +
+            motion(mode, clock),
         }}
       >
         {scene < 0 ? (
-          <HeroModel kind={hero} time={time} />
+          <HeroModel
+            kind={hero}
+            time={time}
+            reflection={mode === "tilt-pan" ? sin((clock * PI) / 60) : 0}
+          />
         ) : scene === 0 ? (
           <AbsoluteFill
             style={{
@@ -690,6 +916,7 @@ export function LiveVisualStage(props: Props) {
           />
         )}
       </AbsoluteFill>
+      <Energy mode={mode} t={clock} front />
       {scene !== 1 && satellites}
       {detail && (
         <svg
@@ -719,10 +946,7 @@ export function LiveVisualStage(props: Props) {
         </svg>
       )}
       <BrandBadge index={index} time={time} />
-      <Hologram
-        kind={scenes[index][Math.floor(phase)]}
-        t={time % props.phaseFrames}
-      />
+      <SceneTransition index={index} time={time} step={props.phaseFrames} />
       <div
         style={{
           position: "absolute",

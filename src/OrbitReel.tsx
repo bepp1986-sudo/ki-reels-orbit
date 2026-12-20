@@ -154,6 +154,7 @@ function Overview({ outro }: { outro: boolean }) {
             >
               {logo ? (
                 <svg
+                  style={{ overflow: "visible" }}
                   width={64}
                   height={64}
                   viewBox="0 0 24 24"

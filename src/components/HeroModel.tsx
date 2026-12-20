@@ -681,7 +681,15 @@ function manyPoints(angle: number) {
   );
 }
 
-export function HeroModel({ kind, time }: { kind: Hero; time: number }) {
+export function HeroModel({
+  kind,
+  time,
+  reflection,
+}: {
+  kind: Hero;
+  time: number;
+  reflection: number;
+}) {
   return (
     <svg
       style={{
@@ -689,7 +697,6 @@ export function HeroModel({ kind, time }: { kind: Hero; time: number }) {
         left: 22,
         top: 460,
         overflow: "visible",
-        transform: `perspective(1050px) translateY(${13 * sin(time / 21)}px) rotateY(${12 * sin(time / 35)}deg) rotateX(${6 * cos(time / 34)}deg)`,
       }}
       viewBox="-260 -330 520 660"
       width={520}
@@ -716,7 +723,13 @@ export function HeroModel({ kind, time }: { kind: Hero; time: number }) {
             "#647699",
           ],
         }).map(([id, colors]) => (
-          <linearGradient key={id} id={id} x2="95%" y2="31%">
+          <linearGradient
+            key={id}
+            id={id}
+            gradientTransform={`translate(${0.23 * reflection} 0)`}
+            x2="95%"
+            y2="31%"
+          >
             {colors.map((c, i) => (
               <stop key={i} offset={i / 5} stopColor={c} />
             ))}
@@ -729,7 +742,16 @@ export function HeroModel({ kind, time }: { kind: Hero; time: number }) {
           <stop offset=".91" stopColor="#803307" />
           <stop offset="1" stopColor="#ffca55" />
         </radialGradient>
-        <radialGradient id="heroGlass" cx=".24" cy=".16" r=".99">
+        <radialGradient
+          id="heroGlass"
+          cx={
+            0.24 +
+            0.52 * Math.max(0, reflection) +
+            0.2 * Math.min(0, reflection)
+          }
+          cy=".16"
+          r=".99"
+        >
           <stop stopColor="white" />
           <stop offset=".13" stopColor="#5cdbff" />
           <stop offset=".39" stopColor="#2950aa" />

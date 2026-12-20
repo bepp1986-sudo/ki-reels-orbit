@@ -134,12 +134,12 @@ export function Hologram({ kind, t }: { kind: Model; t: number }) {
         }}
       >
         <defs>
-          <radialGradient id="aura">
+          <radialGradient id={`aura-${kind}`}>
             <stop stopColor={color} stopOpacity=".33" />
             <stop offset="1" stopColor={color} stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle r="375" fill="url(#aura)" />
+        <circle r="375" fill={`url(#aura-${kind})`} />
         {effect === "radar" && (
           <path
             d="M0 0L260 0A260 260 0 0 0 184 -184Z"
@@ -210,6 +210,7 @@ export function Hologram({ kind, t }: { kind: Model; t: number }) {
                     : "#844514"
             }
             style={{
+              overflow: "visible",
               position: "absolute",
               left: 115,
               top: 115,
@@ -261,7 +262,7 @@ export function Hologram({ kind, t }: { kind: Model; t: number }) {
           >
             <Icon
               size={74}
-              style={{ filter: "drop-shadow(0 0 6px currentColor)" }}
+              style={{ overflow: "visible", filter: "drop-shadow(0 0 6px currentColor)" }}
             />
           </div>
         );
