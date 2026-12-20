@@ -1,4 +1,5 @@
-import { TopicIllustration } from "./TopicIllustration";
+import { Hologram } from "./Hologram";
+import { plan } from "../data/motifs";
 import { KeywordText } from "./KeywordText";
 import { resolveBrandLogo } from "./brandLogo";
 import { AbsoluteFill } from "remotion";
@@ -445,8 +446,8 @@ function Satellites({
   center: number;
   scene: number;
 }) {
-  const radius = scene ? 208 : 360;
-  const height = scene === 2 ? 364 : scene ? 273 : 335;
+  const radius = 208;
+  const height = scene === 2 ? 364 : 273;
   return (
     <svg
       width={1080}
@@ -521,19 +522,25 @@ function Satellites({
   );
 }
 
+const scenes = plan(
+  episode.cards.map((card) => ({
+    ...card,
+    captions: card.captions.map((c) => ({ text: c.text, visual: c.direction })),
+  })),
+);
 function BrandBadge({ index, time }: Pick<Props, "index" | "time">) {
   const logo = resolveBrandLogo(episode.cards[index].brand);
   if (!logo) return null;
   const gemini =
     logo.hex === "4285F4" &&
     logo.path === resolveBrandLogo("googlegemini")?.path;
-  const sphere = index % 3 === 0;
+
   return (
     <div
       style={{
         position: "absolute",
-        left: sphere ? 76 : 64,
-        top: sphere ? 405 : 367,
+        left: 64,
+        top: 367,
         width: 96,
         height: 96,
         borderRadius: "50%",
@@ -590,8 +597,8 @@ export function LiveVisualStage(props: Props) {
   const phase = time / props.phaseFrames;
   const enter = 1 - ramp(phase * 3);
   const detail = phase >= 2;
-  const center = scene ? 282 : 540;
-  const pan = detail ? sin((phase - 2) * 2 * PI) * (scene ? 9 : 16) : 0;
+  const center = 282;
+  const pan = detail ? sin((phase - 2) * 2 * PI) * 9 : 0;
   const close = ramp((phase - 2) * 6);
   const tilt = enter * -24 + close * (15 + 4 * sin(phase * PI * 2));
   const pulse = sin(PI * ramp((time % props.phaseFrames) / 14));
@@ -609,11 +616,11 @@ export function LiveVisualStage(props: Props) {
         color: props.accent,
         background:
           "radial-gradient(ellipse 52% 28% at " +
-          (scene ? 27 : 50) +
+          27 +
           "% 41%,#f59e0b21,transparent)",
       }}
     >
-      {phase < 1 && (
+      {
         <div
           style={{
             position: "absolute",
@@ -623,12 +630,11 @@ export function LiveVisualStage(props: Props) {
             height: 780,
             background: "linear-gradient(#ffdd8766,#f59e0b15,transparent)",
             clipPath: "polygon(43% 0,57% 0,100% 100%,0 100%)",
-            opacity:
-              (0.66 + 0.3 * cos(time / 6)) * (1 - ramp((phase - 0.78) * 5)),
+            opacity: 0.66 + 0.3 * cos(time / 6),
             maskImage: "linear-gradient(transparent,black 28%,transparent)",
           }}
         />
-      )}
+      }
       {scene === 1 && satellites}
       <AbsoluteFill
         style={{
@@ -648,14 +654,25 @@ export function LiveVisualStage(props: Props) {
             ")",
         }}
       >
-        <Stage {...props} time={motionTime} />
+        {scene === 0 ? (
+          <AbsoluteFill
+            style={{
+              transformOrigin: "540px 790px",
+              transform: "translateX(-258px) scale(.51)",
+            }}
+          >
+            <Sphere {...props} time={motionTime} />
+          </AbsoluteFill>
+        ) : (
+          <Stage {...props} time={motionTime} />
+        )}
         {detail && (
           <div
             style={{
               position: "absolute",
               pointerEvents: "none",
-              left: center - (scene ? 214 : 300),
-              width: scene ? 428 : 600,
+              left: center - 214,
+              width: 428,
               top: 790 - (scene === 1 ? 184 : 282) * cos((phase - 2) * PI * 3),
               height: 5,
               borderRadius: 6,
@@ -685,11 +702,7 @@ export function LiveVisualStage(props: Props) {
             return (
               <circle
                 key={i}
-                cx={
-                  center +
-                  (scene ? 255 : 414) * sin(i * 42) +
-                  9 * cos(time / 10 + i)
-                }
+                cx={center + 255 * sin(i * 42) + 9 * cos(time / 10 + i)}
                 cy={1170 - 750 * life}
                 r={3 * (1.6 + (i % 4))}
                 fill="url(#spark)"
@@ -700,61 +713,42 @@ export function LiveVisualStage(props: Props) {
         </svg>
       )}
       {scene !== 1 && <BrandBadge index={index} time={time} />}
-      <TopicIllustration
-        card={card}
-        caption={card.captions[Math.floor(phase)]}
-        time={time % props.phaseFrames}
-        below={scene === 0}
+      <Hologram
+        kind={scenes[index][Math.floor(phase)]}
+        t={time % props.phaseFrames}
       />
-      {scene === 0 ? (
+      <div
+        style={{
+          position: "absolute",
+          top: 930,
+          left: 575,
+          width: 440,
+          overflowWrap: "anywhere",
+          transform: "translateY(calc(-50% + " + 10 * sin(time / 36) + "px))",
+        }}
+      >
         <div
           style={{
-            position: "absolute",
-            top: 336,
-            left: 70,
-            width: 940,
-            fontWeight: 700,
-            fontSize: 42,
+            width: 72,
+            height: 6,
+            borderRadius: 6,
+            background: "#fbbf24",
+            boxShadow: "0 0 16px #f59e0b",
+            marginBottom: 26,
+          }}
+        />
+        <div
+          style={{
+            fontSize: 46,
             lineHeight: 1.52,
+            fontWeight: 700,
             color: "#fff6e6",
+            textWrap: "balance",
           }}
         >
           <KeywordText text={card.description} age={time} />
         </div>
-      ) : (
-        <div
-          style={{
-            position: "absolute",
-            top: 930,
-            left: 575,
-            width: 440,
-            overflowWrap: "anywhere",
-            transform: "translateY(calc(-50% + " + 10 * sin(time / 36) + "px))",
-          }}
-        >
-          <div
-            style={{
-              width: 72,
-              height: 6,
-              borderRadius: 6,
-              background: "#fbbf24",
-              boxShadow: "0 0 16px #f59e0b",
-              marginBottom: 26,
-            }}
-          />
-          <div
-            style={{
-              fontSize: 46,
-              lineHeight: 1.52,
-              fontWeight: 700,
-              color: "#fff6e6",
-              textWrap: "balance",
-            }}
-          >
-            <KeywordText text={card.description} age={time} />
-          </div>
-        </div>
-      )}
+      </div>
     </AbsoluteFill>
   );
 }

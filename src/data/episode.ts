@@ -29,6 +29,7 @@ export function resolveCaption(input: Input) {
     keys.find((k) => patterns[k].test(s.toLowerCase()));
   return {
     text,
+    direction: visual,
     visual:
       keys.find((k) => k === visual) ??
       match(text.match(/\*([^*]+)\*/)?.[1] ?? "") ??

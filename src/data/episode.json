@@ -13,7 +13,7 @@
       "captions": [
         {
           "text": "Fotografiere das *Etikett* deines Pullovers",
-          "visual": "start-image"
+          "visual": "photo-frame"
         },
         {
           "text": "und frag ChatGPT, was die *Symbole*",
@@ -21,7 +21,7 @@
         },
         {
           "text": "für die nächste *Wäsche* bedeuten.",
-          "visual": "fact-check"
+          "visual": "multimodal-orbit"
         }
       ]
     },
@@ -33,7 +33,7 @@
       "captions": [
         {
           "text": "Lade beide *Vertragsfassungen* hoch",
-          "visual": "docs-compare"
+          "visual": "scale-balance"
         },
         {
           "text": "und lass Claude geänderte *Fristen*",
@@ -41,7 +41,7 @@
         },
         {
           "text": "mit den jeweiligen *Seitenzahlen* auflisten.",
-          "visual": "highlight-lines"
+          "visual": "document-page"
         }
       ]
     },
@@ -53,15 +53,15 @@
       "captions": [
         {
           "text": "Erzähl Gemini von deiner *Party*,",
-          "visual": "bullets"
+          "visual": "voice-mic"
         },
         {
           "text": "nenne die Interessen deiner *Gäste*",
-          "visual": "audience"
+          "visual": "globe-languages"
         },
         {
           "text": "und sammle gemeinsam passende *Spielideen*.",
-          "visual": "outline"
+          "visual": "idea-bulb"
         }
       ]
     },
@@ -73,15 +73,15 @@
       "captions": [
         {
           "text": "Beschreibe Canva deine gewünschte *Einladung*,",
-          "visual": "prompt-box"
+          "visual": "mail-inbox"
         },
         {
           "text": "wähle einen passenden *Entwurf*",
-          "visual": "style-grid"
+          "visual": "design-palette"
         },
         {
           "text": "und ergänze Ort und *Uhrzeit*.",
-          "visual": "layout-frame"
+          "visual": "glass-layers"
         }
       ]
     },
@@ -93,11 +93,11 @@
       "captions": [
         {
           "text": "Lass Zapier neue *Anfragen*",
-          "visual": "prompt-box"
+          "visual": "api-chip"
         },
         {
           "text": "aus deinem Postfach automatisch *sortieren*",
-          "visual": "notes-sort"
+          "visual": "workflow-nodes"
         },
         {
           "text": "und als *Aufgaben* anlegen.",
@@ -113,15 +113,15 @@
       "captions": [
         {
           "text": "Markiere eine lange *Mail*",
-          "visual": "highlight-lines"
+          "visual": "cursor-click"
         },
         {
           "text": "und lass dir mit *Apple* Intelligence",
-          "visual": "bullets"
+          "visual": "neural-network"
         },
         {
           "text": "die wichtigsten *Punkte* zusammenfassen.",
-          "visual": "checklist"
+          "visual": "laptop-screen"
         }
       ]
     }
