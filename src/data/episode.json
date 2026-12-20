@@ -1,27 +1,129 @@
 {
-  "tag": "KI-Grundlagen",
-  "headline": "Nicht jedes *KI-Modell* kann das Gleiche",
-  "subHeadline": "Verschiedene KI-Modelle sind auf unterschiedliche *Aufgaben* und Arten von Daten spezialisiert.",
-  "secondsPerCard": 18,
+  "tag": "KI-Hacks",
+  "headline": "6 *KI-Tricks*, die dir Zeit sparen",
+  "subHeadline": "So nutzt du *KI* clever im Alltag.",
+  "outroTitle": "Welchen *Trick* nutzt du schon?",
+  "secondsPerCard": 9,
   "cards": [
     {
-      "icon": "MessageSquare",
-      "title": "Sprachmodelle",
-      "description": "Texte verstehen und schreiben",
-      "caption": "Die Spezialisten für *Sprache*"
+      "brand": "openai",
+      "icon": "sparkles",
+      "title": "ChatGPT Vision",
+      "description": "Fotos sofort *erklären*",
+      "captions": [
+        {
+          "text": "Fotografiere das *Etikett* deines Pullovers",
+          "visual": "start-image"
+        },
+        {
+          "text": "und frag ChatGPT, was die *Symbole*",
+          "visual": "search-radar"
+        },
+        {
+          "text": "für die nächste *Wäsche* bedeuten.",
+          "visual": "fact-check"
+        }
+      ]
     },
     {
-      "icon": "Image",
-      "title": "Bildmodelle",
-      "description": "Bilder analysieren und erzeugen",
-      "caption": "Künstliche Intelligenz für *Bilder*"
+      "brand": "claude",
+      "icon": "layers",
+      "title": "Claude Analyse",
+      "description": "Lange PDFs *vergleichen*",
+      "captions": [
+        {
+          "text": "Lade beide *Vertragsfassungen* hoch",
+          "visual": "docs-compare"
+        },
+        {
+          "text": "und lass Claude geänderte *Fristen*",
+          "visual": "diff-scan"
+        },
+        {
+          "text": "mit den jeweiligen *Seitenzahlen* auflisten.",
+          "visual": "highlight-lines"
+        }
+      ]
     },
     {
-      "icon": "Layers",
-      "title": "Multimodale Modelle",
-      "description": "Mehrere Datentypen gemeinsam verarbeiten",
-      "caption": "Mehrere *Fähigkeiten* vereint"
+      "brand": "googlegemini",
+      "icon": "mic",
+      "title": "Gemini Live",
+      "description": "Frei per *Sprache* brainstormen",
+      "captions": [
+        {
+          "text": "Erzähl Gemini von deiner *Party*,",
+          "visual": "bullets"
+        },
+        {
+          "text": "nenne die Interessen deiner *Gäste*",
+          "visual": "audience"
+        },
+        {
+          "text": "und sammle gemeinsam passende *Spielideen*.",
+          "visual": "outline"
+        }
+      ]
+    },
+    {
+      "brand": "canva",
+      "icon": "sparkles",
+      "title": "Canva Magic",
+      "description": "Designs in *Sekunden* bauen",
+      "captions": [
+        {
+          "text": "Beschreibe Canva deine gewünschte *Einladung*,",
+          "visual": "prompt-box"
+        },
+        {
+          "text": "wähle einen passenden *Entwurf*",
+          "visual": "style-grid"
+        },
+        {
+          "text": "und ergänze Ort und *Uhrzeit*.",
+          "visual": "layout-frame"
+        }
+      ]
+    },
+    {
+      "brand": "zapier",
+      "icon": "zap",
+      "title": "Zapier KI",
+      "description": "Routine-Aufgaben *automatisieren*",
+      "captions": [
+        {
+          "text": "Lass Zapier neue *Anfragen*",
+          "visual": "prompt-box"
+        },
+        {
+          "text": "aus deinem Postfach automatisch *sortieren*",
+          "visual": "notes-sort"
+        },
+        {
+          "text": "und als *Aufgaben* anlegen.",
+          "visual": "checklist"
+        }
+      ]
+    },
+    {
+      "brand": "apple",
+      "icon": "cpu",
+      "title": "Apple Intelligence",
+      "description": "Texte direkt *zusammenfassen*",
+      "captions": [
+        {
+          "text": "Markiere eine lange *Mail*",
+          "visual": "highlight-lines"
+        },
+        {
+          "text": "und lass dir mit *Apple* Intelligence",
+          "visual": "bullets"
+        },
+        {
+          "text": "die wichtigsten *Punkte* zusammenfassen.",
+          "visual": "checklist"
+        }
+      ]
     }
-  ],
-  "outroTitle": "Welches *KI-Modell* nutzt du?"
+  ]
 }
