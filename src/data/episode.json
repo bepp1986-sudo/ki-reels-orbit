@@ -23,7 +23,8 @@
           "text": "für die nächste *Wäsche* bedeuten.",
           "visual": "multimodal-orbit"
         }
-      ]
+      ],
+      "heroVisual": "vr-headset"
     },
     {
       "brand": "claude",
@@ -43,7 +44,8 @@
           "text": "mit den jeweiligen *Seitenzahlen* auflisten.",
           "visual": "document-page"
         }
-      ]
+      ],
+      "heroVisual": "book-hologram"
     },
     {
       "brand": "googlegemini",
@@ -63,7 +65,8 @@
           "text": "und sammle gemeinsam passende *Spielideen*.",
           "visual": "idea-bulb"
         }
-      ]
+      ],
+      "heroVisual": "sound-wave-tower"
     },
     {
       "brand": "canva",
@@ -83,7 +86,8 @@
           "text": "und ergänze Ort und *Uhrzeit*.",
           "visual": "glass-layers"
         }
-      ]
+      ],
+      "heroVisual": "magic-wand"
     },
     {
       "brand": "zapier",
@@ -103,7 +107,8 @@
           "text": "und als *Aufgaben* anlegen.",
           "visual": "checklist"
         }
-      ]
+      ],
+      "heroVisual": "lightning-reactor"
     },
     {
       "brand": "apple",
@@ -123,7 +128,8 @@
           "text": "die wichtigsten *Punkte* zusammenfassen.",
           "visual": "laptop-screen"
         }
-      ]
+      ],
+      "heroVisual": "super-chip"
     }
   ]
 }

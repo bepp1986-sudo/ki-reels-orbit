@@ -42,6 +42,7 @@ export type Card = {
   description: string;
   icon: string;
   brand?: string;
+  heroVisual?: string;
   visualType?: string;
   captions: [Caption, Caption, Caption];
 };

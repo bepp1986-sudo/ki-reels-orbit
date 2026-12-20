@@ -1,3 +1,5 @@
+import { assignHeroes } from "../data/heroes";
+import { HeroModel } from "./HeroModel";
 import { Hologram } from "./Hologram";
 import { plan } from "../data/motifs";
 import { KeywordText } from "./KeywordText";
@@ -589,10 +591,12 @@ function BrandBadge({ index, time }: Pick<Props, "index" | "time">) {
   );
 }
 
+const heroPlan = assignHeroes(episode.cards);
 export function LiveVisualStage(props: Props) {
   const { index, time } = props;
   const card = episode.cards[index];
-  const scene = index % 3;
+  const hero = heroPlan[index];
+  const scene = ["orbit-sphere", "gold-medal", "glass-layers"].indexOf(hero);
   const Stage = [Sphere, Medal, Architecture][scene];
   const phase = time / props.phaseFrames;
   const enter = 1 - ramp(phase * 3);
@@ -604,7 +608,7 @@ export function LiveVisualStage(props: Props) {
   const pulse = sin(PI * ramp((time % props.phaseFrames) / 14));
   const scale = 1 + 0.09 * close - enter * 0.24 + 0.024 * pulse;
   const satellites =
-    phase >= 1 && phase < 2.6 ? (
+    scene >= 0 && phase >= 1 && phase < 2.6 ? (
       <Satellites phase={phase} time={time} center={center} scene={scene} />
     ) : null;
   const motionTime =
@@ -654,7 +658,9 @@ export function LiveVisualStage(props: Props) {
             ")",
         }}
       >
-        {scene === 0 ? (
+        {scene < 0 ? (
+          <HeroModel kind={hero} time={time} />
+        ) : scene === 0 ? (
           <AbsoluteFill
             style={{
               transformOrigin: "540px 790px",
@@ -666,7 +672,7 @@ export function LiveVisualStage(props: Props) {
         ) : (
           <Stage {...props} time={motionTime} />
         )}
-        {detail && (
+        {scene >= 0 && detail && (
           <div
             style={{
               position: "absolute",
@@ -712,7 +718,7 @@ export function LiveVisualStage(props: Props) {
           })}
         </svg>
       )}
-      {scene !== 1 && <BrandBadge index={index} time={time} />}
+      <BrandBadge index={index} time={time} />
       <Hologram
         kind={scenes[index][Math.floor(phase)]}
         t={time % props.phaseFrames}
