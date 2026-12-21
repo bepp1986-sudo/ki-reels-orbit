@@ -1,14 +1,14 @@
 {
-  "tag": "KI & Finanzen",
-  "headline": "*Fünf* Sterne, alles echt?",
-  "subHeadline": "Amazon-Bewertungen gratis mit *ChatGPT* vergleichen",
-  "outroTitle": "Welchen *Bewertungen* vertraust du?",
+  "tag": "KI-News",
+  "headline": "Ein *Foto* ändert, wer vorn liegt",
+  "subHeadline": "Drei Modelle führen bei drei verschiedenen *Aufgaben*",
+  "outroTitle": "Welche *Aufgabe* würdest du testen?",
   "cards": [
-    { "brand": "openai", "icon": "sparkles", "title": "ChatGPT", "description": "*Texte* gratis vergleichen" },
-    { "brand": "", "icon": "copy", "title": "Wiederholungen", "description": "Gleiche *Sätze* markieren" },
-    { "brand": "", "icon": "megaphone", "title": "Werbesprache", "description": "Übertriebenes *Lob* erkennen" },
-    { "brand": "", "icon": "search", "title": "Nutzung", "description": "Konkrete *Details* suchen" },
-    { "brand": "", "icon": "file-text", "title": "Original", "description": "*Fundstellen* im Kontext lesen" },
-    { "brand": "", "icon": "star", "title": "Drei Sterne", "description": "Konkrete *Kritik* lesen" }
+    { "brand": "googlegemini", "icon": "pen-line", "title": "Geschichten", "description": "Gemini liegt beim kreativen *Schreiben* knapp vorn" },
+    { "brand": "claude", "icon": "image", "title": "Schreiben nach Bild", "description": "Claude führt bei Geschichten mit *Bildvorlage*" },
+    { "brand": "openai", "icon": "code", "title": "Seitenbau", "description": "GPT-6.3 Astra führt beim Bau von *Web-Apps*" },
+    { "brand": "", "icon": "notebook-pen", "title": "Geschichtenidee", "description": "Starte mit zwei *Stichwörtern*" },
+    { "brand": "", "icon": "smartphone", "title": "Handyansicht", "description": "Prüfe die Seite auf dem *Handy*" },
+    { "brand": "", "icon": "calendar", "title": "21.12.2026", "description": "Platzierungen aus drei *Arena-Ranglisten*" }
   ]
 }

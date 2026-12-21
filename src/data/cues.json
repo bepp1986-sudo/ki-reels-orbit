@@ -1,11 +1,11 @@
 [
-[36,"Entlarve versteckte *Kosten*.",100],
-[231,"Nutze kostenlose *KI*.",277],
-[396,"Finde sämtliche *Zusatzkosten*.",455],
-[660,"Wann endet dein *Rabatt*?",694],
-[914,"Vorsicht beim *Strombonus*.",940],
-[1131,"Prüfe deine *Preisgarantie*.",1158],
-[1326,"Kontrolliere die *Gesamtkosten*.",1370],
-[1530,"Überprüfe jede *Fundstelle*.",1560],
-[1746,"",0]
+[0, "Stell dir vor, du willst eine *Geschichte* schreiben.", 54],
+[120, "Gemini liegt bei *Geschichten* knapp vorn.", 156],
+[240, "Zwei *Stichwörter* reichen als Start.", 256],
+[390, "Mit einem Foto liegt *Claude* vorn.", 430],
+[510, "Aus dem Bild wird eine *Szene*.", 577],
+[690, "Beim Seitenbau führt *GPT*.", 736],
+[840, "Prüf die Seite am *Handy*.", 886],
+[990, "Welche *Aufgabe* würdest du testen?", 1005],
+[1140, "", 0]
 ]
