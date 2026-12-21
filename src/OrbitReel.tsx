@@ -14,14 +14,15 @@ import {
   LiveVisualStage,
   starts,
   outroStart,
-  eventFrame,
+  IntroFX,
+  Wipe,
   Decor,
   Logo,
   gold,
   box,
   pulse,
 } from "./components/LiveVisualStage";
-import { Bookmark } from "lucide-react";
+import { Bookmark, MousePointer2 } from "lucide-react";
 
 function Words({ value, at }: { value: string; at: number }) {
   const f = useCurrentFrame();
@@ -64,14 +65,14 @@ function Overview({ f }: { f: number }) {
           position: "absolute",
           top: 172,
           width: "100%",
-          fontSize: outro ? 83 : 88,
+          fontSize: outro ? 68 : 88,
           lineHeight: 1.21,
           textWrap: "balance",
         }}
       >
         <Words
           value={outro ? episode.outroTitle : episode.headline}
-          at={outro ? 1474 : 6}
+          at={outro ? 1900 : 6}
         />
       </div>
       <div
@@ -134,6 +135,20 @@ function Overview({ f }: { f: number }) {
           </div>
         ))}
       </div>
+      {!outro && <IntroFX f={f} />}
+      {outro && Math.abs(f - outroStart - 76) < 22 && (
+        <MousePointer2
+          size={92}
+          fill="white"
+          color="black"
+          style={{
+            position: "absolute",
+            left: 740,
+            top: 1420 + Math.abs(f - outroStart - 76) * 4,
+            zIndex: 1,
+          }}
+        />
+      )}
       {outro && (
         <div
           style={{
@@ -147,7 +162,7 @@ function Overview({ f }: { f: number }) {
             fontSize: 52,
             padding: "20px 0",
             boxShadow: "0 8px #92600e,0 0 42px #ffbd2344",
-            transform: "scale(" + pulse(f - (outroStart + 12)) + ")",
+            transform: "scale(" + pulse(f - (outroStart + 68)) + ")",
           }}
         >
           <Bookmark size={46} /> Speichern &amp; folgen
@@ -156,37 +171,12 @@ function Overview({ f }: { f: number }) {
     </>
   );
 }
-const beats = (scene: number, ...times: number[]) =>
-  times.map((t) => eventFrame(scene, t));
 const effects: [string, ...number[]][] = [
-  [
-    "whoosh",
-    starts[0],
-    ...starts.slice(1, 8).map((start, i) => start - (i === 3 ? 10 : 14)),
-    outroStart,
-  ],
-  ["coin", ...beats(0, 56, 90, 128)],
-  [
-    "pop",
-    ...beats(0, 50),
-    ...beats(1, 58),
-    ...beats(2, 26, 46, 66),
-    ...beats(3, 30, 50, 70, 90, 110),
-    ...beats(4, 26, 46, 66, 86),
-    ...beats(5, 40, 52, 64, 76, 88, 100),
-    ...beats(7, 20),
-    outroStart + 12,
-  ],
-  ["click", ...beats(6, 30, 78, 168)],
-  [
-    "chime",
-    0,
-    ...beats(1, 66),
-    ...beats(4, 99),
-    ...beats(5, 110),
-    ...beats(7, 60),
-    1474,
-  ],
+  ["whoosh", ...starts.map((x) => x - 9)],
+  ["coin", 24, 226, 630, 1630],
+  ["pop", 201, 497, 528, 559, 779, 834, 1080, 1330, 1735],
+  ["click", 323, 1060, 1415, outroStart + 76],
+  ["chime", 387, 905, 1595],
 ];
 export function OrbitReel() {
   const f = useCurrentFrame();
@@ -221,9 +211,10 @@ export function OrbitReel() {
         {episode.tag}
         <div style={{ flex: 1, height: 2, background: "#856531" }} />
       </div>
-      <Decor f={f} />
+      <Decor f={Math.min(f, 1930)} />
+      <Wipe f={f} />
       {f < starts[0] || f >= outroStart ? (
-        <Overview f={f} />
+        <Overview f={Math.min(f, 1930)} />
       ) : (
         <LiveVisualStage frame={f} />
       )}
