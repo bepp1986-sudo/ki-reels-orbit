@@ -1,8 +1,7 @@
 import { Composition } from "remotion";
 import { OrbitReel } from "./OrbitReel";
 const fps = 30;
-const voiceoverFrames = Math.ceil((2718792 * fps) / 44100);
-const durationInFrames = voiceoverFrames + 30;
+const durationInFrames = 1350;
 export const Root = () => (
   <Composition
     id="OrbitReel"

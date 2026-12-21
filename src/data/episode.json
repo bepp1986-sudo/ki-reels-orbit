@@ -1,44 +1,14 @@
 {
   "tag": "KI & Finanzen",
-  "headline": "Dein Vertrag hat *Preisfallen*?",
-  "subHeadline": "30-Sekunden-Schnellcheck mit kostenloser *KI*",
-  "outroTitle": "Würdest du deinen *Vertrag* prüfen lassen?",
+  "headline": "*Fünf* Sterne, alles echt?",
+  "subHeadline": "Amazon-Bewertungen gratis mit *ChatGPT* vergleichen",
+  "outroTitle": "Welchen *Bewertungen* vertraust du?",
   "cards": [
-    {
-      "brand": "openai",
-      "icon": "scan-text",
-      "title": "Vertragscheck",
-      "description": "Versteckte *Kosten* finden"
-    },
-    {
-      "brand": "",
-      "icon": "smartphone",
-      "title": "Handyvertrag",
-      "description": "Teure *Rabattfallen* erkennen"
-    },
-    {
-      "brand": "",
-      "icon": "zap",
-      "title": "Stromvertrag",
-      "description": "Einmaligen *Bonus* prüfen"
-    },
-    {
-      "brand": "",
-      "icon": "receipt",
-      "title": "Zusatzgebühren",
-      "description": "Versteckte *Aufpreise* entdecken"
-    },
-    {
-      "brand": "",
-      "icon": "shield-check",
-      "title": "Preisgarantie",
-      "description": "Mögliche *Ausnahmen* erkennen"
-    },
-    {
-      "brand": "",
-      "icon": "calendar-clock",
-      "title": "Kündigung",
-      "description": "Wichtige *Fristen* finden"
-    }
+    { "brand": "openai", "icon": "sparkles", "title": "ChatGPT", "description": "*Texte* gratis vergleichen" },
+    { "brand": "", "icon": "copy", "title": "Wiederholungen", "description": "Gleiche *Sätze* markieren" },
+    { "brand": "", "icon": "megaphone", "title": "Werbesprache", "description": "Übertriebenes *Lob* erkennen" },
+    { "brand": "", "icon": "search", "title": "Nutzung", "description": "Konkrete *Details* suchen" },
+    { "brand": "", "icon": "file-text", "title": "Original", "description": "*Fundstellen* im Kontext lesen" },
+    { "brand": "", "icon": "star", "title": "Drei Sterne", "description": "Konkrete *Kritik* lesen" }
   ]
 }
