@@ -1,44 +1,44 @@
 {
-  "tag": "KI & Geld sparen",
-  "headline": "Dafür noch *Geld* ausgeben?",
-  "subHeadline": "3 Alltags-Ausgaben dank KI *sparen*",
-  "outroTitle": "Wofür würdest du kein *Geld* mehr ausgeben?",
+  "tag": "KI & Finanzen",
+  "headline": "Dein Vertrag hat *Preisfallen*?",
+  "subHeadline": "30-Sekunden-Schnellcheck mit kostenloser *KI*",
+  "outroTitle": "Würdest du deinen *Vertrag* prüfen lassen?",
   "cards": [
     {
-      "brand": "",
-      "icon": "image",
-      "title": "Pixlr",
-      "description": "*Hintergründe* entfernen"
+      "brand": "openai",
+      "icon": "scan-text",
+      "title": "Vertragscheck",
+      "description": "Versteckte *Kosten* finden"
     },
     {
       "brand": "",
-      "icon": "camera",
-      "title": "Verkaufsfotos",
-      "description": "Produkte sauber *freistellen*"
-    },
-    {
-      "brand": "canva",
-      "icon": "palette",
-      "title": "Canva Free",
-      "description": "*Einladungen* gestalten"
+      "icon": "smartphone",
+      "title": "Handyvertrag",
+      "description": "Teure *Rabattfallen* erkennen"
     },
     {
       "brand": "",
-      "icon": "gift",
-      "title": "Grußkarten",
-      "description": "Karten selbst *gestalten*"
+      "icon": "zap",
+      "title": "Stromvertrag",
+      "description": "Einmaligen *Bonus* prüfen"
     },
     {
       "brand": "",
-      "icon": "pen-line",
-      "title": "Magic Write",
-      "description": "*Glückwünsche* formulieren"
+      "icon": "receipt",
+      "title": "Zusatzgebühren",
+      "description": "Versteckte *Aufpreise* entdecken"
     },
     {
       "brand": "",
-      "icon": "piggy-bank",
-      "title": "Gratis nutzen",
-      "description": "*Ausgaben* vermeiden"
+      "icon": "shield-check",
+      "title": "Preisgarantie",
+      "description": "Mögliche *Ausnahmen* erkennen"
+    },
+    {
+      "brand": "",
+      "icon": "calendar-clock",
+      "title": "Kündigung",
+      "description": "Wichtige *Fristen* finden"
     }
   ]
 }

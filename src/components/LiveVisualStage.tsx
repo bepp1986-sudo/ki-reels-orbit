@@ -1,25 +1,6 @@
 import "@fontsource/playfair-display/800.css";
 import type { CSSProperties, ReactNode } from "react";
 import { Img, staticFile } from "remotion";
-import {
-  Lamp,
-  Camera,
-  Gift,
-  PenLine,
-  PiggyBank,
-  Image,
-  Palette,
-  Check,
-  Wallet,
-  MousePointer2,
-  Sparkles,
-  Tag,
-  Cake,
-  Flower2,
-  ArrowLeftRight,
-  Heart,
-  ReceiptText,
-} from "lucide-react";
 import cues from "../data/cues.json";
 export const starts = cues.map((c) => Number(c[0]));
 export const outroStart = starts[8];
@@ -55,33 +36,6 @@ function layer(
     >
       {content}
     </div>
-  );
-}
-function icon(symbol: string, size: number) {
-  return (
-    <span
-      style={{
-        display: "inline-block",
-        fontFamily: "Noto Color Emoji",
-        fontSize: size,
-        lineHeight: 1,
-        filter: "drop-shadow(0 10px 9px #0004)",
-      }}
-    >
-      {symbol}
-    </span>
-  );
-}
-export function Logo({ i, size }: { i: number; size: number }) {
-  const Mark = [Image, Camera, Palette, Gift, PenLine, PiggyBank][i];
-  return i === 0 || i === 2 ? (
-    <Img
-      width={size}
-      height={size}
-      src={staticFile("brands/" + (i ? "canva" : "pixlr") + ".svg")}
-    />
-  ) : (
-    <Mark size={size} color={gold} strokeWidth={1.7} />
   );
 }
 const repeat = (n: number, fn: (i: number) => ReactNode) =>
@@ -126,8 +80,6 @@ const button: CSSProperties = {
   borderRadius: 90,
 };
 const scale = (v: number) => "scale(" + v + ")";
-const names = ["Bildbearbeitung", "Gestaltung", "Schreibhilfe"];
-const marks = [Image, Palette, PenLine];
 function coin(x: number, y: number, t: number) {
   return layer(
     x,
@@ -151,66 +103,6 @@ function rain(t: number) {
     coin(45 + ((i * 313) % 990), ((t * 14 + 183 * i) % 1300) + 180, t + i),
   );
 }
-function deposit(t: number, y: number) {
-  return repeat(5, (i) => {
-    const a = p(t - i * 10, 32);
-    return a > 0 && a < 1
-      ? coin(
-          540 + (i % 2 ? 1 : -1) * 330 * (1 - a),
-          y - 290 + 290 * a * a,
-          t + i,
-        )
-      : null;
-  });
-}
-function stamp(t: number, x: number, y: number) {
-  return t < 0
-    ? null
-    : layer(x, y, "0 €", "rotate(-10deg) " + scale(1 + 0.85 * (1 - p(t, 9))), {
-        fontSize: 108,
-        color: gold,
-        background: "#291c09",
-        border: "12px double " + gold,
-        borderRadius: 30,
-        padding: "0 44px 12px",
-        boxShadow: "0 12px 34px #0007",
-      });
-}
-function strike(t: number) {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: "48%",
-        left: "-4%",
-        width: "108%",
-        height: 12,
-        borderRadius: 10,
-        background: "#ff5149",
-        boxShadow: "0 2px 4px #400",
-        transform: "rotate(-9deg) scaleX(" + p(t, 10) + ")",
-      }}
-    />
-  );
-}
-export function IntroFX({ f }: { f: number }) {
-  return (
-    <div style={{ opacity: Math.min(p(f, 18), p(150 - f, 20)) }}>
-      {rain(f)}
-      {repeat(3, (i) =>
-        layer(
-          i === 1 ? 955 : 125,
-          645 + i * 260,
-          <>
-            <Tag size={88} fill="#b12824" color="#ff8676" />
-            {strike(f - 32 - i * 26)}
-          </>,
-          "rotate(-12deg)",
-        ),
-      )}
-    </div>
-  );
-}
 export function Wipe({ f }: { f: number }) {
   const left = starts.find((s) => s > f)! - f;
   return left <= 16 ? (
@@ -220,7 +112,9 @@ export function Wipe({ f }: { f: number }) {
         zIndex: 9,
         inset: -440,
         background:
-          "radial-gradient(#5fbdff 22%,transparent 24%) 0 0/40px 40px,#0852b8",
+          f > outroStart - 17
+            ? metal
+            : "radial-gradient(#5fbdff 22%,transparent 24%) 0 0/40px 40px,#0852b8",
         transform:
           "rotate(-16deg) translateX(" + (0.5 - left / 16) * 294 + "%)",
       }}
@@ -238,562 +132,438 @@ function cursor(t: number, x: number, y: number) {
     )
   );
 }
-function phone(t: number) {
-  return (
-    <>
-      {layer(
-        540,
-        824,
-        <>
-          <div
-            style={{
-              margin: "26px auto 58px",
-              width: 164,
-              height: 34,
-              borderRadius: 30,
-              background: "#080808",
-            }}
-          />
-          {names.map((name, i) => {
-            const Mark = marks[i];
-            return (
-              <div
-                key={name}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 18,
-                  margin: "26px auto",
-                  ...paper,
-                  width: 502,
-                  fontSize: 37,
-                  transform: scale(enter(t + 10 - i * 9)),
-                }}
-              >
-                <Mark size={52} />
-                {name}
-                <ReceiptText size={42} style={{ marginLeft: "auto" }} />
-              </div>
-            );
-          })}
-        </>,
-        "",
-        {
-          ...box,
-          width: 644,
-          height: 959,
-          border: "12px solid #c8b188",
-          borderRadius: 90,
-          background: "linear-gradient(150deg,#382f23,#16120d 70%)",
-        },
-      )}
-      {stamp(t - 42, 355, 1055)}
-      {deposit(t - 42, 1190)}
-      {layer(
-        588,
-        1214,
-        <Wallet color={gold} fill="#753719" size={234} strokeWidth={1.4} />,
-      )}
-    </>
+import {
+  Smartphone,
+  Zap,
+  Receipt,
+  ShieldCheck,
+  CalendarClock,
+  Search,
+  Bell,
+  Check,
+  Upload,
+  FileText,
+  MousePointer2,
+  TriangleAlert,
+  Timer,
+} from "lucide-react";
+export function Logo({ i, size }: { i: number; size: number }) {
+  const Mark = [FileText, Smartphone, Zap, Receipt, ShieldCheck, CalendarClock][
+    i
+  ];
+  return i ? (
+    <Mark size={size} color={gold} />
+  ) : (
+    <Img src={staticFile("brands/openai.svg")} width={size} height={size} />
   );
 }
-function pixlr(t: number) {
-  const split =
-    1 - p(t - 54, 60) + 0.52 * p(t - 130, 24) - 0.52 * p(t - 166, 28);
-  return (
+export function IntroFX({ f }: { f: number }) {
+  return layer(
+    445,
+    1450,
     <>
-      {layer(
-        540,
-        811,
-        <>
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: "linear-gradient(#8b9189 60%,#ad7653 60%)",
-              clipPath: "inset(0 " + (100 - split * 100) + "% 0 0)",
-            }}
-          >
-            {repeat(9, (i) =>
-              layer(
-                142 + (i % 3) * 285,
-                132 + Math.floor(i / 3) * 204,
-                icon(
-                  ["📚", "🪴", "🧺", "📦", "🧸", "🪑", "🧦", "📰", "📦"][i],
-                  210,
-                ),
-                "rotate(" + (((i * 61) % 46) - 23) + "deg)",
-              ),
-            )}
-          </div>
-          {layer(440, 355, icon("👟", 470))}
-          {split > 0 &&
-            split < 1 &&
-            layer(
-              880 * split,
-              350,
-              <ArrowLeftRight
-                size={70}
-                style={{
-                  position: "absolute",
-                  top: 310,
-                  left: -38,
-                  background: gold,
-                  borderRadius: 50,
-                  padding: 8,
-                }}
-              />,
-              "",
-              {
-                width: 8,
-                height: 700,
-                background: gold,
-                boxShadow: "0 0 30px orange",
-              },
-            )}
-        </>,
-        "",
-        { ...paper, padding: 0, overflow: "hidden", width: 880, height: 700 },
-      )}
-      {layer(
-        540,
-        1290,
-        t < 54
-          ? "Hintergrund entfernen"
-          : split === 0
-            ? "Freigestellt ✓"
-            : t < 130
-              ? "KI arbeitet …"
-              : "Vorher     ↔     Nachher",
-        scale(pulse(t - 50)),
-        button,
-      )}
-      {cursor(t - 54, 825, 1320)}
-    </>
-  );
-}
-function listings(t: number) {
-  return (
-    <>
-      {repeat(3, (i) => {
-        const a = enter(t - 15 - i * 31);
-        return layer(
-          220 + 320 * i,
-          736 + Math.sin(t / 18 + i) * 18,
-          <>
-            <div
-              style={{
-                height: 272,
-                display: "grid",
-                placeItems: "center",
-                transform: "translateY(" + -220 * (1 - a) + "px)",
-              }}
-            >
-              {i === 2 ? (
-                <Lamp size={200} fill="#e79436" strokeWidth={1.1} />
-              ) : (
-                icon(["👟", "👜"][i], 201)
-              )}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderTop: "2px solid #dbcdb8",
-                paddingTop: 22,
-              }}
-            >
-              {["Sneaker", "Tasche", "Lampe"][i]}
-              <Heart size={32} />
-            </div>
-          </>,
-          scale(a),
-          { ...paper, width: 244, padding: 22, fontSize: 36 },
-        );
-      })}
-      {layer(540, 1110, <>Bildbearbeitungs-Abo{strike(t - 102)}</>, "", panel)}
-      {layer(
-        540,
-        1328,
-        <Check size={128} color={gold} strokeWidth={4} />,
-        scale(enter(t - 119)),
-      )}
-      <div style={{ opacity: p(t - 125) * p(215 - t) }}>{rain(t)}</div>
-    </>
-  );
-}
-function invitation(t: number, second = false) {
-  const Art = second ? Flower2 : Cake;
-  const color = second ? "#ffd9a8" : "#551536";
-  return (
-    <div
-      style={{
-        ...paper,
-        position: "relative",
-        width: 410,
-        height: 580,
-        padding: 18,
-        borderRadius: 18,
-        background: t < 33 ? "white" : second ? "#154e49" : "#ffba94",
-        color,
-      }}
-    >
-      <div
+      <TriangleAlert size={58} /> Achtung{" "}
+      <span
         style={{
-          height: "100%",
-          border: "2px solid",
-          borderRadius: "200px 200px 6px 6px",
-          opacity: enter(t - 33),
+          display: "inline-block",
+          transform: scale(1 + 0.15 * Math.sin(f / 3)),
         }}
       >
-        <Art
-          size={156}
-          strokeWidth={1.3}
-          style={{ marginTop: 74, transform: scale(enter(t - 94)) }}
-        />
-        <div
-          style={{
-            opacity: enter(t - 57),
-            fontFamily: "Playfair Display",
-            fontSize: 70,
-            lineHeight: 1.04,
-            marginTop: 24,
-          }}
-        >
-          {second ? (
-            <>
-              Alles
-              <br />
-              Liebe!
-            </>
-          ) : (
-            <>
-              Feier
-              <br />
-              mit mir!
-            </>
-          )}
-        </div>
-        <div
-          style={{
-            fontSize: 24,
-            letterSpacing: 3,
-            marginTop: 46,
-            opacity: enter(t - 84),
-          }}
-        >
-          {second ? "VON HERZEN" : "SAMSTAG · 18 UHR"}
-        </div>
-        {repeat(8, (i) =>
-          layer(
-            i % 2 ? 374 : 71,
-            70 + Math.floor(i / 2) * 126,
-            "✦",
-            scale(enter(t - 100 - i * 3)),
-            { fontSize: 32 },
-          ),
-        )}
-      </div>
+        €
+      </span>
+    </>,
+    "rotate(-5deg)",
+    {
+      border: "7px double " + gold,
+      color: gold,
+      padding: "12px 40px",
+      fontSize: 66,
+      borderRadius: 18,
+    },
+  );
+}
+const points = [
+  "Monatspreis",
+  "Anschlussgebühr",
+  "Zusatzkosten",
+  "Rabattende",
+  "Preisgarantie",
+  "Kündigungsfrist",
+];
+const red = "#ff796f";
+function sheet(title: string, detail: string, lit: boolean) {
+  return (
+    <div style={{ ...paper, width: 350, height: 510, textAlign: "left" }}>
+      <FileText size={76} />
+      <div style={{ margin: "18px 0 34px" }}>{title}</div>
+      {repeat(8, (i) =>
+        i === 3 ? (
+          <div
+            style={{
+              background: lit ? "#ffcbc0" : "transparent",
+              color: lit ? "#c32916" : ink,
+              fontSize: 34,
+              padding: "12px 4px",
+            }}
+          >
+            {detail}
+          </div>
+        ) : (
+          <div
+            style={{
+              height: 11,
+              borderRadius: 5,
+              background: "#cfc5b2",
+              margin: "20px 0",
+              width: i % 3 ? "98%" : "67%",
+            }}
+          />
+        ),
+      )}
     </div>
   );
 }
-function design(t: number) {
-  const a = p(t - 146, 98);
-  return (
-    <>
-      {layer(
-        540,
-        862,
-        <>
-          <div
-            style={{
-              display: "flex",
-              gap: 25,
-              alignItems: "center",
-              fontSize: 33,
-            }}
-          >
-            <Palette size={48} />{" "}
-            {["#ffba94", "#551536", "#154e49"].map((c, i) => (
-              <div
-                key={c}
-                style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: 26,
-                  background: c,
-                  border: "3px solid white",
-                  transform: scale(pulse(t - 24 - i * 9)),
-                }}
-              />
-            ))}{" "}
-            Aa{" "}
-            <Sparkles
-              color={gold}
-              size={52}
-              style={{
-                marginLeft: "auto",
-                transform: scale(1 + 0.2 * Math.sin(t / 6)),
-              }}
-            />
-          </div>
-        </>,
-        "",
-        { ...panel, width: 770, height: 890, opacity: 1 - a },
-      )}
-      {layer(
-        540,
-        912,
-        invitation(t),
-        `perspective(1600px) rotateY(${360 * a}deg) rotateZ(${-6 * a}deg) scale(${1.12 + 0.32 * a})`,
-      )}
-      {cursor(t - 33, 331, 493)}
-    </>
-  );
-}
-function free(t: number) {
-  const a = p(t - 33, 14);
-  return (
-    <>
-      {repeat(2, (i) =>
-        layer(
-          i ? 757 : 323,
-          755 + 16 * Math.sin(t / 13 + i * 3),
-          invitation(200, !!i),
-          `rotate(${i ? 9 : -9}deg) scale(${0.92 * enter(t + 17 - i * 15)})`,
-        ),
-      )}
-      {stamp(t - 50, 540, 1010)}
-      {layer(
-        540,
-        1250,
-        <>
-          <div
-            style={{
-              position: "absolute",
-              left: 9 + a * 325,
-              top: 9,
-              width: 325,
-              height: 96,
-              background: metal,
-              borderRadius: 60,
-            }}
-          />
-          {["Bezahlen", "Kostenlos"].map((v, i) => (
-            <div
-              key={v}
-              style={{
-                position: "relative",
-                width: 325,
-                color: Math.round(a) === i ? ink : "white",
-              }}
-            >
-              {v}
-            </div>
-          ))}
-        </>,
-        "",
-        {
-          ...panel,
-          padding: 9,
-          height: 96,
-          display: "flex",
-          alignItems: "center",
-          borderRadius: 90,
-        },
-      )}
-      {layer(540, 1380, "KI-Nutzung begrenzt", "", {
-        fontSize: 36,
-        color: "#ffdf9a",
-      })}
-    </>
-  );
-}
-function write(t: number) {
-  const slide = enter(t - 195),
-    selected = enter(t - 280);
-  return (
-    <>
-      {layer(
-        540,
-        460,
-        <>
-          <Sparkles /> Canva Magic Write
-        </>,
-        scale(enter(t - 65)),
-        panel,
-      )}
-      {repeat(2, (i) => {
-        const words = (
-          i
-            ? "Liebe Mia, auf viele weitere Sonntage mit Kaffee und dir. Alles Liebe!"
-            : "Alles Gute, Mia! Ich freue mich schon auf unsere nächste gemeinsame Bergtour."
-        ).split(" ");
-        return layer(
-          i
-            ? 1340 - slide * 560 - selected * 240
-            : 540 - slide * 240 - selected * 600,
-          885,
-          <>
-            <Heart fill="#d56059" color="#d56059" size={60} />
-            <div style={{ marginTop: 25 }}>
-              {words
-                .slice(
-                  0,
-                  Math.floor(
-                    words.length * p(t - (i ? 205 : 85), i ? 51 : 104),
-                  ),
-                )
-                .join(" ")}
-              {t % 28 < 14 && t < 265 ? "|" : ""}
-            </div>
-          </>,
-          scale(1 + i * selected * 0.16),
-          {
-            ...paper,
-            width: 374,
-            height: 540,
-            textAlign: "left",
-            fontFamily: "Playfair Display",
-            lineHeight: 1.3,
-            opacity: i ? slide : 1 - selected,
-          },
-        );
-      })}
-      {layer(
-        540,
-        1320,
-        selected ? "✓ Übernommen" : "Text übernehmen",
-        scale(enter(t - 246)),
-        button,
-      )}
-      {cursor(t - 280, 735, 1352)}
-    </>
-  );
-}
-function limits(t: number) {
-  return (
-    <>
-      {repeat(3, (i) => {
-        const Mark = marks[i];
-        return layer(
-          227 + 313 * i,
-          588,
-          <>
-            <Mark size={121} strokeWidth={1.5} />
-            <div
-              style={{
-                marginTop: 24,
-                transform: scale(enter(t - 30 - i * 10)),
-              }}
-            >
-              <Check size={74} color={gold} strokeWidth={4} />
-            </div>
-          </>,
-          scale(enter(t + 12 - i * 11)),
-          { ...panel, width: 167 },
-        );
-      })}
-      {layer(540, 878, "Gratis-Kontingent", "", { fontSize: 44 })}
-      {layer(
-        540,
-        966,
-        <div
-          style={{
-            height: 40,
-            borderRadius: 50,
-            background: metal,
-            width: 100 - 63 * p(t - 49, 65) + "%",
-          }}
-        />,
-        "",
-        { ...panel, width: 806, padding: 10 },
-      )}
-      {deposit(t - 94, 1224)}
-      {layer(
-        540,
-        1320,
-        <PiggyBank
-          size={274}
-          color="#ffaf99"
-          fill="#ad514a"
-          strokeWidth={1.4}
-        />,
-        scale(enter(t - 61) * pulse((t - 120) % 20)),
-      )}
-    </>
-  );
-}
-function vote(t: number) {
-  return (
-    <>
-      {repeat(3, (i) => {
-        const Mark = marks[i];
-        return layer(
+export function LiveVisualStage({ frame }: { frame: number }) {
+  const s = starts.filter((v) => frame >= v).length - 1;
+  const t = frame - starts[s];
+  const example = [3, 4, 6].includes(s);
+  const heading = [
+    "Kleingedrucktes",
+    "ChatGPT",
+    "6 Prüfpunkte",
+    "Handyvertrag",
+    "Stromvertrag",
+    "Was ist geschützt?",
+    "Kosten & Fristen",
+    "Original abgleichen",
+  ][s];
+  const rows = (data: string[][], y: number) =>
+    data.map(([label, value], i) => (
+      <div key={label}>
+        {layer(
           540,
-          567 + i * 245,
+          y + i * 146,
           <>
-            <span style={{ color: gold }}>0{i + 1}</span>
-            <Mark size={74} color={gold} />
-            {names[i]}
+            <span>{label}</span>
+            <span style={{ color: gold }}>{value}</span>
           </>,
-          scale(enter(t + 17 - i * 6) * pulse(t - 16 - i * 20)),
+          "translateY(" + 30 * (1 - enter(t - i * 8)) + "px)",
           {
             ...panel,
-            width: 760,
-            height: 124,
+            width: 780,
             display: "flex",
-            gap: 38,
-            alignItems: "center",
-            fontSize: 58,
+            justifyContent: "space-between",
+            opacity: enter(t - i * 8),
           },
-        );
-      })}
-      {layer(540, 1332, "?", scale(enter(t - 20) * pulse(t % 26)), {
-        ...button,
-        fontSize: 120,
-        width: 175,
-        height: 175,
-        padding: 0,
-      })}
-    </>
-  );
-}
-const scenes = [phone, pixlr, listings, design, free, write, limits, vote];
-const titles = [
-  "Drei Ausgaben",
-  "Pixlr",
-  "Kleinanzeigen",
-  "Canva Free",
-  "Einfach gestalten",
-  "Grußtexte",
-  "Gratis mit Limits",
-  "Deine Wahl",
-];
-export function LiveVisualStage({ frame }: { frame: number }) {
-  const index = starts.findIndex((start) => start > frame) - 1;
-  const t = frame - starts[index];
+        )}
+      </div>
+    ));
   return (
     <>
       {layer(
         540,
-        274,
-        <>
-          {(index === 1 || index === 3) && <Logo i={index - 1} size={115} />}
-          {titles[index]}
-        </>,
+        232,
+        example ? "BEISPIEL  /  0" + (s + 1) : "VERTRAGSCHECK  /  0" + (s + 1),
         "",
-        {
-          display: "flex",
-          gap: 28,
-          alignItems: "center",
-          fontFamily: "Playfair Display",
-          color: "#ffe1a1",
-          fontSize: 89,
-        },
+        { color: gold, fontSize: 34, letterSpacing: 6 },
       )}
-      {scenes[index](t)}
+      {layer(540, 350, heading, scale(0.96 + 0.04 * enter(t)), {
+        fontSize: 84,
+        letterSpacing: -3,
+      })}
+      {s === 0 && (
+        <>
+          {layer(
+            310,
+            820,
+            sheet("Handyvertrag", "Anschlussgebühr", t > 40),
+            "rotate(-4deg) translateY(" + 90 * (1 - enter(t)) + "px)",
+          )}
+          {layer(
+            770,
+            820,
+            sheet("Stromvertrag", "Servicegebühr", t > 82),
+            "rotate(4deg) translateY(" + 90 * (1 - enter(t - 5)) + "px)",
+          )}
+          {layer(
+            190 + 630 * p(t - 15, 145),
+            810 + 85 * Math.sin(t / 23),
+            <Search
+              size={256}
+              color={gold}
+              fill="#ffcc5c22"
+              strokeWidth={2.6}
+            />,
+            "",
+            { filter: "drop-shadow(0 6px 6px #0008)" },
+          )}
+          {layer(
+            540,
+            1280,
+            <>
+              <Timer size={53} /> 00:
+              {String(30 - Math.floor(t / 30)).padStart(2, "0")}
+            </>,
+            "",
+            { ...button, fontSize: 62 },
+          )}
+          {layer(540, 1410, "Schnellcheck möglich · Keine Rechtsprüfung", "", {
+            fontSize: 36,
+          })}
+        </>
+      )}
+      {s === 1 && (
+        <>
+          {layer(
+            540,
+            890,
+            <>
+              <Logo i={0} size={90} />
+              <div style={{ margin: "22px 0" }}>
+                Persönliche Daten schwärzen
+              </div>
+              <div style={{ ...paper, margin: "32px 0", textAlign: "left" }}>
+                {["Name", "Adresse", "Kundennr."].map((a, i) => (
+                  <div key={a} style={{ margin: 20 }}>
+                    {a}{" "}
+                    <span
+                      style={{
+                        float: "right",
+                        background: "#222",
+                        width: 350 * enter(t - i * 10),
+                        height: 45,
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div
+                style={{
+                  border: "2px solid #888",
+                  borderRadius: 45,
+                  padding: 28,
+                }}
+              >
+                <Upload /> Vertrag.pdf　 ↑
+              </div>
+            </>,
+            "",
+            { ...panel, width: 740, background: "#222", padding: 54 },
+          )}
+          {cursor(t - 60, 838, 1130)}
+          {layer(540, 1400, "Kostenlos mit Upload-Limits", "", {
+            color: gold,
+            fontSize: 45,
+          })}
+        </>
+      )}
+      {s === 2 && (
+        <>
+          {layer(
+            540,
+            905,
+            <>
+              {points.map((a, i) => (
+                <div
+                  key={a}
+                  style={{
+                    display: "flex",
+                    gap: 32,
+                    alignItems: "center",
+                    height: 139,
+                    borderBottom: i < 5 ? "2px solid #d6cbb3" : "none",
+                  }}
+                >
+                  <span style={{ color: "#987336", fontSize: 32 }}>
+                    0{i + 1}
+                  </span>
+                  {a}
+                  <Check
+                    style={{
+                      marginLeft: "auto",
+                      transform: scale(enter(t - 12 - i * 19)),
+                    }}
+                    color="#13845d"
+                    size={66}
+                  />
+                </div>
+              ))}
+            </>,
+            "",
+            { ...paper, width: 740, fontSize: 52, padding: "24px 58px" },
+          )}
+          {layer(540, 486 + 835 * p(t, 122), "", "", {
+            height: 6,
+            width: 900,
+            background: "#29bfff",
+            boxShadow: "0 0 28px 8px #2dbfff",
+            opacity: 1 - p(t - 122),
+          })}
+        </>
+      )}
+      {s === 3 && (
+        <>
+          {t > 90 && rain(t - 90)}
+          {["19,99 €", "39,99 €"].map((v, i) => (
+            <div key={v}>
+              {layer(
+                540,
+                650 + i * 300,
+                <>
+                  <div
+                    style={{ display: "flex", justifyContent: "space-between" }}
+                  >
+                    Monat {i ? "13–24" : "1–12"} <span>{v}</span>
+                  </div>
+                  <div
+                    style={{
+                      height: 65,
+                      marginTop: 30,
+                      background: i ? red : metal,
+                      borderRadius: 12,
+                      width: (i ? 760 : 380) * enter(t - 12 - i * 48),
+                    }}
+                  />
+                </>,
+                "",
+                { ...panel, width: 760, fontSize: 54, padding: 48 },
+              )}
+            </div>
+          ))}
+          {layer(540, 1270, "+240 € im zweiten Jahr", scale(enter(t - 90)), {
+            ...button,
+            fontSize: 56,
+          })}
+        </>
+      )}
+      {s === 4 && (
+        <>
+          {rows([["Jahreskosten", "1.200 €"]], 570)}
+          {layer(
+            540,
+            722,
+            "Einmaliger Bonus　 −200 €",
+            scale(1 - p(t - 120, 10)),
+            { ...button, fontSize: 48 },
+          )}
+          {cursor(t - 120, 820, 745)}
+          {["1.000 €", "1.200 €"].map((v, i) => (
+            <div key={v}>
+              {layer(
+                320 + 440 * i,
+                1110,
+                <>
+                  <div style={{ fontSize: 38 }}>Jahr {i + 1}</div>
+                  <div
+                    style={{
+                      fontSize: 78,
+                      color: i ? red : gold,
+                      marginTop: 20,
+                    }}
+                  >
+                    {v}
+                  </div>
+                  <div
+                    style={{
+                      width: 300,
+                      height: 18,
+                      background: "#ffffff20",
+                      marginTop: 36,
+                      borderRadius: 10,
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: 18,
+                        background: i ? red : gold,
+                        width: (250 + i * 50) * enter(t - 38 - i * 32),
+                        borderRadius: 10,
+                      }}
+                    />
+                  </div>
+                </>,
+                "",
+                { ...panel, padding: 48 },
+              )}
+            </div>
+          ))}
+          {layer(540, 1390, "Gleiche Preise und gleicher Verbrauch", "", {
+            fontSize: 39,
+          })}
+        </>
+      )}
+      {s === 5 && (
+        <>
+          {layer(
+            540,
+            802,
+            <ShieldCheck size={700} color={gold} fill="#553b10" />,
+            scale(enter(t)),
+          )}
+          {["Steuern", "Umlagen"].map((a, i) => (
+            <div key={a}>
+              {layer(
+                540 + (i ? 210 : -210) * enter(t - 50 - i * 15),
+                850 + i * 120 + (395 - i * 120) * enter(t - 50 - i * 15),
+                a,
+                "",
+                { ...panel, color: red },
+              )}
+            </div>
+          ))}
+          {layer(
+            540,
+            1410,
+            "Eine eingeschränkte Garantie kann z. B. höhere Steuern und Umlagen ausschließen.",
+            "",
+            { fontSize: 38, width: 910 },
+          )}
+        </>
+      )}
+      {s === 6 && (
+        <>
+          {rows(
+            [
+              ["1. Jahr inkl. Gebühr", "259,87 €"],
+              ["Anschlussgebühr", "19,99 €"],
+              ["Rabattende", "Nach 12 Monaten"],
+              ["Kündigungsfrist", "1 Monat"],
+            ],
+            555,
+          )}
+          {layer(
+            540,
+            1280,
+            <CalendarClock size={270} color={gold} />,
+            scale(enter(t - 40)),
+          )}
+          {layer(
+            680,
+            1220,
+            <Bell size={100} fill={gold} color={ink} />,
+            "rotate(" + 25 * Math.sin(t / 3) + "deg) " + scale(enter(t - 64)),
+          )}
+        </>
+      )}
+      {s === 7 && (
+        <>
+          {["KI-Ergebnis", "Original"].map((a, i) => (
+            <div key={a}>
+              {layer(310 + i * 460, 845, sheet(a, "Kündigungsfrist", false))}
+              {layer(310 + i * 460, 851, "", "", {
+                height: 68,
+                width: 355 * enter(t - 10 - i * 14),
+                background: "#ffce2466",
+                borderRadius: 12,
+              })}
+            </div>
+          ))}
+          {layer(540, 1310, "KI kann Fehler machen.", "", {
+            ...panel,
+            color: gold,
+          })}
+        </>
+      )}
     </>
   );
 }

@@ -72,13 +72,16 @@ function Overview({ f }: { f: number }) {
       >
         <Words
           value={outro ? episode.outroTitle : episode.headline}
-          at={outro ? 1900 : 6}
+          at={outro ? outroStart + 6 : 6}
         />
       </div>
       <div
         style={{ position: "absolute", top: 430, width: "100%", fontSize: 37 }}
       >
-        <Words value={episode.subHeadline} at={outro ? outroStart + 20 : 12} />
+        <Words
+          value={"In 30 Sekunden möglich? Kostenloser *KI*-Check"}
+          at={outro ? outroStart + 20 : 12}
+        />
       </div>
       <div
         style={{
@@ -136,7 +139,7 @@ function Overview({ f }: { f: number }) {
         ))}
       </div>
       {!outro && <IntroFX f={f} />}
-      {outro && Math.abs(f - outroStart - 76) < 22 && (
+      {outro && Math.abs(f - outroStart - 26) < 22 && (
         <MousePointer2
           size={92}
           fill="white"
@@ -144,7 +147,7 @@ function Overview({ f }: { f: number }) {
           style={{
             position: "absolute",
             left: 740,
-            top: 1420 + Math.abs(f - outroStart - 76) * 4,
+            top: 1420 + Math.abs(f - outroStart - 26) * 4,
             zIndex: 1,
           }}
         />
@@ -162,7 +165,7 @@ function Overview({ f }: { f: number }) {
             fontSize: 52,
             padding: "20px 0",
             boxShadow: "0 8px #92600e,0 0 42px #ffbd2344",
-            transform: "scale(" + pulse(f - (outroStart + 68)) + ")",
+            transform: "scale(" + pulse(f - (outroStart + 18)) + ")",
           }}
         >
           <Bookmark size={46} /> Speichern &amp; folgen
@@ -173,10 +176,14 @@ function Overview({ f }: { f: number }) {
 }
 const effects: [string, ...number[]][] = [
   ["whoosh", ...starts.map((x) => x - 9)],
-  ["coin", 24, 226, 630, 1630],
-  ["pop", 201, 497, 528, 559, 779, 834, 1080, 1330, 1735],
-  ["click", 323, 1060, 1415, outroStart + 76],
-  ["chime", 387, 905, 1595],
+  ["coin", 12, starts[3] + 90],
+  [
+    "pop",
+    starts[0] + 40,
+    ...Array.from({ length: 6 }, (_, i) => starts[2] + 12 + i * 19),
+  ],
+  ["click", starts[1] + 60, starts[4] + 120, outroStart + 26],
+  ["chime", starts[5] + 20, starts[6] + 75, starts[7] + 24],
 ];
 export function OrbitReel() {
   const f = useCurrentFrame();
@@ -211,10 +218,10 @@ export function OrbitReel() {
         {episode.tag}
         <div style={{ flex: 1, height: 2, background: "#856531" }} />
       </div>
-      <Decor f={Math.min(f, 1930)} />
+      <Decor f={f} />
       <Wipe f={f} />
       {f < starts[0] || f >= outroStart ? (
-        <Overview f={Math.min(f, 1930)} />
+        <Overview f={f} />
       ) : (
         <LiveVisualStage frame={f} />
       )}
