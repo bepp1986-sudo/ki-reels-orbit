@@ -4,6 +4,7 @@ import { Img, staticFile } from "remotion";
 import cues from "../data/cues.json";
 export const starts = cues.map((c) => Number(c[0]));
 export const outroStart = starts[8];
+export const outroClick = outroStart + 37;
 
 export const gold = "#ffcb5c";
 export const box: CSSProperties = {

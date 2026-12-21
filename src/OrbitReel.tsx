@@ -14,6 +14,7 @@ import {
   LiveVisualStage,
   starts,
   outroStart,
+  outroClick,
   IntroFX,
   Wipe,
   Decor,
@@ -139,7 +140,7 @@ function Overview({ f }: { f: number }) {
         ))}
       </div>
       {!outro && <IntroFX f={f} />}
-      {outro && Math.abs(f - outroStart - 26) < 22 && (
+      {outro && Math.abs(f - outroClick) < 22 && (
         <MousePointer2
           size={92}
           fill="white"
@@ -147,7 +148,7 @@ function Overview({ f }: { f: number }) {
           style={{
             position: "absolute",
             left: 740,
-            top: 1420 + Math.abs(f - outroStart - 26) * 4,
+            top: 1420 + Math.abs(f - outroClick) * 4,
             zIndex: 1,
           }}
         />
@@ -165,7 +166,7 @@ function Overview({ f }: { f: number }) {
             fontSize: 52,
             padding: "20px 0",
             boxShadow: "0 8px #92600e,0 0 42px #ffbd2344",
-            transform: "scale(" + pulse(f - (outroStart + 18)) + ")",
+            transform: "scale(" + pulse(f - (outroClick - 8)) + ")",
           }}
         >
           <Bookmark size={46} /> Speichern &amp; folgen
@@ -182,7 +183,7 @@ const effects: [string, ...number[]][] = [
     starts[0] + 40,
     ...Array.from({ length: 6 }, (_, i) => starts[2] + 12 + i * 19),
   ],
-  ["click", starts[1] + 60, starts[4] + 120, outroStart + 26],
+  ["click", starts[1] + 60, starts[4] + 120, outroClick],
   ["chime", starts[5] + 20, starts[6] + 75, starts[7] + 24],
 ];
 export function OrbitReel() {
