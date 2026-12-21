@@ -1,44 +1,44 @@
 {
-  "tag": "KI-News | KW 51",
-  "headline": "6 *KI-News*, die du kennen musst!",
-  "subHeadline": "Die wichtigsten *Updates* vom 14.–20. Dezember",
-  "outroTitle": "Welches Update ist dein *Favorit*?",
+  "tag": "Mehrhoog · Weihnachtswoche",
+  "headline": "Clever fürs *Fest* einkaufen!",
+  "subHeadline": "EDEKA Komp: Dein *Einkaufscheck*",
+  "outroTitle": "Was kommt auf deinen *Festtagstisch*?",
   "cards": [
     {
-      "brand": "openai",
-      "icon": "mic",
-      "title": "GPT-Live-1.2",
-      "description": "Sprache und *Livevideo*"
-    },
-    {
-      "brand": "googlegemini",
-      "icon": "cpu",
-      "title": "Gemini Helium",
-      "description": "Eine Million *Tokens*"
-    },
-    {
-      "brand": "claude",
-      "icon": "flask-conical",
-      "title": "Claude Conjectures",
-      "description": "100 Mio. $ für *Forschung*"
-    },
-    {
-      "brand": "mistral",
-      "icon": "unlock",
-      "title": "Mistral 5",
-      "description": "Zwei *Open-Weight-Modelle*"
-    },
-    {
-      "brand": "meta",
-      "icon": "audio-lines",
-      "title": "Muse Realtime",
-      "description": "Voice-API für *Entwickler*"
+      "brand": "",
+      "icon": "beef",
+      "title": "Fleischtheke",
+      "description": "Eigene *Metzgerei*"
     },
     {
       "brand": "",
-      "icon": "brain-circuit",
-      "title": "Inkling Interaction",
-      "description": "KI mit *Parallelverarbeitung*"
+      "icon": "utensils",
+      "title": "Beilagen",
+      "description": "Für dein *Festessen*"
+    },
+    {
+      "brand": "",
+      "icon": "carrot",
+      "title": "Obst & Gemüse",
+      "description": "Frische *Zutaten*"
+    },
+    {
+      "brand": "",
+      "icon": "ice-cream-cone",
+      "title": "Desserts",
+      "description": "Süßer *Abschluss*"
+    },
+    {
+      "brand": "",
+      "icon": "glass-water",
+      "title": "Getränke",
+      "description": "Große *Auswahl*"
+    },
+    {
+      "brand": "",
+      "icon": "shopping-basket",
+      "title": "Wochenangebote",
+      "description": "Aktuellen *Prospekt* prüfen"
     }
   ]
 }

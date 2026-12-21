@@ -1,7 +1,7 @@
 import { Composition } from "remotion";
 import { OrbitReel } from "./OrbitReel";
 const fps = 30;
-const durationInFrames = 1800;
+const durationInFrames = 1531;
 export const Root = () => (
   <Composition
     id="OrbitReel"
