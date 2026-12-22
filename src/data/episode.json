@@ -1,14 +1,14 @@
 {
-  "tag": "KI-Workflow",
-  "headline": "Nie wieder *Antworten* im Büro vergessen",
-  "subHeadline": "So prüft Microsoft Copilot deinen *Postausgang* automatisch",
-  "outroTitle": "Wie viele *Mails* sind bei dir offen?",
+  "tag": "KI-Kaufcheck",
+  "headline": "Fake-Bewertungen mit *ChatGPT* entlarven",
+  "subHeadline": "So prüfst du 5-Sterne-Produkte in *Sekunden* vor dem Kauf",
+  "outroTitle": "Worauf achtest du beim *Kauf* zuerst?",
   "cards": [
-    { "brand": "microsoft", "icon": "mail-warning", "title": "1. Der Blindflug", "description": "Offene *Antworten* gehen unter" },
-    { "brand": "", "icon": "search", "title": "2. Der Check", "description": "Letzte *Woche* automatisch scannen" },
-    { "brand": "", "icon": "more-horizontal", "title": "3. Der Trick", "description": "Menü über *Drei-Punkte* öffnen" },
-    { "brand": "", "icon": "calendar", "title": "4. Der Zeitplan", "description": "Jeden *Freitag* fest einplanen" },
-    { "brand": "", "icon": "bell", "title": "5. Die Info", "description": "Fertige *Liste* direkt erhalten" },
-    { "brand": "", "icon": "check-circle", "title": "Ergebnis", "description": "Kein *Angebot* mehr verschenken" }
+    { "brand": "", "icon": "star", "title": "5 Sterne", "description": "Werbe-Lob *erkennen*" },
+    { "brand": "openai", "icon": "sparkles", "title": "ChatGPT", "description": "Texte gratis *prüfen*" },
+    { "brand": "", "icon": "filter", "title": "3 Sterne", "description": "Echte *Kritik* filtern" },
+    { "brand": "", "icon": "copy", "title": "Satz-Check", "description": "Gleiche *Floskeln* finden" },
+    { "brand": "", "icon": "shield-check", "title": "Alltagstest", "description": "Echte *Mängel* sehen" },
+    { "brand": "", "icon": "check-circle", "title": "Klartext", "description": "Ehrliches *Fazit* lesen" }
   ]
 }

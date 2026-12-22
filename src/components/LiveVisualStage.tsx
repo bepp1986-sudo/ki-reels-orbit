@@ -57,695 +57,577 @@ export function Decor({ f }: { f: number }) {
   );
 }
 import { starts } from "../timing";
+import { beat } from "../timing";
 import {
-  MailWarning,
-  Search,
-  Ellipsis,
-  Calendar,
-  Bell,
-  CircleCheck,
-  MousePointer2,
-  MailOpen,
-  Clock,
+  Star,
+  Filter,
   Copy,
-  Send,
-  Check,
-  ChevronDown,
-  Mail,
-  Grid3X3,
-  Settings,
-  X,
+  ShieldCheck,
+  CircleCheck,
+  Search,
+  MousePointer2,
+  Menu,
+  Ellipsis,
   Plus,
-  Mic,
   ArrowUp,
-  PencilLine,
-  Inbox,
-  PanelLeft,
-  ThumbsUp,
-  ThumbsDown,
-  Share2,
+  TriangleAlert,
+  X,
+  Check,
+  ShoppingCart,
+  SlidersHorizontal,
+  BatteryFull,
+  Wifi,
 } from "lucide-react";
 export function Logo({ i, size }: { i: number; size: number }) {
-  const Icon = [MailWarning, Search, Ellipsis, Calendar, Bell, CircleCheck][i];
-  return <Icon color={gold} size={size} />;
-}
-const row: CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  gap: 26,
-  textAlign: "left",
-};
-const tile: CSSProperties = {
-  ...row,
-  background: "#ffffff0c",
-  border: "2px solid #ffffff20",
-  borderRadius: 26,
-  padding: 28,
-};
-const titles = [
-  "Keine Antwort",
-  "Microsoft Copilot",
-  "Offene Mails",
-  "Die drei Punkte",
-  "Prompt planen",
-  "Jeden Freitag",
-  "Liste im Postfach",
-  "Wie viele Mails?",
-];
-const prompt =
-  "Liste unbeantwortete Mails der letzten 7 Tage auf und markiere sie gelb.";
-const copilot = <Img src={staticFile("brands/copilot.svg")} width={70} />;
-export function LiveVisualStage({ frame }: { frame: number }) {
-  const i = starts.filter((x) => frame >= x).length - 1;
-  const t = (180 * (frame - starts[i])) / (starts[i + 1] - starts[i]);
-  const appear = (delay: number) => ({
-    opacity: enter(t - delay),
-    transform: "translateY(" + (1 - enter(t - delay)) * 55 + "px)",
-  });
-  const pointer = (x: number, y: number, at: number) =>
-    layer(
-      x + 140 * (1 - p(t - at + 45, 45)),
-      y + 210 * (1 - p(t - at + 45, 45)),
-      <MousePointer2 size={100} fill="white" color="#20190e" />,
-      "scale(" + (1 - 0.2 * Math.sin(Math.PI * p(t - at + 6, 12))) + ")",
-      { opacity: enter(t - at + 55) },
+  if (i === 1)
+    return (
+      <Img
+        src={staticFile("brands/openai.svg")}
+        width={size}
+        style={{ filter: "brightness(0) invert(1)" }}
+      />
     );
-  const chosen = t >= 100;
-  const body =
-    i < 7 ? (
-      <AppWindow scene={i} t={t} />
-    ) : (
-      <>
-        <MailOpen size={136} color={gold} />
-        {["1: Unter 5", "2: Über 10"].map((label, j) => (
-          <div
-            key={label}
-            style={{
-              ...tile,
-              ...appear(j * 18),
-              marginTop: 36,
-              padding: 50,
-              fontSize: 58,
-              background: chosen && !j ? metal : "#ffffff0b",
-              color: chosen && !j ? ink : "white",
-              transform:
-                chosen && !j
-                  ? "scale(" + pulse(t - 93) + ")"
-                  : appear(j * 18).transform,
-            }}
-          >
-            {label}
-            {chosen && !j ? (
-              <Check size={70} style={{ marginLeft: "auto" }} />
-            ) : null}
-          </div>
-        ))}
-        {pointer(690, 310, 100)}
-      </>
-    );
+  const Icon = [Star, Star, Filter, Copy, ShieldCheck, CircleCheck][i];
   return (
-    <>
-      {layer(540, 276, "0" + (i + 1) + "   /   08", "", {
-        fontSize: 34,
-        letterSpacing: 8,
-        color: gold,
-      })}
-      {layer(540, 390, titles[i], "", { fontSize: 82 })}
-      {layer(
-        540,
-        930,
-        body,
-        "scale(" + (i === 1 ? 0.76 + 0.24 * enter(t) : 1) + ")",
-        {
-          ...box,
-          border: "3px solid " + gold,
-          width: 920,
-          boxSizing: "border-box",
-          padding: i === 7 ? 48 : 0,
-          fontSize: 44,
-          background: "linear-gradient(140deg,#382c16,#14120e 70%)",
-          overflow: "hidden",
-        },
-      )}
-      {layer(
-        540,
-        1420,
-        <div style={{ ...row, gap: 12 }}>
-          {titles.map((title, j) => (
-            <div
-              key={title}
-              style={{
-                width: 98,
-                height: 9,
-                borderRadius: 8,
-                background: "#49402a",
-              }}
-            >
-              <div
-                style={{
-                  height: "100%",
-                  background: gold,
-                  borderRadius: 8,
-                  width: (j < i ? 100 : j === i ? t / 1.8 : 0) + "%",
-                }}
-              />
-            </div>
-          ))}
-        </div>,
-      )}
-    </>
+    <Icon
+      size={size}
+      color={gold}
+      fill={i === 0 ? gold : "none"}
+      strokeWidth={1.8}
+    />
   );
 }
-const flex: CSSProperties = { display: "flex", alignItems: "center", gap: 20 };
-const line = "2px solid #e6e8ed",
-  blue = "#0f6cbd";
-const shadow = "0 12px 42px #20345a38,0 2px 6px #0001";
-const mark = (size: number) => (
-  <Img src={staticFile("brands/copilot.svg")} width={size} />
+const row: CSSProperties = { display: "flex", alignItems: "center", gap: 20 };
+const panel: CSSProperties = {
+  padding: "21px 34px",
+  borderRadius: 28,
+  border: "2px solid #e4e6e9",
+  marginTop: 24,
+  background: "white",
+};
+const stars = (size: number, n = 5) => (
+  <div style={{ ...row, gap: 5 }}>
+    {repeat(5, (i) => (
+      <Star size={size} color="#ff9900" fill={i < n ? "#ff9900" : "white"} />
+    ))}
+  </div>
 );
-function Click({ x, y, t }: { x: number; y: number; t: number }) {
-  const r = p(t, 26),
-    travel = 1 - enter(t + 24);
+const bot = (
+  <Img
+    src={staticFile("brands/openai.svg")}
+    width={56}
+    style={{ filter: "brightness(0)" }}
+  />
+);
+function header(shop: boolean) {
   return (
     <div
       style={{
-        position: "absolute",
-        left: x + travel * 115,
-        top: y + travel * 126,
-        opacity: enter(t + 34) * (1 - p(t - 22)),
-        pointerEvents: "none",
+        ...row,
+        background: shop ? "#202e3e" : "white",
+        color: shop ? "white" : "#171717",
+        padding: "20px 36px",
+        borderBottom: "2px solid #eee",
+        fontSize: 42,
       }}
     >
-      {layer(0, 0, null, "", {
-        width: r * 190,
-        height: r * 190,
-        borderRadius: "50%",
-        border: "9px solid #ffb000",
-        background: "#ffcc4355",
-        opacity: t >= 0 ? 1 - r : 0,
-      })}
-      <MousePointer2
-        size={78}
-        color="white"
-        fill="#17191d"
-        strokeWidth={1.4}
+      <Menu size={42} />
+      {shop ? (
+        <svg width="220" height="74" viewBox="0 0 220 74">
+          <text
+            y="47"
+            fill="white"
+            fontFamily="Arial"
+            fontSize="58"
+            letterSpacing="-3"
+          >
+            amazon
+          </text>
+          <path
+            d="M22 54 Q90 86 165 54 M150 54 L169 51 L164 66"
+            fill="none"
+            stroke="#ffa400"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </svg>
+      ) : (
+        <>{bot} ChatGPT</>
+      )}
+      <div style={{ flex: 1 }} />
+      {shop ? (
+        <>
+          <Search size={43} />
+          <ShoppingCart size={46} />
+        </>
+      ) : (
+        <Ellipsis size={44} />
+      )}
+    </div>
+  );
+}
+function composer(value: string) {
+  return (
+    <div
+      style={{
+        ...row,
+        ...panel,
+        marginTop: 32,
+        borderRadius: 65,
+        padding: 22,
+        boxShadow: "0 6px 26px #0001",
+        fontSize: 33,
+      }}
+    >
+      <Plus size={46} />
+      <div style={{ flex: 1, color: value ? "#111" : "#777" }}>
+        {value || "Frag ChatGPT"}
+      </div>
+      <ArrowUp
+        size={44}
         style={{
-          transform:
-            "translate(-14px,-14px) scale(" +
-            (1 - 0.2 * Math.sin(Math.PI * p(t + 5, 10))) +
-            ")",
-          filter: "drop-shadow(0 3px 4px #0005)",
+          background: "#151515",
+          color: "white",
+          borderRadius: 50,
+          padding: 10,
+          boxSizing: "content-box",
         }}
       />
     </div>
   );
 }
-function AppWindow({ scene: s, t }: { scene: number; t: number }) {
-  const outlook = s === 0 || s === 6;
-  const focus = s === 3 ? (1 - Math.cos(Math.PI * p(t - 10, 85))) / 2 : 0;
-  const scheduled = t >= 85,
-    notify = t >= 144;
-  const reveal = (delay: number) => ({
-    opacity: enter(t - delay),
-    transform: "translateY(" + 30 * (1 - enter(t - delay)) + "px)",
-  });
-  const list = ["Lena Weber", "Jonas Klein", "Mia Fischer"].map((name, j) => (
-    <div
-      key={name}
-      style={{
-        ...flex,
-        ...reveal(s === 2 ? 122 + j * 9 : s === 0 ? j * 9 : -30),
-        borderBottom: line,
-        height: 119,
-        background:
-          s >= 2 && s <= 4 && (s !== 2 || t >= 164) ? "#fff4b7" : "white",
-        padding: "0 26px",
-      }}
-    >
-      <span
-        style={{
-          width: 69,
-          height: 69,
-          borderRadius: 50,
-          background: ["#fce1c3", "#d7ecff", "#e5daf9"][j],
-          display: "grid",
-          placeItems: "center",
-          fontSize: 27,
-        }}
-      >
-        {["LW", "JK", "MF"][j]}
-      </span>
-      <div style={{ flex: 1 }}>
-        <b>{name}</b>
-        <div style={{ color: "#565961", fontSize: 28, marginTop: 5 }}>
-          {
-            [
-              "Angebot für das neue Quartal",
-              "Termin für die Präsentation",
-              "Freigabe der Unterlagen",
-            ][j]
-          }
-        </div>
-      </div>
-      <div style={{ fontSize: 24, color: "#616161", textAlign: "right" }}>
-        {["Mo", "Di", "Mi"][j]} · {["08:42", "13:25", "10:18"][j]}
-        <div
-          style={{
-            ...flex,
-            gap: 9,
-            marginTop: 7,
-            color: "#b32b24",
-            justifyContent: "flex-end",
-          }}
-        >
-          <span
-            style={{
-              width: 15,
-              height: 15,
-              borderRadius: 9,
-              background: "#d13438",
-            }}
-          />
-          Offen
-        </div>
-      </div>
-    </div>
-  ));
-  const input = (
-    <div
-      style={{
-        padding: 28,
-        borderRadius: 32,
-        background: "white",
-        border: "2px solid #c6cbd8",
-        boxShadow: shadow,
-        height: 178,
-      }}
-    >
-      <div style={{ ...flex, color: "#696969" }}>
-        <span
-          style={{
-            width: 3,
-            height: 42,
-            background: blue,
-            opacity: t % 30 < 17 ? 1 : 0,
-          }}
-        />
-        Nachricht an Copilot
-      </div>
-      <div style={{ ...flex, marginTop: 42 }}>
-        <Plus size={40} />
-        <span style={{ flex: 1 }} />
-        <Mic size={36} />
-        <ArrowUp
-          size={40}
-          style={{ padding: 10, borderRadius: 50, background: "#eee" }}
-        />
-      </div>
-    </div>
-  );
+function pointer(x: number, y: number, t: number) {
   return (
-    <div
-      style={{
-        position: "relative",
-        height: 810,
-        background: "white",
-        fontFamily: '"Segoe UI",Arial,sans-serif',
-        fontSize: 33,
-        color: "#242424",
-        fontWeight: 400,
-        textAlign: "left",
-        overflow: "hidden",
-      }}
-    >
-      <div
-        style={{
-          filter: focus ? "blur(" + focus * 7 + "px)" : "none",
-          transform: "scale(" + (1 + 0.06 * focus) + ")",
-          transformOrigin: "92% 38%",
-          height: "100%",
-          background: outlook
-            ? "white"
-            : "linear-gradient(155deg,#eff5ff,white 52%,#f4f0ff)",
-        }}
-      >
+    <>
+      {layer(
+        x,
+        y,
         <div
           style={{
-            ...flex,
-            height: 94,
-            padding: "0 32px",
-            background: outlook ? blue : "#ffffffd9",
-            color: outlook ? "white" : "#252525",
-            borderBottom: line,
+            width: 170,
+            height: 170,
+            borderRadius: "50%",
+            border: "10px solid #ffb710",
+            boxShadow: "0 0 26px #ffa800",
           }}
-        >
-          {outlook ? (
-            <>
-              <Grid3X3 size={39} />
-              <b>Outlook</b>
-              <div
-                style={{
-                  ...flex,
-                  flex: 1,
-                  margin: "0 26px",
-                  padding: "11px 22px",
-                  borderRadius: 10,
-                  background: "#e7f2fc",
-                  color: "#385676",
-                  fontSize: 27,
-                }}
-              >
-                <Search size={30} />
-                Suchen
-              </div>
-              <Settings size={35} />
-              <span
-                style={{
-                  fontSize: 24,
-                  border: "2px solid white",
-                  padding: 10,
-                  borderRadius: 40,
-                }}
-              >
-                JD
-              </span>
-            </>
-          ) : (
-            <>
-              <PanelLeft size={35} />
-              {mark(50)}
-              <b>Microsoft 365 Copilot</b>
-              <span style={{ flex: 1 }} />
-              <PencilLine size={35} />
-              <Ellipsis size={42} />
-            </>
-          )}
-        </div>
-        {outlook ? (
-          <div style={{ display: "flex" }}>
-            <div
-              style={{
-                ...flex,
-                flexDirection: "column",
-                width: 92,
-                height: 720,
-                background: "#f1f3f6",
-                paddingTop: 30,
-                gap: 38,
-                color: "#5a6572",
-              }}
-            >
-              <Mail size={43} color={blue} />
-              <Calendar size={40} />
-              <Check size={42} />
-              {mark(42)}
-            </div>
-            <div style={{ flex: 1 }}>
-              <div
-                style={{
-                  ...flex,
-                  padding: "0 28px",
-                  height: 104,
-                  borderBottom: line,
-                }}
-              >
-                {s === 0 ? (
-                  <Send color={blue} size={38} />
-                ) : (
-                  <Inbox color={blue} size={38} />
-                )}
-                <b style={{ fontSize: 39, flex: 1 }}>
-                  {s === 0 ? "Gesendete Elemente" : "Posteingang"}
-                </b>
-                <span style={{ ...flex, fontSize: 26 }}>
-                  Filter <ChevronDown />
-                </span>
-              </div>
-              {s === 0 ? (
-                <>
-                  <div
-                    style={{
-                      ...flex,
-                      background: "#fff5ed",
-                      height: 148,
-                      padding: "0 30px",
-                      color: "#a63217",
-                    }}
-                  >
-                    <MailWarning size={56} />
-                    <b style={{ fontSize: 69 }}>
-                      {Math.round(32 * p(t, 48))} %
-                    </b>{" "}
-                    ohne Antwort
-                  </div>
-                  {list}
-                </>
-              ) : (
-                <>
-                  <div
-                    style={{
-                      ...flex,
-                      padding: 28,
-                      background: "#eff9ef",
-                      color: "#107c41",
-                    }}
-                  >
-                    <CircleCheck size={45} />
-                    <b>Geplanter Prompt aktiv</b>
-                  </div>
-                  <div
-                    style={{
-                      ...reveal(42),
-                      background: "#e8f3ff",
-                      borderLeft: "9px solid " + blue,
-                      padding: 32,
-                    }}
-                  >
-                    <div style={flex}>
-                      {copilot}
-                      <b style={{ flex: 1, color: blue }}>Microsoft Copilot</b>
-                      09:00
-                    </div>
-                    <h3 style={{ margin: "28px 0 15px" }}>
-                      Deine Nachhak-Liste
-                    </h3>
-                    3 Mails warten auf eine Antwort.
-                  </div>
-                  <div style={{ padding: 30, fontSize: 27, color: "#555" }}>
-                    Gestern
-                  </div>
-                  {list[0]}
-                </>
-              )}
-            </div>
+        />,
+        `scale(${p(t, 22)})`,
+        { opacity: 1 - p(t, 22) },
+      )}
+      {layer(
+        x + 30,
+        y + 39,
+        <MousePointer2
+          size={100}
+          fill="#141414"
+          color="white"
+          strokeWidth={1.6}
+        />,
+        `scale(${1 - 0.17 * Math.sin(Math.PI * p(t, 10))})`,
+        { filter: "drop-shadow(0 6px 5px #0005)" },
+      )}
+    </>
+  );
+}
+const titles = [
+  "Zu gut, um wahr zu sein?",
+  "Bewertungen kopieren",
+  "Doppelte Sätze",
+  "Der eigentliche Trick",
+  "Nach Sternen filtern",
+  "Kritik ergänzen",
+  "Lob oder Erfahrung?",
+  "Was zählt für dich?",
+];
+export function LiveVisualStage({ frame: f }: { frame: number }) {
+  const i = starts.filter((s) => s <= f).length - 1,
+    t = f - starts[i],
+    progress = t / (starts[i + 1] - starts[i]);
+  const since = (r: number) => f - beat(i, r);
+  const type = (s: string, delay = 0) =>
+    s.slice(0, Math.max(0, Math.floor((t - delay) * 0.85)));
+  const focus = p(t - 24, 32);
+  const blur = { filter: `blur(${focus * 3}px)` };
+  const shop = i === 0 || i === 1 || i === 4;
+  const bubble: CSSProperties = {
+    ...panel,
+    background: "#f3f3f3",
+    border: "none",
+    margin: "0 0 36px auto",
+    width: "fit-content",
+    maxWidth: 720,
+    fontWeight: 600,
+  };
+  let body: ReactNode;
+  switch (i) {
+    case 0:
+      body = (
+        <>
+          <div style={blur}>Trinkflasche aus Edelstahl · 750 ml</div>
+          <div style={{ fontSize: 54, margin: "25px 0" }}>
+            Kundenrezensionen
           </div>
-        ) : s === 1 ? (
-          <div style={{ padding: "95px 52px", textAlign: "center" }}>
-            {mark(146)}
-            <div
-              style={{ fontSize: 49, fontWeight: 600, margin: "24px 0 75px" }}
-            >
-              Wie kann ich helfen?
-            </div>
-            <div style={{ textAlign: "left" }}>{input}</div>
+          <div style={row}>{stars(65)} 4,5 von 5</div>
+          <div style={{ color: "#60666d", marginTop: 14, fontWeight: 600 }}>
+            1.284 weltweite Bewertungen
           </div>
-        ) : s === 5 ? (
+          <div style={{ ...panel, ...blur }}>
+            {stars(36)}
+            <div style={{ marginTop: 14 }}>Absolut perfekt!</div>
+            <div style={{ fontWeight: 600 }}>Klare Kaufempfehlung.</div>
+          </div>
           <div
             style={{
-              margin: "30px 42px",
-              padding: "30px 42px",
-              background: "white",
-              boxShadow: shadow,
-              borderRadius: 26,
+              ...row,
+              ...panel,
+              background: "#fff3d4",
+              border: "3px solid #ffbc29",
+              fontSize: 64,
+              color: "#853808",
+              justifyContent: "center",
+              transform: `scale(${1 + 0.05 * focus})`,
             }}
           >
-            <div style={flex}>
-              <b style={{ flex: 1, fontSize: 43 }}>Prompt planen</b>
-              <X size={35} />
-            </div>
+            <TriangleAlert size={70} />
+            {Math.round(42 * enter(t - 20))} % Verdacht
+          </div>
+        </>
+      );
+      break;
+    case 1: {
+      const drag = p(since(0.28), beat(i, 0.75) - beat(i, 0.28));
+      body = (
+        <>
+          <div style={{ fontSize: 44 }}>Kundenrezensionen</div>
+          {[
+            "Absolut perfekt!",
+            "Klare Kaufempfehlung.",
+            "Absolut perfekt!",
+          ].map((s, j) => (
             <div
+              key={j}
               style={{
-                margin: "24px 0",
-                padding: 20,
-                background: "#f5f5f5",
-                borderRadius: 14,
-                fontSize: 29,
+                ...row,
+                ...panel,
+                padding: 22,
+                background: t > 14 + j * 11 && drag < 1 ? "#ffedab" : "white",
               }}
             >
-              {prompt}
+              {stars(30)}
+              {s}
             </div>
-            <b style={{ fontSize: 28 }}>Wöchentlich wiederholen</b>
+          ))}
+          <div style={{ ...row, marginTop: 50 }}>{bot} ChatGPT</div>
+          {composer(
+            drag === 1
+              ? type("10 Bewertungen prüfen", beat(i, 0.75) - starts[i])
+              : "",
+          )}
+          {drag > 0 &&
+            drag < 1 &&
+            layer(
+              420,
+              290 + drag * 450,
+              <div style={{ ...panel, background: gold }}>10 Bewertungen</div>,
+              "rotate(-6deg)",
+            )}
+          {pointer(
+            560 - 160 * drag,
+            320 + 440 * drag,
+            drag === 1 ? since(0.75) : since(0.28),
+          )}
+        </>
+      );
+      break;
+    }
+    case 2:
+    case 5: {
+      const defect = i === 5;
+      body = (
+        <>
+          <div style={bubble}>
+            {type(
+              defect
+                ? "Auch die 3 Sterne prüfen"
+                : "Prüfe diese 10 Bewertungen",
+            )}
+          </div>
+          <div style={row}>
+            {bot}
+            {type(defect ? "Konkreter Mangel" : "Gleicher Wortlaut", 28)}
+          </div>
+          {(defect
+            ? ["Deckel tropft im Rucksack"]
+            : ["Absolut perfekt!", "Absolut perfekt!"]
+          ).map((s, j) => (
             <div
-              style={{ ...flex, position: "relative", margin: "14px 0 34px" }}
+              key={j}
+              style={{ ...panel, opacity: p(t - 35 - j * 18), fontSize: 45 }}
             >
-              <Click x={590} y={45} t={t - 85} />
-              {[
-                scheduled ? "Freitag" : "Wochentag",
-                scheduled ? "09:00" : "– – : – –",
-              ].map((v, j) => (
-                <div
-                  key={j}
-                  style={{
-                    ...flex,
-                    flex: 1,
-                    border: "2px solid #aaa",
-                    borderBottom: scheduled
-                      ? "5px solid " + blue
-                      : "5px solid #aaa",
-                    borderRadius: 10,
-                    padding: 20,
-                  }}
-                >
-                  {j ? <Clock size={34} /> : <Calendar size={34} />}
-                  <span style={{ flex: 1 }}>{v}</span>
-                  <ChevronDown />
-                </div>
-              ))}
-            </div>
-            <div style={{ ...flex, borderTop: line, paddingTop: 30 }}>
-              <Mail size={38} />
-              <span style={{ flex: 1 }}>E-Mail erhalten</span>
-              <div
+              <div style={{ fontSize: 27, color: "#63666a", marginBottom: 12 }}>
+                {defect ? stars(34, 3) : "Bewertung " + (j ? 8 : 2)}
+              </div>
+              <span
                 style={{
-                  width: 94,
-                  position: "relative",
-                  padding: 6,
-                  borderRadius: 45,
-                  background: notify ? "#107c41" : "#888",
+                  background: `linear-gradient(90deg,#ffe57b ${p(t - 46 - j * 15, 20) * 100}%,transparent 0)`,
                 }}
               >
-                <Click x={52} y={25} t={t - 144} />
+                {s}
+              </span>
+            </div>
+          ))}
+          {defect && (
+            <div style={{ marginTop: 30 }}>
+              {type("Hinweis auf eine undichte Flasche.", 72)}
+            </div>
+          )}
+          {composer("")}
+          {!defect &&
+            layer(
+              705,
+              400 + 120 * Math.sin(t / 24),
+              <Search
+                size={175}
+                strokeWidth={2.6}
+                fill="#ffdd6038"
+                color="#272729"
+              />,
+              "",
+              { opacity: focus },
+            )}
+          {defect && pointer(730, 185, since(0.32))}
+        </>
+      );
+      break;
+    }
+    case 4:
+      body = (
+        <>
+          <div style={{ fontSize: 53 }}>Kundenrezensionen</div>
+          <div style={{ ...row, margin: "18px 0" }}>{stars(50)} 4,5 von 5</div>
+          <div style={{ fontWeight: 600, color: "#60666d", marginBottom: 30 }}>
+            1.284 weltweite Bewertungen
+          </div>
+          {[72, 10, 14, 3, 1].map((v, j) => (
+            <div
+              key={j}
+              style={{
+                ...row,
+                height: 106,
+                padding: "0 24px",
+                position: "relative",
+                color: "#14647a",
+                ...(j === 2
+                  ? {
+                      zIndex: 2,
+                      background: "#fff6da",
+                      border: "4px solid #ffb523",
+                      borderRadius: 20,
+                      transform: `scale(${1 + 0.065 * focus})`,
+                      boxShadow: "0 8px 26px #0002",
+                    }
+                  : blur),
+              }}
+            >
+              {5 - j} {j === 4 ? "Stern" : "Sterne"}
+              <div
+                style={{
+                  flex: 1,
+                  height: 43,
+                  border: "2px solid #999",
+                  borderRadius: 10,
+                  overflow: "hidden",
+                }}
+              >
                 <div
                   style={{
-                    width: 40,
-                    height: 40,
-                    background: "white",
-                    borderRadius: 50,
-                    marginLeft: 54 * p(t - 144, 10),
+                    width: v * enter(t) + "%",
+                    height: "100%",
+                    background: "#ff9c00",
                   }}
                 />
               </div>
-            </div>
-            <div
-              style={{
-                ...flex,
-                marginTop: 42,
-                justifyContent: "flex-end",
-                fontSize: 29,
-              }}
-            >
-              Abbrechen{" "}
-              <b
-                style={{
-                  padding: "16px 27px",
-                  background: blue,
-                  color: "white",
-                  borderRadius: 10,
-                }}
-              >
-                Speichern
-              </b>
-            </div>
-          </div>
-        ) : (
-          <>
-            <div
-              style={{
-                margin: "28px 36px 18px 125px",
-                background: "#e4edfc",
-                padding: 24,
-                borderRadius: "28px 28px 6px 28px",
-                height: 84,
-                fontSize: 31,
-                lineHeight: 1.26,
-              }}
-            >
-              {prompt.slice(
-                0,
-                s === 2 ? Math.floor(prompt.length * p(t - 22, 96)) : undefined,
+              {v} %
+              {j === 2 && (
+                <div style={{ position: "absolute", inset: 0 }}>
+                  {pointer(
+                    560 + 120 * (1 - focus),
+                    55 + 140 * (1 - focus),
+                    since(0.63),
+                  )}
+                </div>
               )}
-              {s === 2 && t < 118 ? "|" : ""}
             </div>
-            <div style={{ margin: "0 34px", ...reveal(s === 2 ? 112 : -30) }}>
-              <div style={{ ...flex, height: 70 }}>
-                {mark(56)}
-                <b style={{ flex: 1 }}>Copilot</b>
-                <Copy size={33} />
-                <ThumbsUp size={32} />
-                <ThumbsDown size={32} />
-                <Ellipsis size={58} />
-              </div>
-              <div style={{ margin: "16px 0 4px" }}>
-                Diese <b>3 Mails</b> sind noch offen.
-              </div>
-              {list}
-            </div>
-          </>
-        )}
-      </div>
-      {s === 3 && (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: "#0c1538",
-              opacity: focus * 0.45,
-            }}
-          />
-          {layer(
-            850 - focus * 393,
-            308 + focus * 97,
-            <Ellipsis size={62} />,
-            "scale(" + (1 + focus * 3.1) + ")",
-            {
-              background: "#fff",
-              display: "flex",
-              padding: 10,
-              borderRadius: 20,
-              boxShadow: "0 0 0 3px " + gold + ",0 0 36px #ffc443",
-            },
-          )}
-          <Click x={475} y={432} t={t - 192} />
+          ))}
         </>
-      )}
-      {s === 4 && t < 87 && <Click x={843} y={310} t={t - 68} />}
-      {s === 4 && (
+      );
+      break;
+    default:
+      const poll = i === 7;
+      body = (
         <>
-          <div
-            style={{
-              ...reveal(68),
-              position: "absolute",
-              right: 44,
-              top: 339,
-              width: 615,
-              padding: 12,
-              background: "white",
-              borderRadius: 20,
-              boxShadow: shadow,
-              border: line,
-            }}
-          >
-            {[Copy, Calendar, Share2].map((Icon, j) => (
+          <div style={row}>
+            {poll ? <SlidersHorizontal size={50} /> : bot}
+            {type(poll ? "Deine Wahl" : "Bewertungen im Vergleich")}
+          </div>
+          {[0, 1].map((j) => {
+            const selected = poll && j && since(0.56) >= 0;
+            const Icon = j ? Check : X;
+            const color = j ? "#08764a" : "#be3228";
+            return (
               <div
                 key={j}
                 style={{
-                  ...flex,
-                  height: 108,
-                  padding: "0 25px",
-                  background: j === 1 && t > 108 ? "#e1effe" : "white",
-                  borderRadius: 12,
-                  fontWeight: j === 1 ? 600 : 400,
+                  ...panel,
+                  padding: "42px 32px",
+                  marginTop: 38,
+                  opacity: p(t - 10 - j * 24),
+                  transform: `translateY(${35 * (1 - enter(t - 10 - j * 24))}px)`,
+                  background: poll
+                    ? selected
+                      ? "#fff1c6"
+                      : "white"
+                    : j
+                      ? "#eefbf5"
+                      : "#fff2f0",
+                  borderColor: selected ? "#ffb20e" : "#ddd",
                 }}
               >
-                <Icon size={38} color={j === 1 ? blue : "#333"} />
-                {["Kopieren", "Diesen Prompt planen", "Teilen"][j]}
+                <div
+                  style={{
+                    ...row,
+                    fontSize: 46,
+                    color: poll ? "#171717" : color,
+                  }}
+                >
+                  {poll ? (
+                    <>
+                      {j + 1}: {j ? "Echte Kritik" : "5-Sterne-Schnitt"}
+                    </>
+                  ) : (
+                    <>
+                      <Icon
+                        size={60}
+                        color="white"
+                        style={{
+                          background: color,
+                          padding: 9,
+                          borderRadius: 50,
+                        }}
+                      />
+                      {j ? "Echter Alltagstest" : "Werbe-Lob"}
+                    </>
+                  )}
+                </div>
+                <div style={{ fontWeight: 600, marginTop: 22 }}>
+                  {poll
+                    ? stars(50, j ? 3 : 5)
+                    : type(
+                        j
+                          ? "„Deckel tropft im Rucksack“"
+                          : "„Absolut perfekt!“",
+                        20 + j * 25,
+                      )}
+                </div>
               </div>
-            ))}
-          </div>
-          <Click x={722} y={519} t={t - 146} />
+            );
+          })}
+          {poll && pointer(670, 535 - 245 * (1 - p(t - 10, 38)), since(0.56))}
         </>
+      );
+  }
+  return (
+    <>
+      {layer(
+        540,
+        249,
+        <>
+          <div
+            style={{
+              position: "absolute",
+              height: 5,
+              width: 840,
+              background: "#70521d",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              height: 5,
+              width: 120 * Math.min(7, i + progress),
+              background: gold,
+            }}
+          />
+          {repeat(8, (j) =>
+            layer(j * 120, 2, j + 1, "", {
+              display: "grid",
+              placeItems: "center",
+              height: 64,
+              width: 64,
+              fontSize: 30,
+              borderRadius: 40,
+              border: "3px solid " + gold,
+              color: j <= i ? ink : gold,
+              background: j <= i ? gold : "#161106",
+              boxShadow: i === j ? "0 0 36px #ffbd29" : "none",
+            }),
+          )}
+        </>,
+        "",
+        { width: 840 },
       )}
-    </div>
+      {layer(540, 365, titles[i], "", { fontSize: 67, letterSpacing: -2 })}
+      {i === 3
+        ? layer(
+            540,
+            914,
+            <>
+              <Filter
+                size={276}
+                fill={gold}
+                color={gold}
+                style={{ filter: "drop-shadow(0 0 65px #ffaf20aa)" }}
+              />
+              <div
+                style={{
+                  ...row,
+                  background: metal,
+                  color: ink,
+                  fontSize: 94,
+                  padding: "42px 74px",
+                  borderRadius: 120,
+                  marginTop: 65,
+                  boxShadow: "0 0 100px #ffbd2966",
+                }}
+              >
+                <Star size={96} fill={ink} />3 Sterne
+              </div>
+              {pointer(515, 475, since(0.6))}
+            </>,
+            `scale(${1 + 0.05 * progress + 0.08 * Math.sin(t / 12)})`,
+          )
+        : layer(
+            540,
+            939,
+            <>
+              {header(shop)}
+              <div style={{ padding: "28px 40px" }}>{body}</div>
+            </>,
+            `scale(${1 + 0.05 * progress})`,
+            {
+              width: 912,
+              background: "white",
+              border: "6px solid " + gold,
+              borderRadius: 48,
+              overflow: "hidden",
+              boxShadow: "0 26px 70px #0009,0 0 40px #ffcb5c28",
+              textAlign: "left",
+              fontSize: 37,
+              lineHeight: 1.35,
+              color: "#15191d",
+              letterSpacing: -0.8,
+            },
+          )}
+    </>
   );
 }

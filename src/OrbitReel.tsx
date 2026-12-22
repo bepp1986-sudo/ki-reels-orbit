@@ -62,7 +62,7 @@ function Overview({ f }: { f: number }) {
             top: 244,
             left: 54,
             width: 972,
-            fontSize: 104,
+            fontSize: 93,
             lineHeight: 1.24,
             letterSpacing: -3,
             textWrap: "balance",
@@ -70,30 +70,32 @@ function Overview({ f }: { f: number }) {
         >
           <Words value={episode.headline} at={6} />
         </div>
-        {episode.cards.slice(0, 3).map((card, i) => (
+        {[0, 1, 2].map((icon, i) => (
           <div
-            key={card.icon}
+            key={i}
             style={{
               ...box,
               position: "absolute",
               left: 89 + i * 312,
               top: (i === 1 ? 741 : 805) + 9 * Math.sin(f / 12 + i),
               width: 274,
-              height: 274,
-              display: "grid",
-              placeItems: "center",
+              height: 295,
+              paddingTop: 38,
               borderRadius: 58,
               background: "linear-gradient(145deg,#54401b,#1d160b 80%)",
               border: "3px solid #d5a74c",
               transform:
                 "rotate(" +
-                [-10, 3, 10][i] +
+                [-10, -2, 10][i] +
                 "deg) scale(" +
                 (i === 1 ? 1.09 : 1) +
                 ")",
             }}
           >
-            <Logo i={i} size={157} />
+            <Logo i={icon} size={145} />
+            <div style={{ fontSize: 40, marginTop: 16 }}>
+              {episode.cards[i].title}
+            </div>
           </div>
         ))}
       </>
@@ -217,21 +219,21 @@ function Overview({ f }: { f: number }) {
 const effects: [string, ...number[]][] = [
   [
     "click",
-    beat(4, 0.38),
-    beat(4, 0.81),
-    beat(5, 0.47),
-    beat(5, 0.8),
+    beat(1, 0.28),
+    beat(1, 0.75),
+    beat(3, 0.6),
+    beat(4, 0.63),
+    beat(5, 0.32),
     beat(7, 0.56),
     outroClick,
   ],
-  ["pop", beat(0, 0.27), beat(2, 0.72), beat(6, 0.24)],
-  ["whoosh", starts[1], starts[3], starts[5], starts[7]],
+  ["pop", beat(0, 0.27), beat(2, 0.38), beat(6, 0.36)],
+  ["whoosh", ...starts.slice(0, 6), starts[7]],
   ["chime", starts[6], outroStart],
 ];
 export function OrbitReel() {
   const f = useCurrentFrame();
-  const { line, at } =
-    [...captions].reverse().find((c) => f >= c.start && f < 1381) ?? {};
+  const { line, at } = captions.find((c) => f >= c.start && f < c.end) ?? {};
   return (
     <AbsoluteFill
       style={{
@@ -270,24 +272,33 @@ export function OrbitReel() {
       ) : (
         <LiveVisualStage frame={f} />
       )}
-      <Img
-        src={staticFile("avatar.png")}
-        style={{
-          position: "absolute",
-          width: f < starts[0] ? 945 : f < outroStart ? 390 : 475,
-          right: f < starts[0] ? 67.5 : -50,
-          bottom: 0,
-        }}
-      />
-      {line && f >= starts[0] && (
+      {(f < starts[0] || f >= outroStart) && (
+        <Img
+          src={staticFile("avatar.png")}
+          style={{
+            position: "absolute",
+            width: f < starts[0] ? 945 : 475,
+            right: f < starts[0] ? 67.5 : -50,
+            bottom: 0,
+          }}
+        />
+      )}
+      {line && (
         <div
           style={{
             position: "absolute",
-            bottom: f >= outroStart ? 105 : 130,
-            left: 62,
-            width: f >= outroStart ? 590 : 690,
-            textAlign: "left",
-            fontSize: 56,
+            bottom: f < starts[0] ? 65 : f >= outroStart ? 98 : 240,
+            ...(f < starts[0] || f >= outroStart
+              ? {
+                  background: "#090805dc",
+                  borderRadius: 28,
+                  padding: 16,
+                }
+              : {}),
+            left: 36,
+            right: f >= outroStart ? 365 : 36,
+            letterSpacing: -1.3,
+            fontSize: f < starts[0] || f >= outroStart ? 46 : 56,
             lineHeight: 1.32,
             textWrap: "balance",
           }}
@@ -295,7 +306,8 @@ export function OrbitReel() {
           <Words value={String(line)} at={Number(at)} />
         </div>
       )}
-      <Audio src={staticFile("voiceover.mp3")} volume={1} />
+
+      <Audio src={staticFile("voiceover.mp3")} />
       {effects.flatMap(([name, ...times]) =>
         times.map((start) => (
           <Sequence key={name + start} from={start} durationInFrames={30}>
