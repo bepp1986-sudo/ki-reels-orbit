@@ -1,14 +1,14 @@
 {
-  "tag": "KI-News",
-  "headline": "Ein *Foto* ändert, wer vorn liegt",
-  "subHeadline": "Drei Modelle führen bei drei verschiedenen *Aufgaben*",
-  "outroTitle": "Welche *Aufgabe* würdest du testen?",
+  "tag": "KI im Alltag",
+  "headline": "Dein *Kühlschrankfoto* wird zum Rezept",
+  "subHeadline": "Fünf Ideen, die du mit wenigen *Handgriffen* starten kannst.",
+  "outroTitle": "Was probierst du *zuerst* aus?",
   "cards": [
-    { "brand": "googlegemini", "icon": "pen-line", "title": "Geschichten", "description": "Gemini liegt beim kreativen *Schreiben* knapp vorn" },
-    { "brand": "claude", "icon": "image", "title": "Schreiben nach Bild", "description": "Claude führt bei Geschichten mit *Bildvorlage*" },
-    { "brand": "openai", "icon": "code", "title": "Seitenbau", "description": "GPT-6.3 Astra führt beim Bau von *Web-Apps*" },
-    { "brand": "", "icon": "notebook-pen", "title": "Geschichtenidee", "description": "Starte mit zwei *Stichwörtern*" },
-    { "brand": "", "icon": "smartphone", "title": "Handyansicht", "description": "Prüfe die Seite auf dem *Handy*" },
-    { "brand": "", "icon": "calendar", "title": "21.12.2026", "description": "Platzierungen aus drei *Arena-Ranglisten*" }
+    { "brand": "openai", "icon": "camera", "title": "ChatGPT", "description": "Mach aus deinem Kühlschrankfoto ein *Rezept*." },
+    { "brand": "claude", "icon": "file-text", "title": "Claude", "description": "Lass dir *Zusatzkosten* und Fristen mit Seitenzahl zeigen." },
+    { "brand": "perplexity", "icon": "search", "title": "Perplexity", "description": "Öffne die *Quellen* direkt aus der Antwort." },
+    { "brand": "elevenlabs", "icon": "audio-lines", "title": "ElevenLabs", "description": "Mach aus einem Satz eine gesprochene *Ansage*." },
+    { "brand": "runway", "icon": "video", "title": "Runway", "description": "Verwandle ein Straßenfoto in eine *Filmszene*." },
+    { "brand": "", "icon": "bookmark", "title": "Merken", "description": "Speicher die fünf *Ideen* für später." }
   ]
 }
