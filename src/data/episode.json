@@ -1,14 +1,14 @@
 {
-  "tag": "KI im Alltag",
-  "headline": "Dein *Kühlschrankfoto* wird zum Rezept",
-  "subHeadline": "Fünf Ideen, die du mit wenigen *Handgriffen* starten kannst.",
-  "outroTitle": "Was probierst du *zuerst* aus?",
+  "tag": "KI-Workflow",
+  "headline": "Nie wieder *Antworten* im Büro vergessen",
+  "subHeadline": "So prüft Microsoft Copilot deinen *Postausgang* automatisch",
+  "outroTitle": "Wie viele *Mails* sind bei dir offen?",
   "cards": [
-    { "brand": "openai", "icon": "camera", "title": "ChatGPT", "description": "Mach aus deinem Kühlschrankfoto ein *Rezept*." },
-    { "brand": "claude", "icon": "file-text", "title": "Claude", "description": "Lass dir *Zusatzkosten* und Fristen mit Seitenzahl zeigen." },
-    { "brand": "perplexity", "icon": "search", "title": "Perplexity", "description": "Öffne die *Quellen* direkt aus der Antwort." },
-    { "brand": "elevenlabs", "icon": "audio-lines", "title": "ElevenLabs", "description": "Mach aus einem Satz eine gesprochene *Ansage*." },
-    { "brand": "runway", "icon": "video", "title": "Runway", "description": "Verwandle ein Straßenfoto in eine *Filmszene*." },
-    { "brand": "", "icon": "bookmark", "title": "Merken", "description": "Speicher die fünf *Ideen* für später." }
+    { "brand": "microsoft", "icon": "mail-warning", "title": "1. Der Blindflug", "description": "Offene *Antworten* gehen unter" },
+    { "brand": "", "icon": "search", "title": "2. Der Check", "description": "Letzte *Woche* automatisch scannen" },
+    { "brand": "", "icon": "more-horizontal", "title": "3. Der Trick", "description": "Menü über *Drei-Punkte* öffnen" },
+    { "brand": "", "icon": "calendar", "title": "4. Der Zeitplan", "description": "Jeden *Freitag* fest einplanen" },
+    { "brand": "", "icon": "bell", "title": "5. Die Info", "description": "Fertige *Liste* direkt erhalten" },
+    { "brand": "", "icon": "check-circle", "title": "Ergebnis", "description": "Kein *Angebot* mehr verschenken" }
   ]
 }

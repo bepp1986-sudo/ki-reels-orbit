@@ -1,21 +1,6 @@
 import "@fontsource/playfair-display/800.css";
 import type { CSSProperties, ReactNode } from "react";
 import { Img, staticFile } from "remotion";
-import episode from "../data/episode.json";
-import { CUSTOM_BRAND_ICONS } from "./customBrandIcons";
-import {
-  Bookmark,
-  Camera,
-  Upload,
-  Play,
-  Mic,
-  ArrowUpRight,
-  MousePointer2,
-} from "lucide-react";
-export const starts = [36, 121, 331, 571, 811, 1021, 1231, 1321, 1351];
-export const outroStart = starts[8];
-export const outroClick = outroStart + 37;
-
 export const gold = "#ffcb5c";
 export const box: CSSProperties = {
   border: "2px solid #977332",
@@ -71,530 +56,696 @@ export function Decor({ f }: { f: number }) {
     </>
   );
 }
+import { starts } from "../timing";
+import {
+  MailWarning,
+  Search,
+  Ellipsis,
+  Calendar,
+  Bell,
+  CircleCheck,
+  MousePointer2,
+  MailOpen,
+  Clock,
+  Copy,
+  Send,
+  Check,
+  ChevronDown,
+  Mail,
+  Grid3X3,
+  Settings,
+  X,
+  Plus,
+  Mic,
+  ArrowUp,
+  PencilLine,
+  Inbox,
+  PanelLeft,
+  ThumbsUp,
+  ThumbsDown,
+  Share2,
+} from "lucide-react";
 export function Logo({ i, size }: { i: number; size: number }) {
-  if (i === 5) return <Bookmark size={size} color={gold} />;
-  if (i < 3)
-    return (
-      <Img
-        width={size}
-        height={size}
-        src={staticFile("brands/" + episode.cards[i].brand + ".svg")}
-      />
-    );
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="white">
-      <path
-        d={
-          i === 3
-            ? "M5 2h5v20H5zM14 2h5v20h-5z"
-            : CUSTOM_BRAND_ICONS.get("runway")!.path
-        }
-      />
-    </svg>
-  );
+  const Icon = [MailWarning, Search, Ellipsis, Calendar, Bell, CircleCheck][i];
+  return <Icon color={gold} size={size} />;
 }
-const panel = { ...box, background: "linear-gradient(145deg,#362912,#110f0b)" };
-export function Cover() {
-  const [first, key, last] = episode.headline.split("*");
-  return (
-    <>
-      {layer(
-        540,
-        436,
-        <>
-          {first}
-          <br />
-          <span style={{ color: gold, fontSize: 108 }}>{key}</span>
-          <br />
-          {last}
-        </>,
-        "",
-        { fontSize: 94, lineHeight: 1.13, letterSpacing: -4 },
-      )}
-      {[0, 1, 4].map((i, j) => (
-        <div key={i}>
-          {layer(
-            218 + j * 322,
-            j === 1 ? 850 : 944,
-            <>
-              <Logo i={i} size={142} />
-              <div>{episode.cards[i].title}</div>
-            </>,
-            "rotate(" + (j - 1) * 11 + "deg)",
-            { ...panel, width: 278, padding: "44px 0", fontSize: 41 },
-          )}
-        </div>
-      ))}
-    </>
-  );
-}
-const fill: CSSProperties = { position: "absolute", inset: 0 };
-const chip: CSSProperties = {
-  background: metal,
-  color: ink,
-  borderRadius: 60,
-  padding: "20px 46px",
-  fontSize: 43,
+const row: CSSProperties = {
   display: "flex",
   alignItems: "center",
-  gap: 18,
+  gap: 26,
+  textAlign: "left",
 };
-function photo(name: string, scale = 1) {
-  return (
-    <Img
-      src={staticFile(name + ".png")}
-      style={{
-        ...fill,
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        transform: "scale(" + scale + ")",
-      }}
-    />
-  );
-}
-function fridge(f: number) {
-  return (
-    <div
-      style={{
-        ...fill,
-        transform:
-          "translateY(" + -26 * Math.sin(Math.PI * p(f - 121, 36)) + "px)",
-      }}
-    >
-      {photo("fridge", 1 + 0.045 * p(48 - f))}
-      {f >= 48 && f < 52 && (
-        <div
-          style={{ ...fill, background: "white", opacity: 1 - p(f - 48, 6) }}
-        />
-      )}
-      {f >= 71 &&
-        [62, 465].map((x, i) => (
+const tile: CSSProperties = {
+  ...row,
+  background: "#ffffff0c",
+  border: "2px solid #ffffff20",
+  borderRadius: 26,
+  padding: 28,
+};
+const titles = [
+  "Keine Antwort",
+  "Microsoft Copilot",
+  "Offene Mails",
+  "Die drei Punkte",
+  "Prompt planen",
+  "Jeden Freitag",
+  "Liste im Postfach",
+  "Wie viele Mails?",
+];
+const prompt =
+  "Liste unbeantwortete Mails der letzten 7 Tage auf und markiere sie gelb.";
+const copilot = <Img src={staticFile("brands/copilot.svg")} width={70} />;
+export function LiveVisualStage({ frame }: { frame: number }) {
+  const i = starts.filter((x) => frame >= x).length - 1;
+  const t = (180 * (frame - starts[i])) / (starts[i + 1] - starts[i]);
+  const appear = (delay: number) => ({
+    opacity: enter(t - delay),
+    transform: "translateY(" + (1 - enter(t - delay)) * 55 + "px)",
+  });
+  const pointer = (x: number, y: number, at: number) =>
+    layer(
+      x + 140 * (1 - p(t - at + 45, 45)),
+      y + 210 * (1 - p(t - at + 45, 45)),
+      <MousePointer2 size={100} fill="white" color="#20190e" />,
+      "scale(" + (1 - 0.2 * Math.sin(Math.PI * p(t - at + 6, 12))) + ")",
+      { opacity: enter(t - at + 55) },
+    );
+  const chosen = t >= 100;
+  const body =
+    i < 7 ? (
+      <AppWindow scene={i} t={t} />
+    ) : (
+      <>
+        <MailOpen size={136} color={gold} />
+        {["1: Unter 5", "2: Über 10"].map((label, j) => (
           <div
-            key={x}
+            key={label}
             style={{
-              position: "absolute",
-              left: x,
-              top: i ? 360 : 305,
-              width: 390,
-              height: i ? 164 : 218,
-              border: "9px solid #ffc23b",
-              borderRadius: 38,
-              boxShadow: "0 0 25px #ffae00",
-              transform: "scale(" + pulse(f - 71 - i * 6) + ")",
-            }}
-          />
-        ))}
-    </div>
-  );
-}
-function recipe(f: number) {
-  if (f < 218) return fridge(f);
-  if (f >= 303) return photo("pan");
-  return (
-    <div
-      style={{
-        ...fill,
-        background: "#fff6da",
-        color: ink,
-        padding: 60,
-        textAlign: "left",
-        fontSize: 46,
-      }}
-    >
-      <div style={{ fontSize: 33, letterSpacing: 6 }}>REZEPT　/　1 PORTION</div>
-      <div
-        style={{
-          fontFamily: "Playfair Display",
-          fontSize: 78,
-          margin: "26px 0",
-        }}
-      >
-        Tomatenpfanne
-      </div>
-      <div style={{ display: "flex", gap: 22, marginBottom: 64 }}>
-        {["3 Tomaten", "3 Eier"].map((item, i) => (
-          <div
-            key={item}
-            style={{
-              ...chip,
+              ...tile,
+              ...appear(j * 18),
+              marginTop: 36,
+              padding: 50,
+              fontSize: 58,
+              background: chosen && !j ? metal : "#ffffff0b",
+              color: chosen && !j ? ink : "white",
               transform:
-                "translateY(" +
-                ((1 - enter(f - 218)) * 140 -
-                  120 * Math.sin(Math.PI * enter(f - 218))) +
-                "px)",
+                chosen && !j
+                  ? "scale(" + pulse(t - 93) + ")"
+                  : appear(j * 18).transform,
             }}
           >
-            {item}
+            {label}
+            {chosen && !j ? (
+              <Check size={70} style={{ marginLeft: "auto" }} />
+            ) : null}
           </div>
         ))}
-      </div>
-      {[
-        "Tomaten würfeln.",
-        "In der Pfanne schmoren.",
-        "Eier dazugeben und stocken lassen.",
-      ].map((step, i) => (
-        <div
-          key={i}
-          style={{
-            display: "flex",
-            gap: 32,
-            borderTop: "2px solid #bcaa83",
-            padding: "35px 0",
-          }}
-        >
-          <span style={{ color: "#a16612" }}>0{i + 1}</span>
-          {step}
-        </div>
-      ))}
-    </div>
+        {pointer(690, 310, 100)}
+      </>
+    );
+  return (
+    <>
+      {layer(540, 276, "0" + (i + 1) + "   /   08", "", {
+        fontSize: 34,
+        letterSpacing: 8,
+        color: gold,
+      })}
+      {layer(540, 390, titles[i], "", { fontSize: 82 })}
+      {layer(
+        540,
+        930,
+        body,
+        "scale(" + (i === 1 ? 0.76 + 0.24 * enter(t) : 1) + ")",
+        {
+          ...box,
+          border: "3px solid " + gold,
+          width: 920,
+          boxSizing: "border-box",
+          padding: i === 7 ? 48 : 0,
+          fontSize: 44,
+          background: "linear-gradient(140deg,#382c16,#14120e 70%)",
+          overflow: "hidden",
+        },
+      )}
+      {layer(
+        540,
+        1420,
+        <div style={{ ...row, gap: 12 }}>
+          {titles.map((title, j) => (
+            <div
+              key={title}
+              style={{
+                width: 98,
+                height: 9,
+                borderRadius: 8,
+                background: "#49402a",
+              }}
+            >
+              <div
+                style={{
+                  height: "100%",
+                  background: gold,
+                  borderRadius: 8,
+                  width: (j < i ? 100 : j === i ? t / 1.8 : 0) + "%",
+                }}
+              />
+            </div>
+          ))}
+        </div>,
+      )}
+    </>
   );
 }
-function documentView(f: number) {
-  const marked = f >= 434,
-    zoom = 1 + 0.38 * enter(f - 534);
-  const pages = f < 331 ? 1 : Math.ceil(7 * (1 - p(f - 360, 50)));
+const flex: CSSProperties = { display: "flex", alignItems: "center", gap: 20 };
+const line = "2px solid #e6e8ed",
+  blue = "#0f6cbd";
+const shadow = "0 12px 42px #20345a38,0 2px 6px #0001";
+const mark = (size: number) => (
+  <Img src={staticFile("brands/copilot.svg")} width={size} />
+);
+function Click({ x, y, t }: { x: number; y: number; t: number }) {
+  const r = p(t, 26),
+    travel = 1 - enter(t + 24);
   return (
     <div
       style={{
-        ...fill,
-        background: "#534731",
-        transform: "scale(" + zoom + ")",
-        transformOrigin: "50% 49%",
+        position: "absolute",
+        left: x + travel * 115,
+        top: y + travel * 126,
+        opacity: enter(t + 34) * (1 - p(t - 22)),
+        pointerEvents: "none",
       }}
     >
-      {repeat(pages, (i) => (
+      {layer(0, 0, null, "", {
+        width: r * 190,
+        height: r * 190,
+        borderRadius: "50%",
+        border: "9px solid #ffb000",
+        background: "#ffcc4355",
+        opacity: t >= 0 ? 1 - r : 0,
+      })}
+      <MousePointer2
+        size={78}
+        color="white"
+        fill="#17191d"
+        strokeWidth={1.4}
+        style={{
+          transform:
+            "translate(-14px,-14px) scale(" +
+            (1 - 0.2 * Math.sin(Math.PI * p(t + 5, 10))) +
+            ")",
+          filter: "drop-shadow(0 3px 4px #0005)",
+        }}
+      />
+    </div>
+  );
+}
+function AppWindow({ scene: s, t }: { scene: number; t: number }) {
+  const outlook = s === 0 || s === 6;
+  const focus = s === 3 ? (1 - Math.cos(Math.PI * p(t - 10, 85))) / 2 : 0;
+  const scheduled = t >= 85,
+    notify = t >= 144;
+  const reveal = (delay: number) => ({
+    opacity: enter(t - delay),
+    transform: "translateY(" + 30 * (1 - enter(t - delay)) + "px)",
+  });
+  const list = ["Lena Weber", "Jonas Klein", "Mia Fischer"].map((name, j) => (
+    <div
+      key={name}
+      style={{
+        ...flex,
+        ...reveal(s === 2 ? 122 + j * 9 : s === 0 ? j * 9 : -30),
+        borderBottom: line,
+        height: 119,
+        background:
+          s >= 2 && s <= 4 && (s !== 2 || t >= 164) ? "#fff4b7" : "white",
+        padding: "0 26px",
+      }}
+    >
+      <span
+        style={{
+          width: 69,
+          height: 69,
+          borderRadius: 50,
+          background: ["#fce1c3", "#d7ecff", "#e5daf9"][j],
+          display: "grid",
+          placeItems: "center",
+          fontSize: 27,
+        }}
+      >
+        {["LW", "JK", "MF"][j]}
+      </span>
+      <div style={{ flex: 1 }}>
+        <b>{name}</b>
+        <div style={{ color: "#565961", fontSize: 28, marginTop: 5 }}>
+          {
+            [
+              "Angebot für das neue Quartal",
+              "Termin für die Präsentation",
+              "Freigabe der Unterlagen",
+            ][j]
+          }
+        </div>
+      </div>
+      <div style={{ fontSize: 24, color: "#616161", textAlign: "right" }}>
+        {["Mo", "Di", "Mi"][j]} · {["08:42", "13:25", "10:18"][j]}
         <div
           style={{
-            ...fill,
-            inset: 36,
-            background: "#f9efd6",
-            transform: "rotate(" + (i % 2 ? 1 : -1) * (i + 1) * 1.45 + "deg)",
-            boxShadow: "0 2px 12px #0007",
+            ...flex,
+            gap: 9,
+            marginTop: 7,
+            color: "#b32b24",
+            justifyContent: "flex-end",
+          }}
+        >
+          <span
+            style={{
+              width: 15,
+              height: 15,
+              borderRadius: 9,
+              background: "#d13438",
+            }}
+          />
+          Offen
+        </div>
+      </div>
+    </div>
+  ));
+  const input = (
+    <div
+      style={{
+        padding: 28,
+        borderRadius: 32,
+        background: "white",
+        border: "2px solid #c6cbd8",
+        boxShadow: shadow,
+        height: 178,
+      }}
+    >
+      <div style={{ ...flex, color: "#696969" }}>
+        <span
+          style={{
+            width: 3,
+            height: 42,
+            background: blue,
+            opacity: t % 30 < 17 ? 1 : 0,
           }}
         />
-      ))}
+        Nachricht an Copilot
+      </div>
+      <div style={{ ...flex, marginTop: 42 }}>
+        <Plus size={40} />
+        <span style={{ flex: 1 }} />
+        <Mic size={36} />
+        <ArrowUp
+          size={40}
+          style={{ padding: 10, borderRadius: 50, background: "#eee" }}
+        />
+      </div>
+    </div>
+  );
+  return (
+    <div
+      style={{
+        position: "relative",
+        height: 810,
+        background: "white",
+        fontFamily: '"Segoe UI",Arial,sans-serif',
+        fontSize: 33,
+        color: "#242424",
+        fontWeight: 400,
+        textAlign: "left",
+        overflow: "hidden",
+      }}
+    >
       <div
         style={{
-          ...fill,
-          inset: pages ? 44 : 0,
-          background: "#fffaf0",
-          color: "#30281e",
-          padding: "58px 64px",
-          textAlign: "left",
-          fontSize: 32,
-          boxShadow: "0 4px 24px #0005",
+          filter: focus ? "blur(" + focus * 7 + "px)" : "none",
+          transform: "scale(" + (1 + 0.06 * focus) + ")",
+          transformOrigin: "92% 38%",
+          height: "100%",
+          background: outlook
+            ? "white"
+            : "linear-gradient(155deg,#eff5ff,white 52%,#f4f0ff)",
         }}
       >
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: 27,
-            letterSpacing: 3,
-            color: "#876333",
+            ...flex,
+            height: 94,
+            padding: "0 32px",
+            background: outlook ? blue : "#ffffffd9",
+            color: outlook ? "white" : "#252525",
+            borderBottom: line,
           }}
         >
-          MUSTERVERTRAG <span>23 / 30</span>
+          {outlook ? (
+            <>
+              <Grid3X3 size={39} />
+              <b>Outlook</b>
+              <div
+                style={{
+                  ...flex,
+                  flex: 1,
+                  margin: "0 26px",
+                  padding: "11px 22px",
+                  borderRadius: 10,
+                  background: "#e7f2fc",
+                  color: "#385676",
+                  fontSize: 27,
+                }}
+              >
+                <Search size={30} />
+                Suchen
+              </div>
+              <Settings size={35} />
+              <span
+                style={{
+                  fontSize: 24,
+                  border: "2px solid white",
+                  padding: 10,
+                  borderRadius: 40,
+                }}
+              >
+                JD
+              </span>
+            </>
+          ) : (
+            <>
+              <PanelLeft size={35} />
+              {mark(50)}
+              <b>Microsoft 365 Copilot</b>
+              <span style={{ flex: 1 }} />
+              <PencilLine size={35} />
+              <Ellipsis size={42} />
+            </>
+          )}
         </div>
-        <h2
-          style={{
-            fontFamily: "Playfair Display",
-            fontSize: 58,
-            margin: "46px 0 32px",
-          }}
-        >
-          § 4　Konditionen
-        </h2>
-        <div style={{ fontWeight: 600, lineHeight: 1.6 }}>
-          In den ersten drei Monaten gilt der vereinbarte Einführungspreis.
-        </div>
-        <div
-          style={{
-            margin: "62px 0 26px",
-            fontSize: 43,
-            whiteSpace: "nowrap",
-            background:
-              "linear-gradient(90deg,#ffcb5c " +
-              100 * p(f - 434, 20) +
-              "%,transparent 0)",
-          }}
-        >
-          Zusatzgebühr ab Monat 4
-        </div>
-        <div style={{ fontWeight: 600, lineHeight: 1.6 }}>
-          Danach fallen monatlich 5 Euro zusätzlich zum Grundpreis an.
-        </div>
-        <div
-          style={{
-            marginTop: 50,
-            textDecoration: marked ? "underline 7px #eeb435" : "none",
-          }}
-        >
-          Kündigungsfrist: vier Wochen
-        </div>
-        <div
-          style={{
-            marginTop: 59,
-            borderTop: "2px solid #bbb09d",
-            paddingTop: 20,
-            fontSize: 24,
-          }}
-        >
-          Fiktives Beispiel　 •　 Seite 23
-        </div>
-      </div>
-    </div>
-  );
-}
-function search(f: number) {
-  return (
-    <>
-      {photo("street")}
-      {layer(460, 160, "Warum bleibt es in Städten nachts wärmer?", "", {
-        ...panel,
-        width: 810,
-        padding: 35,
-        fontSize: 51,
-      })}
-      {f >= 678 &&
-        layer(
-          460,
-          690,
-          <>
-            {f < 772 ? (
-              <>
-                <div style={{ fontSize: 35, color: gold }}>Kurzantwort</div>
-                {[650, 570, 430].map((w) => (
+        {outlook ? (
+          <div style={{ display: "flex" }}>
+            <div
+              style={{
+                ...flex,
+                flexDirection: "column",
+                width: 92,
+                height: 720,
+                background: "#f1f3f6",
+                paddingTop: 30,
+                gap: 38,
+                color: "#5a6572",
+              }}
+            >
+              <Mail size={43} color={blue} />
+              <Calendar size={40} />
+              <Check size={42} />
+              {mark(42)}
+            </div>
+            <div style={{ flex: 1 }}>
+              <div
+                style={{
+                  ...flex,
+                  padding: "0 28px",
+                  height: 104,
+                  borderBottom: line,
+                }}
+              >
+                {s === 0 ? (
+                  <Send color={blue} size={38} />
+                ) : (
+                  <Inbox color={blue} size={38} />
+                )}
+                <b style={{ fontSize: 39, flex: 1 }}>
+                  {s === 0 ? "Gesendete Elemente" : "Posteingang"}
+                </b>
+                <span style={{ ...flex, fontSize: 26 }}>
+                  Filter <ChevronDown />
+                </span>
+              </div>
+              {s === 0 ? (
+                <>
                   <div
-                    key={w}
                     style={{
-                      width: w,
-                      height: 18,
-                      background: "#e5ded2",
-                      borderRadius: 10,
-                      margin: "25px auto",
+                      ...flex,
+                      background: "#fff5ed",
+                      height: 148,
+                      padding: "0 30px",
+                      color: "#a63217",
                     }}
-                  />
-                ))}
-                <div style={{ ...chip, margin: "auto", width: "fit-content" }}>
-                  Quelle [1] <ArrowUpRight size={46} />
-                </div>
-              </>
-            ) : (
-              <>
-                <div style={{ color: gold, fontSize: 30 }}>QUELLE [1]　↗</div>
-                <h3>Städtische Wärmeinseln</h3>
-                <div style={{ fontSize: 30 }}>
-                  Beispielansicht der verlinkten Seite
-                </div>
-              </>
-            )}
-          </>,
-          "scaleY(" + enter(f - 677) + ")",
-          { ...panel, width: 800, padding: 38, fontSize: 45 },
-        )}
-      {f > 726 &&
-        f < 776 &&
-        layer(
-          547,
-          823 + 100 * (1 - enter(f - 726)),
-          <MousePointer2 size={80} fill="white" color="black" />,
-        )}
-    </>
-  );
-}
-function speech(f: number) {
-  const words = "Nächster Halt: Feierabend.",
-    morph = p(f - 928, 12);
-  return (
-    <>
-      {layer(
-        460,
-        125,
-        <>
-          <Mic size={42} /> {f < 885 ? "Stimme wählen" : "Stimme   ·   Clara"}
-        </>,
-        "scale(" + pulse(f - 885) + ")",
-        { ...chip, background: "#47391e", color: gold },
-      )}
-      {layer(
-        460,
-        430,
-        words.slice(0, Math.floor((f - 811) * 0.55)),
-        "scaleY(" + (1 - morph) + ")",
-        { width: 810, fontSize: 94, lineHeight: 1.26, letterSpacing: -3 },
-      )}
-      {layer(
-        460,
-        430,
-        repeat(56, (i) => (
+                  >
+                    <MailWarning size={56} />
+                    <b style={{ fontSize: 69 }}>
+                      {Math.round(32 * p(t, 48))} %
+                    </b>{" "}
+                    ohne Antwort
+                  </div>
+                  {list}
+                </>
+              ) : (
+                <>
+                  <div
+                    style={{
+                      ...flex,
+                      padding: 28,
+                      background: "#eff9ef",
+                      color: "#107c41",
+                    }}
+                  >
+                    <CircleCheck size={45} />
+                    <b>Geplanter Prompt aktiv</b>
+                  </div>
+                  <div
+                    style={{
+                      ...reveal(42),
+                      background: "#e8f3ff",
+                      borderLeft: "9px solid " + blue,
+                      padding: 32,
+                    }}
+                  >
+                    <div style={flex}>
+                      {copilot}
+                      <b style={{ flex: 1, color: blue }}>Microsoft Copilot</b>
+                      09:00
+                    </div>
+                    <h3 style={{ margin: "28px 0 15px" }}>
+                      Deine Nachhak-Liste
+                    </h3>
+                    3 Mails warten auf eine Antwort.
+                  </div>
+                  <div style={{ padding: 30, fontSize: 27, color: "#555" }}>
+                    Gestern
+                  </div>
+                  {list[0]}
+                </>
+              )}
+            </div>
+          </div>
+        ) : s === 1 ? (
+          <div style={{ padding: "95px 52px", textAlign: "center" }}>
+            {mark(146)}
+            <div
+              style={{ fontSize: 49, fontWeight: 600, margin: "24px 0 75px" }}
+            >
+              Wie kann ich helfen?
+            </div>
+            <div style={{ textAlign: "left" }}>{input}</div>
+          </div>
+        ) : s === 5 ? (
           <div
             style={{
-              height:
-                16 +
-                Math.abs(Math.sin(i * 12.23 + f * 0.13)) *
-                  300 *
-                  Math.sin((i * Math.PI) / 56),
-              width: 9,
-              borderRadius: 8,
-              background: i < 56 * p(f - 928, 75) ? gold : "white",
+              margin: "30px 42px",
+              padding: "30px 42px",
+              background: "white",
+              boxShadow: shadow,
+              borderRadius: 26,
             }}
-          />
-        )),
-        "scaleY(" + morph + ")",
-        { display: "flex", gap: 5, alignItems: "center" },
-      )}
-      {layer(
-        460,
-        762,
-        <>
-          <Play size={44} fill={ink} />
-          {f < 928 ? "Abspielen" : "Wiedergabe"}
-        </>,
-        "scale(" + pulse(f - 920) + ")",
-        chip,
-      )}
-      {f >= 908 &&
-        f < 943 &&
-        layer(
-          602,
-          804 + 90 * (1 - p(f - 908)),
-          <MousePointer2 size={86} fill="white" color="black" />,
-        )}
-    </>
-  );
-}
-// Four perspective planes share a vanishing point. Inverse depth increases
-// linearly from the horizon towards the near edge of each plane.
-function street(t: number) {
-  const k = (0.31 * p(t, 48)) / 460;
-  if (!k) return photo("street");
-  const planes: [number, number, string][] = [
-    [0, k, "0 0,100% 0"],
-    [-k, 0, "100% 0,100% 100%"],
-    [0, -k, "100% 100%,0 100%"],
-    [k, 0, "0 100%,0 0"],
-  ];
-  return (
-    <>
-      {photo("street")}
-      {planes.map(([x, y, edge]) => (
-        <div
-          key={edge}
-          style={{
-            ...fill,
-            clipPath: "polygon(50% 50%," + edge + ")",
-            transform:
-              "matrix3d(1,0,0," + x + ",0,1,0," + y + ",0,0,1,0,0,0,0,1)",
-          }}
-        >
-          {photo("street")}
-        </div>
-      ))}
-    </>
-  );
-}
-export function LiveVisualStage({ frame: f }: { frame: number }) {
-  const s = starts.filter((x) => f >= x).length;
-  const recap = s === 7 || s === 8;
-  const item = recap
-    ? Math.floor((f - starts[s - 1]) / (s === 7 ? 30 : 10))
-    : 0;
-  const brand = recap ? [0, 1, 4][item] : [-1, -1, 0, 1, 2, 3, 4][s];
-  const title = [
-    "",
-    "Kühlschrankfoto",
-    f < 218
-      ? "Was kann ich kochen?"
-      : f < 303
-        ? "Dein Rezept"
-        : "Tomatenpfanne",
-    f < 434
-      ? "30 Seiten hochladen"
-      : f < 534
-        ? "Kosten & Fristen"
-        : "Im Original prüfen",
-    "Frage & Quellen",
-    "Text zu Sprache",
-    f < 1187 ? "Foto hochladen" : "Kamerafahrt",
-    "Der erste Schritt",
-    "Dein Ergebnis",
-  ][s];
-  const action = recap
-    ? s === 7
-      ? ["Foto aufnehmen", "PDF hochladen", "Foto hochladen"][item]
-      : ["Tomatenpfanne", "Seite 23", "Kamerafahrt"][item]
-    : [
-        "",
-        "Foto aufnehmen",
-        f < 218
-          ? "Rezept anfragen"
-          : f < 303
-            ? "3 Kochschritte"
-            : "Fertig serviert",
-        f < 434 ? "Vertrag.pdf" : "Seite 23",
-        "Quelle öffnen",
-        "",
-        f < 1101 ? "Straße.png" : "Kamera langsam vorwärts",
-      ][s];
-  const content = recap
-    ? item === 0
-      ? s === 7
-        ? photo("fridge")
-        : photo("pan")
-      : item === 1
-        ? documentView(s === 7 ? 0 : 566)
-        : street(s === 7 ? 0 : (f - 1341) * 4)
-    : s === 1
-      ? fridge(f)
-      : s === 2
-        ? recipe(f)
-        : s === 3
-          ? documentView(f)
-          : s === 4
-            ? search(f)
-            : s === 5
-              ? speech(f)
-              : street((f - 1187) * 48 / 44);
-  return (
-    <>
-      {layer(
-        540,
-        277,
-        brand < 0 ? (
-          <Camera size={78} color={gold} />
+          >
+            <div style={flex}>
+              <b style={{ flex: 1, fontSize: 43 }}>Prompt planen</b>
+              <X size={35} />
+            </div>
+            <div
+              style={{
+                margin: "24px 0",
+                padding: 20,
+                background: "#f5f5f5",
+                borderRadius: 14,
+                fontSize: 29,
+              }}
+            >
+              {prompt}
+            </div>
+            <b style={{ fontSize: 28 }}>Wöchentlich wiederholen</b>
+            <div
+              style={{ ...flex, position: "relative", margin: "14px 0 34px" }}
+            >
+              <Click x={590} y={45} t={t - 85} />
+              {[
+                scheduled ? "Freitag" : "Wochentag",
+                scheduled ? "09:00" : "– – : – –",
+              ].map((v, j) => (
+                <div
+                  key={j}
+                  style={{
+                    ...flex,
+                    flex: 1,
+                    border: "2px solid #aaa",
+                    borderBottom: scheduled
+                      ? "5px solid " + blue
+                      : "5px solid #aaa",
+                    borderRadius: 10,
+                    padding: 20,
+                  }}
+                >
+                  {j ? <Clock size={34} /> : <Calendar size={34} />}
+                  <span style={{ flex: 1 }}>{v}</span>
+                  <ChevronDown />
+                </div>
+              ))}
+            </div>
+            <div style={{ ...flex, borderTop: line, paddingTop: 30 }}>
+              <Mail size={38} />
+              <span style={{ flex: 1 }}>E-Mail erhalten</span>
+              <div
+                style={{
+                  width: 94,
+                  position: "relative",
+                  padding: 6,
+                  borderRadius: 45,
+                  background: notify ? "#107c41" : "#888",
+                }}
+              >
+                <Click x={52} y={25} t={t - 144} />
+                <div
+                  style={{
+                    width: 40,
+                    height: 40,
+                    background: "white",
+                    borderRadius: 50,
+                    marginLeft: 54 * p(t - 144, 10),
+                  }}
+                />
+              </div>
+            </div>
+            <div
+              style={{
+                ...flex,
+                marginTop: 42,
+                justifyContent: "flex-end",
+                fontSize: 29,
+              }}
+            >
+              Abbrechen{" "}
+              <b
+                style={{
+                  padding: "16px 27px",
+                  background: blue,
+                  color: "white",
+                  borderRadius: 10,
+                }}
+              >
+                Speichern
+              </b>
+            </div>
+          </div>
         ) : (
           <>
-            <Logo i={brand} size={78} />
-            {episode.cards[brand].title}
+            <div
+              style={{
+                margin: "28px 36px 18px 125px",
+                background: "#e4edfc",
+                padding: 24,
+                borderRadius: "28px 28px 6px 28px",
+                height: 84,
+                fontSize: 31,
+                lineHeight: 1.26,
+              }}
+            >
+              {prompt.slice(
+                0,
+                s === 2 ? Math.floor(prompt.length * p(t - 22, 96)) : undefined,
+              )}
+              {s === 2 && t < 118 ? "|" : ""}
+            </div>
+            <div style={{ margin: "0 34px", ...reveal(s === 2 ? 112 : -30) }}>
+              <div style={{ ...flex, height: 70 }}>
+                {mark(56)}
+                <b style={{ flex: 1 }}>Copilot</b>
+                <Copy size={33} />
+                <ThumbsUp size={32} />
+                <ThumbsDown size={32} />
+                <Ellipsis size={58} />
+              </div>
+              <div style={{ margin: "16px 0 4px" }}>
+                Diese <b>3 Mails</b> sind noch offen.
+              </div>
+              {list}
+            </div>
           </>
-        ),
-        "",
-        { display: "flex", alignItems: "center", gap: 24, fontSize: 48 },
-      )}
-      {layer(540, 401, title, "", { fontSize: 72, letterSpacing: -2 })}
-      {layer(540, 963, content, "", {
-        ...panel,
-        width: 924,
-        height: 924,
-        overflow: "hidden",
-      })}
-      {action &&
-        layer(
-          540,
-          1500,
-          <>
-            {s === 7 && item !== 0 ? (
-              <Upload size={40} />
-            ) : s === 1 || s === 7 ? (
-              <Camera size={42} />
-            ) : null}
-            {action}
-          </>,
-          "",
-          { ...chip, fontSize: 37 },
         )}
-    </>
+      </div>
+      {s === 3 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "#0c1538",
+              opacity: focus * 0.45,
+            }}
+          />
+          {layer(
+            850 - focus * 393,
+            308 + focus * 97,
+            <Ellipsis size={62} />,
+            "scale(" + (1 + focus * 3.1) + ")",
+            {
+              background: "#fff",
+              display: "flex",
+              padding: 10,
+              borderRadius: 20,
+              boxShadow: "0 0 0 3px " + gold + ",0 0 36px #ffc443",
+            },
+          )}
+          <Click x={475} y={432} t={t - 192} />
+        </>
+      )}
+      {s === 4 && t < 87 && <Click x={843} y={310} t={t - 68} />}
+      {s === 4 && (
+        <>
+          <div
+            style={{
+              ...reveal(68),
+              position: "absolute",
+              right: 44,
+              top: 339,
+              width: 615,
+              padding: 12,
+              background: "white",
+              borderRadius: 20,
+              boxShadow: shadow,
+              border: line,
+            }}
+          >
+            {[Copy, Calendar, Share2].map((Icon, j) => (
+              <div
+                key={j}
+                style={{
+                  ...flex,
+                  height: 108,
+                  padding: "0 25px",
+                  background: j === 1 && t > 108 ? "#e1effe" : "white",
+                  borderRadius: 12,
+                  fontWeight: j === 1 ? 600 : 400,
+                }}
+              >
+                <Icon size={38} color={j === 1 ? blue : "#333"} />
+                {["Kopieren", "Diesen Prompt planen", "Teilen"][j]}
+              </div>
+            ))}
+          </div>
+          <Click x={722} y={519} t={t - 146} />
+        </>
+      )}
+    </div>
   );
 }

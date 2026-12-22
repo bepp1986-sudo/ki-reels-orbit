@@ -9,13 +9,9 @@ import {
   useCurrentFrame,
 } from "remotion";
 import episode from "./data/episode";
-import cues from "./data/cues.json";
+import { beat, captions, starts, outroStart, outroClick } from "./timing";
 import {
   LiveVisualStage,
-  starts,
-  outroStart,
-  outroClick,
-  Cover,
   Decor,
   Logo,
   gold,
@@ -57,7 +53,51 @@ function Words({ value, at }: { value: string; at: number }) {
   );
 }
 function Overview({ f }: { f: number }) {
-  const outro = f >= outroStart;
+  if (f < starts[0])
+    return (
+      <>
+        <div
+          style={{
+            position: "absolute",
+            top: 244,
+            left: 54,
+            width: 972,
+            fontSize: 104,
+            lineHeight: 1.24,
+            letterSpacing: -3,
+            textWrap: "balance",
+          }}
+        >
+          <Words value={episode.headline} at={6} />
+        </div>
+        {episode.cards.slice(0, 3).map((card, i) => (
+          <div
+            key={card.icon}
+            style={{
+              ...box,
+              position: "absolute",
+              left: 89 + i * 312,
+              top: (i === 1 ? 741 : 805) + 9 * Math.sin(f / 12 + i),
+              width: 274,
+              height: 274,
+              display: "grid",
+              placeItems: "center",
+              borderRadius: 58,
+              background: "linear-gradient(145deg,#54401b,#1d160b 80%)",
+              border: "3px solid #d5a74c",
+              transform:
+                "rotate(" +
+                [-10, 3, 10][i] +
+                "deg) scale(" +
+                (i === 1 ? 1.09 : 1) +
+                ")",
+            }}
+          >
+            <Logo i={i} size={157} />
+          </div>
+        ))}
+      </>
+    );
   return (
     <>
       <div
@@ -65,27 +105,24 @@ function Overview({ f }: { f: number }) {
           position: "absolute",
           top: 206,
           width: "100%",
-          fontSize: outro ? 68 : 88,
+          fontSize: 68,
           lineHeight: 1.21,
           textWrap: "balance",
         }}
       >
-        <Words
-          value={outro ? episode.outroTitle : episode.headline}
-          at={outro ? outroStart + 6 : 6}
-        />
+        <Words value={episode.outroTitle} at={outroStart + 6} />
       </div>
       <div
         style={{
           position: "absolute",
-          top: 364,
+          top: 395,
           left: 110,
           width: 860,
           textWrap: "balance",
           fontSize: 39,
         }}
       >
-        <Words value={episode.subHeadline} at={outro ? outroStart + 20 : 12} />
+        <Words value={episode.subHeadline} at={outroStart + 20} />
       </div>
       <div
         style={{
@@ -125,12 +162,9 @@ function Overview({ f }: { f: number }) {
             </div>
             <div style={{ fontSize: 37 }}>{c.title}</div>
             <div
-              style={{ fontSize: 24, margin: "9px 16px", textWrap: "balance" }}
+              style={{ fontSize: 26, margin: "9px 16px", textWrap: "balance" }}
             >
-              <Words
-                value={c.description}
-                at={(outro ? outroStart : 0) + i * 4}
-              />
+              <Words value={c.description} at={outroStart + i * 4} />
             </div>
             <div
               style={{
@@ -145,7 +179,7 @@ function Overview({ f }: { f: number }) {
         ))}
       </div>
 
-      {outro && Math.abs(f - outroClick) < 22 && (
+      {Math.abs(f - outroClick) < 22 && (
         <MousePointer2
           size={92}
           fill="white"
@@ -158,7 +192,7 @@ function Overview({ f }: { f: number }) {
           }}
         />
       )}
-      {outro && (
+      {
         <div
           style={{
             position: "absolute",
@@ -176,20 +210,28 @@ function Overview({ f }: { f: number }) {
         >
           <Bookmark size={46} /> Speichern &amp; folgen
         </div>
-      )}
+      }
     </>
   );
 }
 const effects: [string, ...number[]][] = [
-  ["click", 48, 359, 772, 928, 1059, outroClick],
-  ["pop", 75, 221, 439, 892, 1261],
-  ["whoosh", 121, 678, 927, 1187, 1321],
-  ["chime", 303, 1351],
+  [
+    "click",
+    beat(4, 0.38),
+    beat(4, 0.81),
+    beat(5, 0.47),
+    beat(5, 0.8),
+    beat(7, 0.56),
+    outroClick,
+  ],
+  ["pop", beat(0, 0.27), beat(2, 0.72), beat(6, 0.24)],
+  ["whoosh", starts[1], starts[3], starts[5], starts[7]],
+  ["chime", starts[6], outroStart],
 ];
 export function OrbitReel() {
   const f = useCurrentFrame();
-  const [_, line, at] =
-    [...cues].reverse().find(([start]) => f >= Number(start)) ?? [];
+  const { line, at } =
+    [...captions].reverse().find((c) => f >= c.start && f < 1381) ?? {};
   return (
     <AbsoluteFill
       style={{
@@ -224,11 +266,7 @@ export function OrbitReel() {
         @updaite_ki
       </div>
       {f < starts[0] || f >= outroStart ? (
-        f < starts[0] ? (
-          <Cover />
-        ) : (
-          <Overview f={f} />
-        )
+        <Overview f={f} />
       ) : (
         <LiveVisualStage frame={f} />
       )}
@@ -236,18 +274,18 @@ export function OrbitReel() {
         src={staticFile("avatar.png")}
         style={{
           position: "absolute",
-          width: f >= starts[0] ? 390 : 950,
-          right: f >= starts[0] ? -55 : 65,
+          width: f < starts[0] ? 945 : f < outroStart ? 390 : 475,
+          right: f < starts[0] ? 67.5 : -50,
           bottom: 0,
         }}
       />
-      {line && (
+      {line && f >= starts[0] && (
         <div
           style={{
             position: "absolute",
-            bottom: 130,
+            bottom: f >= outroStart ? 105 : 130,
             left: 62,
-            width: 690,
+            width: f >= outroStart ? 590 : 690,
             textAlign: "left",
             fontSize: 56,
             lineHeight: 1.32,
