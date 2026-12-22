@@ -33,7 +33,7 @@ function Words({ value, at }: { value: string; at: number }) {
                 border: "0.065em solid " + gold,
                 borderRadius: ".28em",
                 padding: "0 .14em",
-                color: "#ffe095",
+                color: "white",
                 background: "#39280e",
                 lineHeight: 1.26,
                 transform: "scale(" + pulse(f - at) + ")",
@@ -296,9 +296,9 @@ export function OrbitReel() {
                 }
               : {}),
             left: 36,
-            right: f >= outroStart ? 365 : 36,
+            right: 36,
             letterSpacing: -1.3,
-            fontSize: f < starts[0] || f >= outroStart ? 46 : 56,
+            fontSize: 56,
             lineHeight: 1.32,
             textWrap: "balance",
           }}

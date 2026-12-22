@@ -1,14 +1,14 @@
 {
   "tag": "KI-Kaufcheck",
-  "headline": "Fake-Bewertungen mit *ChatGPT* entlarven",
-  "subHeadline": "So prüfst du 5-Sterne-Produkte in *Sekunden* vor dem Kauf",
+  "headline": "Was steckt wirklich in den *Sternen*?",
+  "subHeadline": "Bewertungen mit *ChatGPT* in Sekunden vergleichen",
   "outroTitle": "Worauf achtest du beim *Kauf* zuerst?",
   "cards": [
-    { "brand": "", "icon": "star", "title": "5 Sterne", "description": "Werbe-Lob *erkennen*" },
+    { "brand": "", "icon": "star", "title": "5 Sterne", "description": "Floskeln *erkennen*" },
     { "brand": "openai", "icon": "sparkles", "title": "ChatGPT", "description": "Texte gratis *prüfen*" },
-    { "brand": "", "icon": "filter", "title": "3 Sterne", "description": "Echte *Kritik* filtern" },
-    { "brand": "", "icon": "copy", "title": "Satz-Check", "description": "Gleiche *Floskeln* finden" },
+    { "brand": "", "icon": "filter", "title": "3 Sterne", "description": "Konkrete *Kritik* filtern" },
+    { "brand": "", "icon": "copy", "title": "Satz-Check", "description": "Gleiche *Muster* finden" },
     { "brand": "", "icon": "shield-check", "title": "Alltagstest", "description": "Echte *Mängel* sehen" },
-    { "brand": "", "icon": "check-circle", "title": "Klartext", "description": "Ehrliches *Fazit* lesen" }
+    { "brand": "", "icon": "check-circle", "title": "Klartext", "description": "Ehrliches *Fazit* ziehen" }
   ]
 }

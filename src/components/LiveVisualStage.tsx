@@ -66,8 +66,7 @@ import {
   CircleCheck,
   Search,
   MousePointer2,
-  Menu,
-  Ellipsis,
+  MessageCircle,
   Plus,
   ArrowUp,
   TriangleAlert,
@@ -112,57 +111,34 @@ const stars = (size: number, n = 5) => (
     ))}
   </div>
 );
-const bot = (
-  <Img
-    src={staticFile("brands/openai.svg")}
-    width={56}
-    style={{ filter: "brightness(0)" }}
-  />
-);
+const bot = <MessageCircle size={48} />;
 function header(shop: boolean) {
   return (
     <div
       style={{
         ...row,
-        background: shop ? "#202e3e" : "white",
-        color: shop ? "white" : "#171717",
-        padding: "20px 36px",
-        borderBottom: "2px solid #eee",
+        background: "#243446",
+        color: "white",
+        padding: "24px 36px",
         fontSize: 42,
       }}
     >
-      <Menu size={42} />
-      {shop ? (
-        <svg width="220" height="74" viewBox="0 0 220 74">
-          <text
-            y="47"
-            fill="white"
-            fontFamily="Arial"
-            fontSize="58"
-            letterSpacing="-3"
-          >
-            amazon
-          </text>
-          <path
-            d="M22 54 Q90 86 165 54 M150 54 L169 51 L164 66"
-            fill="none"
-            stroke="#ffa400"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-        </svg>
-      ) : (
-        <>{bot} ChatGPT</>
-      )}
-      <div style={{ flex: 1 }} />
-      {shop ? (
-        <>
-          <Search size={43} />
-          <ShoppingCart size={46} />
-        </>
-      ) : (
-        <Ellipsis size={44} />
-      )}
+      {shop ? <ShoppingCart size={48} /> : bot}
+      {shop ? "Online-Shop" : "KI-Chat"}
+      <span
+        style={{
+          marginLeft: "auto",
+          fontSize: 29,
+          fontWeight: 600,
+          color: "#eff5ff",
+          background: "#ffffff15",
+          border: "2px solid #ffffff42",
+          padding: "7px 20px",
+          borderRadius: 28,
+        }}
+      >
+        Fiktives Beispiel
+      </span>
     </div>
   );
 }
@@ -181,7 +157,7 @@ function composer(value: string) {
     >
       <Plus size={46} />
       <div style={{ flex: 1, color: value ? "#111" : "#777" }}>
-        {value || "Frag ChatGPT"}
+        {value || "Nachricht eingeben"}
       </div>
       <ArrowUp
         size={44}
@@ -282,14 +258,14 @@ export function LiveVisualStage({ frame: f }: { frame: number }) {
               ...panel,
               background: "#fff3d4",
               border: "3px solid #ffbc29",
-              fontSize: 64,
+              fontSize: 41,
               color: "#853808",
               justifyContent: "center",
               transform: `scale(${1 + 0.05 * focus})`,
             }}
           >
             <TriangleAlert size={70} />
-            {Math.round(42 * enter(t - 20))} % Verdacht
+            Wiederholte Floskeln prüfen
           </div>
         </>
       );
@@ -317,7 +293,7 @@ export function LiveVisualStage({ frame: f }: { frame: number }) {
               {s}
             </div>
           ))}
-          <div style={{ ...row, marginTop: 50 }}>{bot} ChatGPT</div>
+          <div style={{ ...row, marginTop: 50 }}>{bot} KI-Chat</div>
           {composer(
             drag === 1
               ? type("10 Bewertungen prüfen", beat(i, 0.75) - starts[i])
@@ -515,7 +491,7 @@ export function LiveVisualStage({ frame: f }: { frame: number }) {
                           borderRadius: 50,
                         }}
                       />
-                      {j ? "Echter Alltagstest" : "Werbe-Lob"}
+                      {j ? "Konkrete Kritik" : "Pauschales Lob"}
                     </>
                   )}
                 </div>
