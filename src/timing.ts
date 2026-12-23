@@ -1,18 +1,10 @@
-import cues from "./data/cues.json";
-// 5 ms RMS windows at 16 kHz. Interpolate within continuous speech.
-const frame = (seconds: number) => Math.round(seconds * 30);
-const shopStart = 46;
-export const captions = cues.map(([start, end, at, line]) => ({
-  start: Math.max(shopStart, frame(Number(start))),
-  end: frame(Number(end)),
-  at: frame(Number(at)),
-  line: String(line),
-}));
-export const starts = [
-  shopStart,
-  ...[4, 7, 10, 12, 14, 16, 19, 20].map((i) => captions[i].start),
+export const starts = [1, 249, 392, 650, 784, 1004, 1144, 1221];
+export const captions = [
+  "Über *1.000 Euro* Erstattung im Schnitt – aber ChatGPT gibt nichts ab.",
+  "Als schlauer *Vorbereiter* spart dir die KI aber Stunden.",
+  "Foto vom *Kassenbon* hochladen und Pauschalen finden lassen.",
+  "Du bekommst eine saubere *Checkliste* für dein Steuerprogramm.",
+  "Wichtig: Vorher immer *Name*, Adresse und Steuernummer schwärzen.",
+  "Und am Ende jeden *Betrag* selbst in ELSTER oder deiner App prüfen.",
+  "So nutzt du KI *sicher* als Assistenten statt als Steuerberater.",
 ];
-export const outroStart = starts[8],
-  outroClick = frame(45.7);
-export const beat = (i: number, ratio: number) =>
-  starts[i] + Math.round((starts[i + 1] - starts[i]) * ratio);

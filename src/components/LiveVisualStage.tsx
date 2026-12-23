@@ -56,554 +56,763 @@ export function Decor({ f }: { f: number }) {
     </>
   );
 }
-import { starts } from "../timing";
-import { beat } from "../timing";
+import { OffthreadVideo, Sequence, Loop } from "remotion";
 import {
-  Star,
-  Filter,
-  Copy,
+  ReceiptText,
   ShieldCheck,
+  CircleAlert,
   CircleCheck,
+  FileText,
   Search,
   MousePointer2,
-  MessageCircle,
-  Plus,
+  Send,
   ArrowUp,
-  TriangleAlert,
-  X,
+  Paperclip,
   Check,
-  ShoppingCart,
-  SlidersHorizontal,
-  BatteryFull,
-  Wifi,
 } from "lucide-react";
-export function Logo({ i, size }: { i: number; size: number }) {
-  if (i === 1)
-    return (
-      <Img
-        src={staticFile("brands/openai.svg")}
-        width={size}
-        style={{ filter: "brightness(0) invert(1)" }}
-      />
-    );
-  const Icon = [Star, Star, Filter, Copy, ShieldCheck, CircleCheck][i];
+import data from "../data/episode.json";
+import { captions, starts } from "../timing";
+
+const maskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
+function Presenter({ outro }: { outro: boolean }) {
+  const style: CSSProperties = {
+    position: "absolute",
+    top: 1395,
+    right: -15,
+    width: 490,
+    maskImage,
+    mixBlendMode: "screen",
+  };
   return (
-    <Icon
-      size={size}
-      color={gold}
-      fill={i === 0 ? gold : "none"}
-      strokeWidth={1.8}
-    />
+    <Sequence from={outro ? starts[7] : 1}>
+      {/* Repeat the active gesture in the outro, skipping the baked-in fades. */}
+      <Loop durationInFrames={outro ? 98 : 139}>
+        <OffthreadVideo
+          src={staticFile("avatar-talk.mp4")}
+          muted
+          startFrom={outro ? 6 : 0}
+          style={style}
+        />
+      </Loop>
+    </Sequence>
   );
 }
-const row: CSSProperties = { display: "flex", alignItems: "center", gap: 20 };
-const panel: CSSProperties = {
-  padding: "21px 34px",
-  borderRadius: 28,
-  border: "2px solid #e4e6e9",
-  marginTop: 24,
-  background: "white",
-};
-const stars = (size: number, n = 5) => (
-  <div style={{ ...row, gap: 5 }}>
-    {repeat(5, (i) => (
-      <Star size={size} color="#ff9900" fill={i < n ? "#ff9900" : "white"} />
-    ))}
-  </div>
-);
-const bot = <MessageCircle size={48} />;
-function header(shop: boolean) {
-  return (
-    <div
-      style={{
-        ...row,
-        background: "#243446",
-        color: "white",
-        padding: "24px 36px",
-        fontSize: 42,
-      }}
-    >
-      {shop ? <ShoppingCart size={48} /> : bot}
-      {shop ? "Online-Shop" : "KI-Chat"}
+function words(text: string, t = 30, frame = true) {
+  return text.split("*").map((s, i) =>
+    i % 2 ? (
       <span
+        key={i}
         style={{
-          marginLeft: "auto",
-          fontSize: 29,
-          fontWeight: 600,
-          color: "#eff5ff",
-          background: "#ffffff15",
-          border: "2px solid #ffffff42",
-          padding: "7px 20px",
-          borderRadius: 28,
+          display: "inline-block",
+          color: gold,
+          transform: "scale(" + pulse(t) + ")",
+          ...(frame
+            ? {
+                lineHeight: 1.26,
+                border: "0.055em solid " + gold,
+                borderRadius: ".25em",
+                padding: "0 .12em",
+              }
+            : {}),
         }}
       >
-        Fiktives Beispiel
+        {s}
       </span>
-    </div>
+    ) : (
+      s
+    ),
   );
 }
-function composer(value: string) {
+function cards(intro: boolean, t: number) {
+  return repeat(intro ? 3 : 6, (i) => {
+    const card = data.cards[i],
+      Icon = [
+        ReceiptText,
+        ReceiptText,
+        ShieldCheck,
+        CircleAlert,
+        CircleCheck,
+        FileText,
+      ][i];
+    const size = intro ? 120 : 84;
+    return layer(
+      intro ? 540 + (i - 1) * 327 : 302 + (i % 2) * 476,
+      intro ? 890 + (i === 1 ? 0 : 55) : 406 + Math.floor(i / 2) * 310,
+      <>
+        {card.brand ? (
+          <Img
+            src={staticFile("brands/" + card.brand + ".svg")}
+            style={{
+              width: size,
+              filter:
+                intro && card.brand === "openai"
+                  ? "brightness(0) invert(1)"
+                  : "brightness(0) invert(87%) sepia(65%) saturate(830%) hue-rotate(326deg)",
+            }}
+          />
+        ) : (
+          <Icon size={size} color={gold} strokeWidth={1.6} />
+        )}
+        <div style={{ fontSize: intro ? 32 : 38, marginTop: 18 }}>
+          {card.title}
+        </div>
+        <div style={{ fontSize: intro ? 22 : 27, marginTop: 10 }}>
+          {words(card.description, 30, false)}
+        </div>
+      </>,
+      intro
+        ? "rotate(" + (i - 1) * 9 + "deg)"
+        : "scale(" + (0.85 + 0.15 * enter(t - i * 2)) + ")",
+      {
+        ...box,
+        width: intro ? 324 : 450,
+        height: intro ? 355 : 285,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "linear-gradient(145deg,#493415,#100e0a 48%,#231a0e)",
+        borderColor: gold,
+      },
+    );
+  });
+}
+function cursor(x: number, y: number, t: number) {
+  return layer(
+    x,
+    y,
+    <MousePointer2 size={76} fill="#111" stroke="white" strokeWidth={1.5} />,
+    "scale(" + (1 - 0.2 * Math.sin(Math.PI * p(t, 10))) + ")",
+    { filter: "drop-shadow(2px 6px 6px #0005)" },
+  );
+}
+const paper: CSSProperties = {
+  background: "#fffdf6",
+  color: "#222",
+  fontFamily: "monospace",
+  fontSize: 32,
+  padding: 42,
+  boxShadow: "0 20px 55px #0006",
+};
+function receipt(i: number) {
   return (
     <div
       style={{
-        ...row,
-        ...panel,
-        marginTop: 32,
-        borderRadius: 65,
-        padding: 22,
-        boxShadow: "0 6px 26px #0001",
-        fontSize: 33,
+        ...paper,
+        width: 505,
+        clipPath:
+          "polygon(" +
+          Array.from(
+            { length: 51 },
+            (_, j) => j * 2 + "% " + (j % 2 ? 2 : 0) + "%",
+          ).join() +
+          "," +
+          Array.from(
+            { length: 51 },
+            (_, j) => 100 - j * 2 + "% " + (j % 2 ? 98 : 100) + "%",
+          ).join() +
+          ")",
       }}
     >
-      <Plus size={46} />
-      <div style={{ flex: 1, color: value ? "#111" : "#777" }}>
-        {value || "Nachricht eingeben"}
-      </div>
-      <ArrowUp
-        size={44}
+      <center style={{ fontSize: 40 }}>KASSENBON</center>
+      <center style={{ fontSize: 23 }}>Fiktives Beispiel</center>
+      <br />
+      12.09.26 · BON 00{i + 1}
+      <div
         style={{
-          background: "#151515",
-          color: "white",
-          borderRadius: 50,
-          padding: 10,
-          boxSizing: "content-box",
+          borderBlock: "3px dashed",
+          padding: "24px 0",
+          margin: "24px 0",
+        }}
+      >
+        {["Monitor", "Fachbuch", "Toner"][i]}
+        <span style={{ float: "right" }}>
+          {["249,00", "39,90", "54,00"][i]} €
+        </span>
+      </div>
+      KARTENZAHLUNG
+      <br />
+      inkl. 19 % MwSt.
+      <div
+        style={{
+          height: 74,
+          marginTop: 40,
+          background:
+            "repeating-linear-gradient(90deg,#222 0 3px,transparent 3px 8px,#222 8px 15px,transparent 15px 18px,#222 18px 20px,transparent 20px 24px)",
         }}
       />
     </div>
   );
 }
-function pointer(x: number, y: number, t: number) {
+const windowStyle: CSSProperties = {
+  width: 908,
+  overflow: "hidden",
+  borderRadius: 36,
+  fontSize: 36,
+  fontWeight: 700,
+  fontFamily: "Arial",
+  boxShadow: "0 20px 60px #0008",
+  textAlign: "left",
+};
+function chat(s: number, t: number) {
+  const first = s === 0,
+    list = s === 3;
   return (
-    <>
-      {layer(
-        x,
-        y,
-        <div
-          style={{
-            width: 170,
-            height: 170,
-            borderRadius: "50%",
-            border: "10px solid #ffb710",
-            boxShadow: "0 0 26px #ffa800",
-          }}
-        />,
-        `scale(${p(t, 22)})`,
-        { opacity: 1 - p(t, 22) },
-      )}
-      {layer(
-        x + 30,
-        y + 39,
-        <MousePointer2
-          size={100}
-          fill="#141414"
-          color="white"
-          strokeWidth={1.6}
-        />,
-        `scale(${1 - 0.17 * Math.sin(Math.PI * p(t, 10))})`,
-        { filter: "drop-shadow(0 6px 5px #0005)" },
-      )}
-    </>
+    <div
+      style={{
+        ...windowStyle,
+        background: "#222",
+        border: "2px solid #575757",
+      }}
+    >
+      <div style={{ padding: 34, borderBottom: "2px solid #444" }}>
+        ☰　 ChatGPT ﹀ <span style={{ float: "right" }}>•••</span>
+      </div>
+      <div style={{ padding: 42 }}>
+        {first ? (
+          <>
+            <div
+              style={{
+                background: "#393939",
+                borderRadius: 38,
+                padding: 30,
+                marginLeft: 80,
+              }}
+            >
+              Kannst du die Erklärung abgeben?
+            </div>
+            <div
+              style={{
+                margin: "56px 0",
+                lineHeight: 1.55,
+                opacity: 1 - p(t - 64, 5),
+              }}
+            >
+              Ich kann deine Belege sortieren.
+              <br />
+              Die Abgabe übernimmst du selbst.
+            </div>
+            <div
+              style={{
+                background: "#383838",
+                color: "#bbb",
+                padding: 32,
+                textAlign: "center",
+                borderRadius: 24,
+              }}
+            >
+              Erklärung absenden (deaktiviert)
+            </div>
+          </>
+        ) : (
+          <>
+            <div
+              style={{
+                borderRadius: 48,
+                border: "2px solid #666",
+                background: "#303030",
+                padding: 30,
+              }}
+            >
+              <div style={{ color: "#ddd", marginBottom: 30 }}>
+                <Paperclip />　
+                {t >= 48 || list ? "Kassenbon.jpg　 ×" : "Datei hinzufügen"}
+              </div>
+              ＋　Welche Pauschalen passen?{" "}
+              <ArrowUp
+                style={{
+                  float: "right",
+                  background: "white",
+                  color: "#222",
+                  borderRadius: 50,
+                  padding: 8,
+                }}
+                size={50}
+              />
+            </div>
+            <div style={{ margin: "52px 0 25px", fontSize: 43 }}>
+              {list
+                ? "Checkliste zum Übertragen"
+                : "Vorschläge für deine Steuer"}
+            </div>
+            {(list
+              ? [
+                  "Arbeitsmittel|249,00 €",
+                  "Homeoffice|Tage prüfen",
+                  "Fachliteratur|39,90 €",
+                ]
+              : ["Arbeitsmittel|249,00 €", "Homeoffice-Pauschale|Tage prüfen"]
+            ).map((row, i) => (
+              <div
+                key={row}
+                style={{
+                  opacity: list ? 1 : enter(t - 48 - 18 * i),
+                  padding: "32px 0",
+                  borderTop: "2px solid #555",
+                  fontSize: 34,
+                }}
+              >
+                {list && (
+                  <span
+                    style={{
+                      display: "inline-block",
+                      width: 44,
+                      height: 44,
+                      border: "2px solid #aaa",
+                      marginRight: 22,
+                      verticalAlign: "middle",
+                      color: gold,
+                    }}
+                  >
+                    {t > 15 + i * 19 && <Check size={42} />}
+                  </span>
+                )}
+                {row.split("|")[0]}
+                <span style={{ float: "right", color: gold }}>
+                  {row.split("|")[1]}
+                </span>
+              </div>
+            ))}
+          </>
+        )}
+        <div style={{ color: "#bbb", marginTop: 46, fontSize: 30 }}>
+          {list
+            ? "↓　Als CSV exportieren"
+            : first
+              ? "＋　Nachricht an ChatGPT"
+              : "Prüfe die Angaben vor der Übernahme."}
+        </div>
+      </div>
+    </div>
   );
 }
-const titles = [
-  "Zu gut, um wahr zu sein?",
-  "Bewertungen kopieren",
-  "Doppelte Sätze",
-  "Der eigentliche Trick",
-  "Nach Sternen filtern",
-  "Kritik ergänzen",
-  "Lob oder Erfahrung?",
-  "Was zählt für dich?",
-];
-export function LiveVisualStage({ frame: f }: { frame: number }) {
-  const i = starts.filter((s) => s <= f).length - 1,
-    t = f - starts[i],
-    progress = t / (starts[i + 1] - starts[i]);
-  const since = (r: number) => f - beat(i, r);
-  const type = (s: string, delay = 0) =>
-    s.slice(0, Math.max(0, Math.floor((t - delay) * 0.85)));
-  const focus = p(t - 24, 32);
-  const blur = { filter: `blur(${focus * 3}px)` };
-  const shop = i === 0 || i === 1 || i === 4;
-  const bubble: CSSProperties = {
-    ...panel,
-    background: "#f3f3f3",
-    border: "none",
-    margin: "0 0 36px auto",
-    width: "fit-content",
-    maxWidth: 720,
-    fontWeight: 600,
-  };
-  let body: ReactNode;
-  switch (i) {
+function form(t: number) {
+  return (
+    <div style={{ ...windowStyle, color: "#143949", background: "#eff5f7" }}>
+      <div style={{ padding: 38, background: "#075472", color: "white" }}>
+        Einkommensteuer　 /　 Anlage N
+      </div>
+      <div style={{ padding: 46 }}>
+        <div style={{ fontSize: 49 }}>Werbungskosten</div>
+        <p>Anlage N · Zeile 42</p>
+        {["Arbeitsmittel", "Fachliteratur", "Weitere Ausgaben"].map(
+          (item, i) => (
+            <div
+              key={i}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 25,
+                borderTop: "2px solid #b1c9d1",
+                padding: "34px 0",
+              }}
+            >
+              <span style={{ color: "#527787" }}>{42 + i}</span>
+              {item}
+              <div
+                style={{
+                  marginLeft: "auto",
+                  width: 315,
+                  background: "white",
+                  padding: 22,
+                  textAlign: "right",
+                  border: "3px solid " + (!i && t >= 70 ? "green" : "#98b7c8"),
+                }}
+              >
+                {!i && t >= 70 && (
+                  <CircleCheck
+                    size={39}
+                    color="green"
+                    style={{ float: "left" }}
+                  />
+                )}
+                {["249,00 €", "39,90 €", "— €"][i]}
+              </div>
+            </div>
+          ),
+        )}
+        <div
+          style={{
+            background: t >= 70 ? "#136944" : "#075472",
+            color: "white",
+            padding: 24,
+            textAlign: "center",
+          }}
+        >
+          {t >= 70 ? "✓　Betrag geprüft" : "Eingabe prüfen"}
+        </div>
+      </div>
+    </div>
+  );
+}
+function visual(s: number, t: number) {
+  switch (s) {
     case 0:
-      body = (
+      return (
         <>
-          <div style={blur}>Trinkflasche aus Edelstahl · 750 ml</div>
-          <div style={{ fontSize: 54, margin: "25px 0" }}>
-            Kundenrezensionen
-          </div>
-          <div style={row}>{stars(65)} 4,5 von 5</div>
-          <div style={{ color: "#60666d", marginTop: 14, fontWeight: 600 }}>
-            1.284 weltweite Bewertungen
-          </div>
-          <div style={{ ...panel, ...blur }}>
-            {stars(36)}
-            <div style={{ marginTop: 14 }}>Absolut perfekt!</div>
-            <div style={{ fontWeight: 600 }}>Klare Kaufempfehlung.</div>
-          </div>
-          <div
-            style={{
-              ...row,
-              ...panel,
-              background: "#fff3d4",
-              border: "3px solid #ffbc29",
-              fontSize: 41,
-              color: "#853808",
-              justifyContent: "center",
-              transform: `scale(${1 + 0.05 * focus})`,
-            }}
-          >
-            <TriangleAlert size={70} />
-            Wiederholte Floskeln prüfen
-          </div>
-        </>
-      );
-      break;
-    case 1: {
-      const drag = p(since(0.28), beat(i, 0.75) - beat(i, 0.28));
-      body = (
-        <>
-          <div style={{ fontSize: 44 }}>Kundenrezensionen</div>
-          {[
-            "Absolut perfekt!",
-            "Klare Kaufempfehlung.",
-            "Absolut perfekt!",
-          ].map((s, j) => (
-            <div
-              key={j}
-              style={{
-                ...row,
-                ...panel,
-                padding: 22,
-                background: t > 14 + j * 11 && drag < 1 ? "#ffedab" : "white",
-              }}
-            >
-              {stars(30)}
-              {s}
-            </div>
-          ))}
-          <div style={{ ...row, marginTop: 50 }}>{bot} KI-Chat</div>
-          {composer(
-            drag === 1
-              ? type("10 Bewertungen prüfen", beat(i, 0.75) - starts[i])
-              : "",
+          {layer(
+            540,
+            370,
+            <>
+              <div style={{ fontSize: 32, color: gold }}>
+                Mögliche Erstattung
+              </div>
+              {Math.round(1063 * enter(t)).toLocaleString("de-DE")} €
+            </>,
+            "scale(" + pulse(t - 22) + ")",
+            { fontSize: 144, textAlign: "center" },
           )}
-          {drag > 0 &&
-            drag < 1 &&
+          {layer(
+            540,
+            870,
+            chat(s, t),
+            "translateY(" + (1 - enter(t - 26)) * 480 + "px)",
+            { opacity: enter(t - 26) },
+          )}
+          {t >= 69 &&
             layer(
-              420,
-              290 + drag * 450,
-              <div style={{ ...panel, background: gold }}>10 Bewertungen</div>,
-              "rotate(-6deg)",
+              545,
+              873,
+              "KEIN VERSAND",
+              "rotate(-10deg) scale(" + (1 + 0.8 * (1 - p(t - 69, 5))) + ")",
+              {
+                background: "#fff1de",
+                color: "#b61711",
+                fontSize: 76,
+                border: "12px double",
+                padding: "4px 24px",
+                boxShadow: "0 12px 26px #0008",
+              },
             )}
-          {pointer(
-            560 - 160 * drag,
-            320 + 440 * drag,
-            drag === 1 ? since(0.75) : since(0.28),
-          )}
         </>
       );
-      break;
-    }
-    case 2:
-    case 5: {
-      const defect = i === 5;
-      body = (
+    case 1:
+      return (
         <>
-          <div style={bubble}>
-            {type(
-              defect
-                ? "Auch die 3 Sterne prüfen"
-                : "Prüfe diese 10 Bewertungen",
-            )}
-          </div>
-          <div style={row}>
-            {bot}
-            {type(defect ? "Konkreter Mangel" : "Gleicher Wortlaut", 28)}
-          </div>
-          {(defect
-            ? ["Deckel tropft im Rucksack"]
-            : ["Absolut perfekt!", "Absolut perfekt!"]
-          ).map((s, j) => (
-            <div
-              key={j}
-              style={{ ...panel, opacity: p(t - 35 - j * 18), fontSize: 45 }}
-            >
-              <div style={{ fontSize: 27, color: "#63666a", marginBottom: 12 }}>
-                {defect ? stars(34, 3) : "Bewertung " + (j ? 8 : 2)}
-              </div>
-              <span
-                style={{
-                  background: `linear-gradient(90deg,#ffe57b ${p(t - 46 - j * 15, 20) * 100}%,transparent 0)`,
-                }}
-              >
-                {s}
-              </span>
-            </div>
-          ))}
-          {defect && (
-            <div style={{ marginTop: 30 }}>
-              {type("Hinweis auf eine undichte Flasche.", 72)}
-            </div>
-          )}
-          {composer("")}
-          {!defect &&
-            layer(
-              705,
-              400 + 120 * Math.sin(t / 24),
-              <Search
-                size={175}
-                strokeWidth={2.6}
-                fill="#ffdd6038"
-                color="#272729"
-              />,
-              "",
-              { opacity: focus },
-            )}
-          {defect && pointer(730, 185, since(0.32))}
-        </>
-      );
-      break;
-    }
-    case 4:
-      body = (
-        <>
-          <div style={{ fontSize: 53 }}>Kundenrezensionen</div>
-          <div style={{ ...row, margin: "18px 0" }}>{stars(50)} 4,5 von 5</div>
-          <div style={{ fontWeight: 600, color: "#60666d", marginBottom: 30 }}>
-            1.284 weltweite Bewertungen
-          </div>
-          {[72, 10, 14, 3, 1].map((v, j) => (
-            <div
-              key={j}
-              style={{
-                ...row,
-                height: 106,
-                padding: "0 24px",
-                position: "relative",
-                color: "#14647a",
-                ...(j === 2
-                  ? {
-                      zIndex: 2,
-                      background: "#fff6da",
-                      border: "4px solid #ffb523",
-                      borderRadius: 20,
-                      transform: `scale(${1 + 0.065 * focus})`,
-                      boxShadow: "0 8px 26px #0002",
-                    }
-                  : blur),
-              }}
-            >
-              {5 - j} {j === 4 ? "Stern" : "Sterne"}
-              <div
-                style={{
-                  flex: 1,
-                  height: 43,
-                  border: "2px solid #999",
-                  borderRadius: 10,
-                  overflow: "hidden",
-                }}
-              >
-                <div
-                  style={{
-                    width: v * enter(t) + "%",
-                    height: "100%",
-                    background: "#ff9c00",
-                  }}
-                />
-              </div>
-              {v} %
-              {j === 2 && (
-                <div style={{ position: "absolute", inset: 0 }}>
-                  {pointer(
-                    560 + 120 * (1 - focus),
-                    55 + 140 * (1 - focus),
-                    since(0.63),
-                  )}
-                </div>
-              )}
-            </div>
-          ))}
-        </>
-      );
-      break;
-    default:
-      const poll = i === 7;
-      body = (
-        <>
-          <div style={row}>
-            {poll ? <SlidersHorizontal size={50} /> : bot}
-            {type(poll ? "Deine Wahl" : "Bewertungen im Vergleich")}
-          </div>
-          {[0, 1].map((j) => {
-            const selected = poll && j && since(0.56) >= 0;
-            const Icon = j ? Check : X;
-            const color = j ? "#08764a" : "#be3228";
-            return (
-              <div
-                key={j}
-                style={{
-                  ...panel,
-                  padding: "42px 32px",
-                  marginTop: 38,
-                  opacity: p(t - 10 - j * 24),
-                  transform: `translateY(${35 * (1 - enter(t - 10 - j * 24))}px)`,
-                  background: poll
-                    ? selected
-                      ? "#fff1c6"
-                      : "white"
-                    : j
-                      ? "#eefbf5"
-                      : "#fff2f0",
-                  borderColor: selected ? "#ffb20e" : "#ddd",
-                }}
-              >
-                <div
-                  style={{
-                    ...row,
-                    fontSize: 46,
-                    color: poll ? "#171717" : color,
-                  }}
-                >
-                  {poll ? (
-                    <>
-                      {j + 1}: {j ? "Echte Kritik" : "5-Sterne-Schnitt"}
-                    </>
-                  ) : (
-                    <>
-                      <Icon
-                        size={60}
-                        color="white"
-                        style={{
-                          background: color,
-                          padding: 9,
-                          borderRadius: 50,
-                        }}
-                      />
-                      {j ? "Konkrete Kritik" : "Pauschales Lob"}
-                    </>
-                  )}
-                </div>
-                <div style={{ fontWeight: 600, marginTop: 22 }}>
-                  {poll
-                    ? stars(50, j ? 3 : 5)
-                    : type(
-                        j
-                          ? "„Deckel tropft im Rucksack“"
-                          : "„Absolut perfekt!“",
-                        20 + j * 25,
-                      )}
-                </div>
-              </div>
+          {repeat(3, (i) => {
+            const k = enter(t - 85 - i * 7);
+            return layer(
+              540 + (i - 1) * (223 + 100 * k),
+              690 + (i === 1 ? -130 : 140) * (1 - k),
+              receipt(i),
+              "rotate(" +
+                (i - 1) * 15 * (1 - k) +
+                "deg) scale(" +
+                (1 - k * 0.38) +
+                ")",
             );
           })}
-          {poll && pointer(670, 535 - 245 * (1 - p(t - 10, 38)), since(0.56))}
+          {t < 85
+            ? layer(
+                300 + 6 * t,
+                660 + 130 * Math.sin(t / 13),
+                <Search
+                  size={280}
+                  color={gold}
+                  fill="#ffc75820"
+                  strokeWidth={2.8}
+                />,
+                "",
+                { filter: "drop-shadow(3px 8px 4px #0007)" },
+              )
+            : cursor(540, 740, t - 85)}
+        </>
+      );
+    case 2:
+    case 3: {
+      const k = p(t, 48) ** 2;
+      return (
+        <>
+          {layer(540, 728, chat(s, t))}
+          {s === 2 &&
+            t < 48 &&
+            layer(
+              750 - 485 * k,
+              840 - 320 * k,
+              receipt(0),
+              "rotate(" +
+                (-12 + 12 * k) +
+                "deg) scale(" +
+                (1 - 0.94 * k ** 3) +
+                ")",
+            )}
+          {s === 2 && t < 65 && cursor(800 - 525 * k, 960 - 420 * k, t - 48)}
+          {s === 3 && t < 25 && (
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage:
+                  "radial-gradient(circle," +
+                  gold +
+                  " " +
+                  16 * (1 - p(t, 25)) +
+                  "px, transparent 17px)",
+                backgroundSize: "32px 32px",
+                opacity: 1 - p(t, 25),
+              }}
+            />
+          )}
+        </>
+      );
+    }
+    case 4:
+      return (
+        <>
+          {layer(770, 541, receipt(0), "rotate(11deg)")}
+          {layer(
+            496,
+            799,
+            <>
+              <div style={{ fontSize: 30 }}>2026　 /　 PERSONALABRECHNUNG</div>
+              <h3>Lohnsteuerbescheinigung</h3>
+              {[
+                "Max Beispiel",
+                "Musterstraße 12",
+                "Steuer-ID: 12 345 678 901",
+              ].map((v, i) => (
+                <div
+                  key={i}
+                  style={{
+                    position: "relative",
+                    padding: 12,
+                    borderBottom: "2px solid #aaa",
+                  }}
+                >
+                  {v}
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: "black",
+                      width: 100 * p(t - 7 - i * 13, 12) + "%",
+                    }}
+                  />
+                </div>
+              ))}
+              <div style={{ marginTop: 34, fontSize: 28 }}>
+                01　Bescheinigungszeitraum　 01.01. – 31.12.
+              </div>
+            </>,
+            "rotate(-3deg)",
+            { ...paper, width: 844, fontSize: 42 },
+          )}
+          {cursor(
+            145 +
+              745 *
+                p(
+                  t -
+                    7 -
+                    13 * Math.min(2, Math.max(0, Math.floor((t - 7) / 13))),
+                  12,
+                ),
+            755 + 78 * Math.min(2, Math.max(0, Math.floor((t - 7) / 13))),
+            t - 45,
+          )}
+        </>
+      );
+    case 5:
+      return (
+        <>
+          {layer(540, 720, form(t))}
+          {cursor(782 - 125 * p(t - 36, 34), 652 + 380 * p(t - 36, 34), t - 70)}
+        </>
+      );
+    default:
+      return (
+        <>
+          {repeat(2, (i) =>
+            layer(
+              i ? 792 : 288,
+              730,
+              i ? form(90) : chat(2, 125),
+              "scale(" + 0.5 * enter(t + 13 - i * 5) + ")",
+            ),
+          )}
+          {layer(
+            540,
+            488,
+            <ShieldCheck size={148} />,
+            "scale(" + enter(t - 10) * pulse(t - 27) + ")",
+            {
+              background: metal,
+              color: ink,
+              padding: 24,
+              borderRadius: 110,
+              boxShadow: "0 12px 40px #0008",
+            },
+          )}
+          {repeat(2, (i) =>
+            layer(
+              i ? 792 : 288,
+              1000,
+              i ? "Selbst geprüft" : "KI-Vorschlag",
+              "",
+              { fontSize: 45, color: gold },
+            ),
+          )}
         </>
       );
   }
+}
+export function LiveVisualStage({ frame: f }: { frame: number }) {
+  const s = starts.filter((x) => f >= x).length - 1,
+    t = f - starts[s];
+  if (!f)
+    return (
+      <>
+        {layer(540, 168, data.tag.toUpperCase(), "", {
+          fontSize: 35,
+          letterSpacing: 6,
+          color: gold,
+        })}
+        {layer(540, 440, words(data.headline), "", {
+          width: 960,
+          fontFamily: "Playfair Display",
+          textAlign: "center",
+          fontSize: 115,
+          lineHeight: 1.2,
+        })}
+        {cards(true, 0)}
+        {layer(
+          540,
+          1515,
+          <Img
+            src={staticFile("avatar.png")}
+            style={{ width: 935, maskImage }}
+          />,
+        )}
+      </>
+    );
   return (
     <>
-      {layer(
-        540,
-        249,
+      <Presenter key={s === 7 ? "outro" : "main"} outro={s === 7} />
+      {s === 7 ? (
         <>
+          {layer(540, 165, words(data.outroTitle, 30, false), "", {
+            fontSize: 62,
+            fontFamily: "Playfair Display",
+          })}
+          {cards(false, t)}
           <div
             style={{
               position: "absolute",
-              height: 5,
-              width: 840,
-              background: "#70521d",
+              left: 56,
+              top: 1270,
+              width: 575,
+              display: "flex",
+              flexDirection: "column",
+              gap: 52,
+              color: "#171717",
             }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              height: 5,
-              width: 120 * Math.min(7, i + progress),
-              background: gold,
-            }}
-          />
-          {repeat(8, (j) =>
-            layer(j * 120, 2, j + 1, "", {
-              display: "grid",
-              placeItems: "center",
-              height: 64,
-              width: 64,
-              fontSize: 30,
-              borderRadius: 40,
-              border: "3px solid " + gold,
-              color: j <= i ? ink : gold,
-              background: j <= i ? gold : "#161106",
-              boxShadow: i === j ? "0 0 36px #ffbd29" : "none",
-            }),
-          )}
-        </>,
-        "",
-        { width: 840 },
-      )}
-      {layer(540, 365, titles[i], "", { fontSize: 67, letterSpacing: -2 })}
-      {i === 3
-        ? layer(
-            540,
-            914,
-            <>
-              <Filter
-                size={276}
-                fill={gold}
-                color={gold}
-                style={{ filter: "drop-shadow(0 0 65px #ffaf20aa)" }}
-              />
+          >
+            <div
+              style={{
+                background: "white",
+                padding: 30,
+                borderRadius: 40,
+                fontSize: 46,
+              }}
+            >
+              <div style={{ fontSize: 28, marginBottom: 22 }}>
+                Kommentar hinzufügen
+              </div>
               <div
                 style={{
-                  ...row,
-                  background: metal,
-                  color: ink,
-                  fontSize: 94,
-                  padding: "42px 74px",
-                  borderRadius: 120,
-                  marginTop: 65,
-                  boxShadow: "0 0 100px #ffbd2966",
+                  borderRadius: 70,
+                  border: "2px solid #bbb",
+                  padding: "12px 26px",
+                  height: 92,
                 }}
               >
-                <Star size={96} fill={ink} />3 Sterne
+                <Send
+                  style={{ float: "right", color: "#2579ec", marginTop: 8 }}
+                  size={44}
+                />
+                {"STEUER".slice(0, Math.floor(Math.max(0, t - 10) / 7))}
+                {t < 55 ? "│" : ""}
               </div>
-              {pointer(515, 475, since(0.6))}
-            </>,
-            `scale(${1 + 0.05 * progress + 0.08 * Math.sin(t / 12)})`,
-          )
-        : layer(
+            </div>
+            {t >= 65 && (
+              <div
+                style={{
+                  background: "white",
+                  borderRadius: 40,
+                  padding: 30,
+                  fontSize: 37,
+                  transformOrigin: "top center",
+                  transform: "scale(" + enter(t - 65) * pulse(t - 78) + ")",
+                }}
+              >
+                <div
+                  style={{ color: "#80550c", fontSize: 26, marginBottom: 16 }}
+                >
+                  Direktnachricht · @updaite_ki
+                </div>
+                Hier ist deine kostenlose PDF-Anleitung!
+              </div>
+            )}
+          </div>
+        </>
+      ) : (
+        <>
+          {layer(
             540,
-            939,
-            <>
-              {header(shop)}
-              <div style={{ padding: "28px 40px" }}>{body}</div>
-            </>,
-            `scale(${1 + 0.05 * progress})`,
-            {
-              width: 912,
-              background: "white",
-              border: "6px solid " + gold,
-              borderRadius: 48,
-              overflow: "hidden",
-              boxShadow: "0 26px 70px #0009,0 0 40px #ffcb5c28",
-              textAlign: "left",
-              fontSize: 37,
-              lineHeight: 1.35,
-              color: "#15191d",
-              letterSpacing: -0.8,
-            },
+            187,
+            [
+              "Keine Abgabe per KI",
+              "Belege sortieren",
+              "Beleg hochladen",
+              "Checkliste exportieren",
+              "Daten schwärzen",
+              "Beträge prüfen",
+              "Wer prüft was?",
+            ][s],
+            "",
+            { fontFamily: "Playfair Display", fontSize: 72, color: gold },
           )}
+          <div style={{ opacity: p(starts[s + 1] - f, 9) }}>{visual(s, t)}</div>
+          {layer(540, 1290, "Fiktives Beispiel", "", {
+            fontSize: 29,
+            color: "#eddbb6",
+          })}
+          {layer(
+            540,
+            1360,
+            <div
+              style={{
+                height: 5,
+                width: 846,
+                background:
+                  "linear-gradient(90deg," +
+                  gold +
+                  " " +
+                  (s / 6) * 100 +
+                  "%,#725725 0)",
+              }}
+            />,
+          )}
+          {repeat(7, (i) =>
+            layer(117 + 141 * i, 1360, i + 1, "", {
+              background: i <= s ? gold : "#261d0d",
+              color: i <= s ? ink : gold,
+              width: 52,
+              lineHeight: "52px",
+              textAlign: "center",
+              borderRadius: 50,
+              fontSize: 26,
+              border: "2px solid " + gold,
+            }),
+          )}
+          {layer(
+            363,
+            1632,
+            words(captions[s], t - [8, 20, 14, 25, 22, 22, 14][s]),
+            "",
+            { width: 622, fontSize: 56, lineHeight: 1.34 },
+          )}
+        </>
+      )}
     </>
   );
 }
