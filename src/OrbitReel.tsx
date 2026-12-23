@@ -4,25 +4,29 @@ import {
   Sequence,
   staticFile,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
-import { Decor, LiveVisualStage, gold } from "./components/LiveVisualStage";
-import { starts } from "./timing";
+import { Decor, LiveVisualStage } from "./components/LiveVisualStage";
+import { starts, counterStart as counter } from "./timing";
 export function OrbitReel() {
   const f = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const [, yes, , demo, risk, decision, outro] = starts;
   const effects: [number, string][] = [
-    [3, "coin"],
-    [64, "whoosh"],
-    [73, "pop"],
-    [starts[1] + 85, "click"],
-    [starts[2] + 48, "pop"],
-    [starts[3], "whoosh"],
-    [starts[4] + 31, "click"],
-    [starts[5] + 70, "chime"],
-    [starts[6] + 28, "pop"],
-    [starts[7] + 55, "click"],
-    [starts[7] + 70, "pop"],
+    [12, "hit"],
+    [yes, "gong"],
+    [yes + 20, "pop"],
+    [yes + 56, "pop"],
+    [counter, "gong"],
+    [counter + 32, "hit"],
+    [demo, "whoosh"],
+    [demo + 241, "click"],
+    [demo + 269, "click"],
+    [risk, "hit"],
+    [risk + 48, "hit"],
+    [risk + 96, "hit"],
+    [decision, "gong"],
+    [decision + 52, "chime"],
+    [outro + 30, "click"],
+    [outro + 67, "pop"],
   ];
   return (
     <AbsoluteFill
@@ -40,26 +44,6 @@ export function OrbitReel() {
         </Sequence>
       ))}
       <Decor f={f} />
-      <div style={{ height: 11, background: "#493713" }}>
-        <div
-          style={{
-            height: 11,
-            background: gold,
-            width: ((f + 1) / durationInFrames) * 100 + "%",
-          }}
-        />
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          right: 65,
-          top: 48,
-          fontSize: 32,
-          color: gold,
-        }}
-      >
-        @updaite_ki
-      </div>
       <LiveVisualStage frame={f} />
     </AbsoluteFill>
   );

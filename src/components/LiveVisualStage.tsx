@@ -56,763 +56,719 @@ export function Decor({ f }: { f: number }) {
     </>
   );
 }
-import { OffthreadVideo, Sequence, Loop } from "remotion";
+import { Loop, Sequence, OffthreadVideo } from "remotion";
 import {
-  ReceiptText,
+  Zap,
   ShieldCheck,
+  SlidersHorizontal,
   CircleAlert,
   CircleCheck,
-  FileText,
-  Search,
+  Copy,
   MousePointer2,
   Send,
-  ArrowUp,
-  Paperclip,
   Check,
+  ArrowUp,
 } from "lucide-react";
 import data from "../data/episode.json";
-import { captions, starts } from "../timing";
-
+import { starts, captions, counterStart } from "../timing";
 const maskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
-function Presenter({ outro }: { outro: boolean }) {
-  const style: CSSProperties = {
-    position: "absolute",
-    top: 1395,
-    right: -15,
-    width: 490,
-    maskImage,
-    mixBlendMode: "screen",
-  };
-  return (
-    <Sequence from={outro ? starts[7] : 1}>
-      {/* Repeat the active gesture in the outro, skipping the baked-in fades. */}
-      <Loop durationInFrames={outro ? 98 : 139}>
-        <OffthreadVideo
-          src={staticFile("avatar-talk.mp4")}
-          muted
-          startFrom={outro ? 6 : 0}
-          style={style}
-        />
-      </Loop>
-    </Sequence>
-  );
-}
-function words(text: string, t = 30, frame = true) {
-  return text.split("*").map((s, i) =>
+const panel = {
+  ...box,
+  background: "linear-gradient(145deg,#322919,#100e0b 66%)",
+  textAlign: "center",
+} as const;
+const red = "#ff6558",
+  green = "#64e3af";
+function mark(s: string) {
+  return s.split("*").map((v, i) =>
     i % 2 ? (
-      <span
-        key={i}
-        style={{
-          display: "inline-block",
-          color: gold,
-          transform: "scale(" + pulse(t) + ")",
-          ...(frame
-            ? {
-                lineHeight: 1.26,
-                border: "0.055em solid " + gold,
-                borderRadius: ".25em",
-                padding: "0 .12em",
-              }
-            : {}),
-        }}
-      >
-        {s}
+      <span key={i} style={{ color: gold }}>
+        {v}
       </span>
     ) : (
-      s
+      v
     ),
   );
 }
-function cards(intro: boolean, t: number) {
-  return repeat(intro ? 3 : 6, (i) => {
-    const card = data.cards[i],
-      Icon = [
-        ReceiptText,
-        ReceiptText,
-        ShieldCheck,
-        CircleAlert,
-        CircleCheck,
-        FileText,
-      ][i];
-    const size = intro ? 120 : 84;
-    return layer(
-      intro ? 540 + (i - 1) * 327 : 302 + (i % 2) * 476,
-      intro ? 890 + (i === 1 ? 0 : 55) : 406 + Math.floor(i / 2) * 310,
-      <>
-        {card.brand ? (
-          <Img
-            src={staticFile("brands/" + card.brand + ".svg")}
-            style={{
-              width: size,
-              filter:
-                intro && card.brand === "openai"
-                  ? "brightness(0) invert(1)"
-                  : "brightness(0) invert(87%) sepia(65%) saturate(830%) hue-rotate(326deg)",
-            }}
-          />
-        ) : (
-          <Icon size={size} color={gold} strokeWidth={1.6} />
-        )}
-        <div style={{ fontSize: intro ? 32 : 38, marginTop: 18 }}>
-          {card.title}
-        </div>
-        <div style={{ fontSize: intro ? 22 : 27, marginTop: 10 }}>
-          {words(card.description, 30, false)}
-        </div>
-      </>,
-      intro
-        ? "rotate(" + (i - 1) * 9 + "deg)"
-        : "scale(" + (0.85 + 0.15 * enter(t - i * 2)) + ")",
-      {
-        ...box,
-        width: intro ? 324 : 450,
-        height: intro ? 355 : 285,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "linear-gradient(145deg,#493415,#100e0a 48%,#231a0e)",
-        borderColor: gold,
-      },
-    );
-  });
-}
-function cursor(x: number, y: number, t: number) {
-  return layer(
-    x,
-    y,
-    <MousePointer2 size={76} fill="#111" stroke="white" strokeWidth={1.5} />,
-    "scale(" + (1 - 0.2 * Math.sin(Math.PI * p(t, 10))) + ")",
-    { filter: "drop-shadow(2px 6px 6px #0005)" },
+function logo(brand: string, size = 92) {
+  return (
+    <Img
+      src={staticFile("brands/" + brand + ".svg")}
+      style={{ width: size, height: size }}
+    />
   );
 }
-const paper: CSSProperties = {
-  background: "#fffdf6",
-  color: "#222",
-  fontFamily: "monospace",
-  fontSize: 32,
-  padding: 42,
-  boxShadow: "0 20px 55px #0006",
-};
-function receipt(i: number) {
+function Cards({ hero, t }: { hero: boolean; t: number }) {
   return (
-    <div
-      style={{
-        ...paper,
-        width: 505,
-        clipPath:
-          "polygon(" +
-          Array.from(
-            { length: 51 },
-            (_, j) => j * 2 + "% " + (j % 2 ? 2 : 0) + "%",
-          ).join() +
-          "," +
-          Array.from(
-            { length: 51 },
-            (_, j) => 100 - j * 2 + "% " + (j % 2 ? 98 : 100) + "%",
-          ).join() +
-          ")",
-      }}
-    >
-      <center style={{ fontSize: 40 }}>KASSENBON</center>
-      <center style={{ fontSize: 23 }}>Fiktives Beispiel</center>
-      <br />
-      12.09.26 · BON 00{i + 1}
-      <div
+    <>
+      {data.cards
+        .slice(0, hero ? 3 : 6)
+        .map(({ title, description, brand }, i) => {
+          const Icon = [
+            Zap,
+            Check,
+            ShieldCheck,
+            SlidersHorizontal,
+            CircleAlert,
+            CircleCheck,
+          ][i];
+          return (
+            <div key={title}>
+              {layer(
+                hero ? 540 + (i - 1) * 339 : 300 + (i % 2) * 480,
+                hero
+                  ? 830 + Math.abs(i - 1) * 42
+                  : 421 + Math.floor(i / 2) * 310,
+                <>
+                  {brand ? (
+                    logo(brand, hero ? 115 : 78)
+                  ) : (
+                    <Icon color={gold} size={hero ? 108 : 74} />
+                  )}
+                  <div style={{ fontSize: hero ? 36 : 40, margin: "14px 0" }}>
+                    {title}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: hero ? 29 : 31,
+                      fontWeight: 700,
+                      color: "#ded7c9",
+                    }}
+                  >
+                    {mark(description)}
+                  </div>
+                </>,
+                hero
+                  ? "rotate(" + (i - 1) * -7 + "deg)"
+                  : "scale(" + enter(t - i * 3) + ")",
+                {
+                  ...panel,
+                  width: hero ? 319 : 453,
+                  height: hero ? 375 : 285,
+                  padding: "30px 14px",
+                  borderColor: brand ? gold : "#b18b40",
+                },
+              )}
+            </div>
+          );
+        })}
+    </>
+  );
+}
+function Intro() {
+  return (
+    <>
+      {layer(540, 379, <>{mark(data.headline)}</>, "", {
+        fontFamily: "Playfair Display",
+        fontSize: 116,
+        lineHeight: 1.04,
+        width: 930,
+        textAlign: "center",
+        fontStyle: "italic",
+      })}
+      <Cards hero t={0} />
+      <Img
+        src={staticFile("avatar.png")}
         style={{
-          borderBlock: "3px dashed",
-          padding: "24px 0",
-          margin: "24px 0",
-        }}
-      >
-        {["Monitor", "Fachbuch", "Toner"][i]}
-        <span style={{ float: "right" }}>
-          {["249,00", "39,90", "54,00"][i]} €
-        </span>
-      </div>
-      KARTENZAHLUNG
-      <br />
-      inkl. 19 % MwSt.
-      <div
-        style={{
-          height: 74,
-          marginTop: 40,
-          background:
-            "repeating-linear-gradient(90deg,#222 0 3px,transparent 3px 8px,#222 8px 15px,transparent 15px 18px,#222 18px 20px,transparent 20px 24px)",
+          position: "absolute",
+          bottom: 0,
+          width: 960,
+          left: 60,
+          maskImage,
         }}
       />
-    </div>
+    </>
   );
 }
-const windowStyle: CSSProperties = {
-  width: 908,
-  overflow: "hidden",
-  borderRadius: 36,
-  fontSize: 36,
-  fontWeight: 700,
-  fontFamily: "Arial",
-  boxShadow: "0 20px 60px #0008",
-  textAlign: "left",
-};
-function chat(s: number, t: number) {
-  const first = s === 0,
-    list = s === 3;
+function glove(right: boolean) {
   return (
+    <svg
+      width="142"
+      height="148"
+      viewBox="0 0 140 150"
+      style={{ transform: right ? "scaleX(-1)" : "none" }}
+    >
+      <defs>
+        <radialGradient id={right ? "ruby" : "jade"} cx=".65" cy=".2" r=".8">
+          <stop stopColor={right ? "#ffb998" : "#adffe6"} />
+          <stop offset=".37" stopColor={right ? "#ed4934" : "#0fa781"} />
+          <stop offset="1" stopColor={right ? "#510907" : "#00352d"} />
+        </radialGradient>
+      </defs>
+      <g
+        transform="rotate(32 70 75)"
+        stroke="#25170d"
+        strokeWidth="4"
+        fill={right ? "url(#ruby)" : "url(#jade)"}
+      >
+        <rect x="32" y="91" width="72" height="51" rx="9" stroke={gold} />
+        <path d="M32 98 Q-4 18 55 9 Q128 -1 123 53 Q122 71 105 85 L103 101Z" />
+        <path d="M48 91 Q42 47 76 60 Q88 66 77 77 L104 72 Q121 89 101 105 L41 105Z" />
+        <path d="M43 121H93" stroke={gold} strokeWidth="8" />
+      </g>
+    </svg>
+  );
+}
+function Arena({ s, t }: { s: number; t: number }) {
+  const duel = s === 4,
+    hit = s === 2 ? p(t - 26, 6) : 0;
+  const clash = duel ? Math.pow(Math.cos((t * Math.PI) / 48), 12) : 0;
+  const rope = (y: number) => (
+    <g key={y} stroke="url(#wire)" strokeWidth="8" fill="none">
+      <path d={`M60 ${y + 200} L233 ${y} H847 L1020 ${y + 200}`} />
+    </g>
+  );
+  return (
+    <>
+      <svg width="1080" height="1240" style={{ position: "absolute" }}>
+        <defs>
+          <linearGradient id="wire">
+            <stop stopColor="#985e13" />
+            <stop offset=".35" stopColor="#fff4b1" />
+            <stop offset=".7" stopColor="#f7bb40" />
+            <stop offset="1" stopColor="#966016" />
+          </linearGradient>
+          <linearGradient id="beam" x2="0" y2="1">
+            <stop stopColor="#fff6c1" stopOpacity=".56" />
+            <stop offset="1" stopColor="#ffc249" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="mat">
+            <stop stopColor="#57401a" />
+            <stop offset="1" stopColor="#100e0d" />
+          </radialGradient>
+        </defs>
+        {[0, 1].map((i) => (
+          <g key={i} transform={i ? "translate(1080 0) scale(-1 1)" : ""}>
+            <g transform={`rotate(${6 * Math.sin(t / 40)} 100 255)`}>
+              <path
+                fill="url(#beam)"
+                d="M48 268 L145 226 L840 996 L230 1150Z"
+              />
+              <rect
+                x="36"
+                y="221"
+                width="118"
+                height="41"
+                rx="15"
+                transform="rotate(-23 95 242)"
+                fill="#fff3ba"
+                stroke="#dc9731"
+                strokeWidth="9"
+              />
+            </g>
+          </g>
+        ))}
+        <path
+          d="M48 1090H1032V1180H48Z"
+          fill="#100c08"
+          stroke="url(#wire)"
+          strokeWidth="6"
+        />
+        <path
+          d="M233 864H847L1032 1100H48Z"
+          fill="url(#mat)"
+          stroke="url(#wire)"
+          strokeWidth="9"
+        />
+        <g
+          transform="translate(540 1007) scale(1 .42)"
+          stroke={gold}
+          fill="none"
+        >
+          <circle r="175" strokeWidth="7" />
+          <path fill="url(#wire)" d="M30 -154L-93 14H-13L-38 148L98 -19H18Z" />
+        </g>
+        {[233, 847].map((x) => (
+          <rect
+            key={x}
+            x={x - 19}
+            y="588"
+            width="38"
+            height="284"
+            rx="10"
+            fill="url(#wire)"
+          />
+        ))}
+        {[620, 696, 772].map(rope)}
+        {[60, 1020].map((x) => (
+          <rect
+            key={x}
+            x={x - 26}
+            y="780"
+            width="52"
+            height="330"
+            rx="13"
+            fill="url(#wire)"
+          />
+        ))}
+        {[870, 930, 990].map((y) => (
+          <path
+            key={y}
+            d={`M60 ${y}H1020`}
+            stroke="url(#wire)"
+            strokeWidth="6"
+          />
+        ))}
+      </svg>
+      {layer(
+        540,
+        273,
+        [
+          "KI-DUELL",
+          "RUNDE 1 · JA-SAGER-MODUS",
+          "RUNDE 2 · KRITIKER-KONTER",
+          "",
+          "SCHLAGABTAUSCH",
+          "RUNDE 3 · ENTSCHEIDUNG",
+        ][s],
+        "scale(" + (0.88 + 0.12 * enter(t)) + ")",
+        { fontSize: 46, letterSpacing: 3, color: gold },
+      )}
+      {["ChatGPT", "Claude"].map((name, i) => {
+        const dir = i ? -1 : 1,
+          color = i ? red : green;
+        const health =
+          s === 5
+            ? 75 - 20 * dir * (1 - p(t, 49))
+            : duel
+              ? 70 + dir * 14 * Math.sin(t / 15)
+              : i
+                ? 90
+                : 90 - 45 * hit;
+        return (
+          <div key={name}>
+            {layer(
+              i ? 784 : 296,
+              409,
+              <>
+                {name}
+                <div
+                  style={{
+                    marginTop: 16,
+                    height: 19,
+                    borderRadius: 12,
+                    background: "#514331",
+                    overflow: "hidden",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: health + "%",
+                      height: "100%",
+                      background: color,
+                      float: i ? "right" : "left",
+                    }}
+                  />
+                </div>
+              </>,
+              "",
+              { ...panel, width: 420, fontSize: 56, padding: "18px 30px 27px" },
+            )}
+            {layer(
+              (i ? 815 : 265) - (i ? 0 : 115 * hit),
+              683,
+              logo(i ? "claude" : "openai", 125),
+              "rotate(" + -dir * 6 + "deg)",
+              { ...panel, padding: 34, lineHeight: 0 },
+            )}
+            {layer(
+              (i ? 815 : 265) -
+                (i ? 0 : 115 * hit) +
+                dir *
+                  (190 +
+                    clash * 20 +
+                    10 * Math.sin(t / 5) +
+                    (i ? 100 * Math.sin(hit * Math.PI) : 0)),
+              710,
+              glove(!!i),
+            )}
+          </div>
+        );
+      })}
+      {!s &&
+        layer(
+          540,
+          904,
+          <>
+            <Zap size={244} fill={gold} color={gold} />
+            {layer(122, 111, "VS", "", {
+              fontSize: 136,
+              fontStyle: "italic",
+              color: "white",
+              WebkitTextStroke: "5px #271604",
+            })}
+          </>,
+          "scale(" + enter(t + 1) * pulse(t - 10) + ")",
+          { filter: "drop-shadow(0 0 26px #e99222)" },
+        )}
+      {(s === 1 || s === 2) &&
+        ["Super Idee!", "Alles top!"].map((v, i) => (
+          <div key={v}>
+            {layer(
+              410 + 255 * i - 300 * (1 - enter(s === 2 ? 40 : t - 14 - 36 * i)),
+              852 + i * 52,
+              v,
+              `rotate(${i ? 7 : -8}deg) scale(${enter(s === 2 ? 40 : t - 14 - 36 * i)})`,
+              {
+                ...box,
+                background: green,
+                color: "#063523",
+                fontSize: 44,
+                padding: "25px 42px",
+              },
+            )}
+          </div>
+        ))}
+      {s === 2 &&
+        hit > 0 &&
+        layer(540, 890, "DENKFEHLER!", `rotate(-9deg) scale(${2 - hit})`, {
+          background: "#220907ea",
+          border: "10px double",
+          color: red,
+          padding: "4px 26px",
+          fontSize: 78,
+          opacity: hit,
+        })}
+      {duel &&
+        ["PRO", "CONTRA"].map((label, i) => (
+          <div key={label}>
+            {layer(
+              540 + (i ? 1 : -1) * (150 + 150 * (1 - clash)),
+              877,
+              label,
+              "rotate(" + (i ? 5 : -5) + "deg)",
+              {
+                ...box,
+                width: 300,
+                textAlign: "center",
+                color: ink,
+                fontSize: 51,
+                background: i ? red : green,
+                padding: 19,
+              },
+            )}
+          </div>
+        ))}
+      {duel &&
+        layer(
+          540,
+          877,
+          <Zap size={130} color={gold} fill={gold} />,
+          "scale(" + clash + ")",
+        )}
+      {s === 5 &&
+        layer(
+          540,
+          866,
+          "✓ Klare Entscheidung",
+          "scale(" + enter(t - 30) * pulse(t - 49) + ")",
+          {
+            ...box,
+            padding: "34px 46px",
+            background: metal,
+            color: ink,
+            fontSize: 56,
+          },
+        )}
+    </>
+  );
+}
+function Demo({ t, risk }: { t: number; risk: boolean }) {
+  const answer =
+    "Fordere 15 % mehr Gehalt. Nenne deinen Umsatzrekord und setze eine Frist.";
+  const paste = t >= 158;
+  const command = "Greif jeden Punkt gnadenlos an.";
+  const windowStyle = {
+    ...panel,
+    textAlign: "left",
+    width: 935,
+    padding: 34,
+    fontSize: 36,
+    lineHeight: 1.35,
+    background: "#232323",
+    borderColor: "#57534c",
+  } as const;
+  const header = (brand: string, name: string) => (
     <div
       style={{
-        ...windowStyle,
-        background: "#222",
-        border: "2px solid #575757",
+        display: "flex",
+        gap: 20,
+        alignItems: "center",
+        fontSize: 43,
+        marginBottom: 26,
       }}
     >
-      <div style={{ padding: 34, borderBottom: "2px solid #444" }}>
-        ☰　 ChatGPT ﹀ <span style={{ float: "right" }}>•••</span>
-      </div>
-      <div style={{ padding: 42 }}>
-        {first ? (
+      {logo(brand, 55)}
+      {name}
+    </div>
+  );
+  return (
+    <>
+      {!risk && layer(540, 277, "Gehaltsverhandlung", "", { fontSize: 67 })}
+      {layer(
+        540,
+        risk ? 818 : 370,
+        "Fiktives Beispiel" + (risk ? " · Gehaltsverhandlung" : ""),
+        "",
+        { color: gold, fontSize: 34 },
+      )}
+      {!risk &&
+        layer(
+          540,
+          652,
           <>
+            {header("openai", "ChatGPT")}
             <div
               style={{
                 background: "#393939",
-                borderRadius: 38,
-                padding: 30,
-                marginLeft: 80,
+                borderRadius: 32,
+                padding: 18,
+                margin: "0 0 22px auto",
+                width: "fit-content",
               }}
             >
-              Kannst du die Erklärung abgeben?
+              Wie verhandle ich mein Gehalt?
             </div>
+            <span style={{ background: t > 40 && t < 85 ? "#285687" : "" }}>
+              {answer}
+            </span>
             <div
               style={{
-                margin: "56px 0",
-                lineHeight: 1.55,
-                opacity: 1 - p(t - 64, 5),
+                fontSize: 28,
+                color: t >= 84 ? green : "#ccc",
+                marginTop: 18,
               }}
             >
-              Ich kann deine Belege sortieren.
-              <br />
-              Die Abgabe übernimmst du selbst.
+              {t >= 84 ? <Check /> : <Copy />}{" "}
+              {t >= 84 ? "Kopiert" : "Kopieren"}
             </div>
-            <div
-              style={{
-                background: "#383838",
-                color: "#bbb",
-                padding: 32,
-                textAlign: "center",
-                borderRadius: 24,
-              }}
-            >
-              Erklärung absenden (deaktiviert)
-            </div>
-          </>
-        ) : (
-          <>
-            <div
-              style={{
-                borderRadius: 48,
-                border: "2px solid #666",
-                background: "#303030",
-                padding: 30,
-              }}
-            >
-              <div style={{ color: "#ddd", marginBottom: 30 }}>
-                <Paperclip />　
-                {t >= 48 || list ? "Kassenbon.jpg　 ×" : "Datei hinzufügen"}
-              </div>
-              ＋　Welche Pauschalen passen?{" "}
-              <ArrowUp
-                style={{
-                  float: "right",
-                  background: "white",
-                  color: "#222",
-                  borderRadius: 50,
-                  padding: 8,
-                }}
-                size={50}
-              />
-            </div>
-            <div style={{ margin: "52px 0 25px", fontSize: 43 }}>
-              {list
-                ? "Checkliste zum Übertragen"
-                : "Vorschläge für deine Steuer"}
-            </div>
-            {(list
-              ? [
-                  "Arbeitsmittel|249,00 €",
-                  "Homeoffice|Tage prüfen",
-                  "Fachliteratur|39,90 €",
-                ]
-              : ["Arbeitsmittel|249,00 €", "Homeoffice-Pauschale|Tage prüfen"]
-            ).map((row, i) => (
-              <div
-                key={row}
-                style={{
-                  opacity: list ? 1 : enter(t - 48 - 18 * i),
-                  padding: "32px 0",
-                  borderTop: "2px solid #555",
-                  fontSize: 34,
-                }}
-              >
-                {list && (
-                  <span
-                    style={{
-                      display: "inline-block",
-                      width: 44,
-                      height: 44,
-                      border: "2px solid #aaa",
-                      marginRight: 22,
-                      verticalAlign: "middle",
-                      color: gold,
-                    }}
-                  >
-                    {t > 15 + i * 19 && <Check size={42} />}
-                  </span>
-                )}
-                {row.split("|")[0]}
-                <span style={{ float: "right", color: gold }}>
-                  {row.split("|")[1]}
-                </span>
-              </div>
-            ))}
-          </>
+          </>,
+          "",
+          windowStyle,
         )}
-        <div style={{ color: "#bbb", marginTop: 46, fontSize: 30 }}>
-          {list
-            ? "↓　Als CSV exportieren"
-            : first
-              ? "＋　Nachricht an ChatGPT"
-              : "Prüfe die Angaben vor der Übernahme."}
-        </div>
-      </div>
-    </div>
-  );
-}
-function form(t: number) {
-  return (
-    <div style={{ ...windowStyle, color: "#143949", background: "#eff5f7" }}>
-      <div style={{ padding: 38, background: "#075472", color: "white" }}>
-        Einkommensteuer　 /　 Anlage N
-      </div>
-      <div style={{ padding: 46 }}>
-        <div style={{ fontSize: 49 }}>Werbungskosten</div>
-        <p>Anlage N · Zeile 42</p>
-        {["Arbeitsmittel", "Fachliteratur", "Weitere Ausgaben"].map(
-          (item, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 25,
-                borderTop: "2px solid #b1c9d1",
-                padding: "34px 0",
-              }}
-            >
-              <span style={{ color: "#527787" }}>{42 + i}</span>
-              {item}
-              <div
-                style={{
-                  marginLeft: "auto",
-                  width: 315,
-                  background: "white",
-                  padding: 22,
-                  textAlign: "right",
-                  border: "3px solid " + (!i && t >= 70 ? "green" : "#98b7c8"),
-                }}
-              >
-                {!i && t >= 70 && (
-                  <CircleCheck
-                    size={39}
-                    color="green"
-                    style={{ float: "left" }}
-                  />
-                )}
-                {["249,00 €", "39,90 €", "— €"][i]}
-              </div>
-            </div>
-          ),
-        )}
-        <div
-          style={{
-            background: t >= 70 ? "#136944" : "#075472",
-            color: "white",
-            padding: 24,
-            textAlign: "center",
-          }}
-        >
-          {t >= 70 ? "✓　Betrag geprüft" : "Eingabe prüfen"}
-        </div>
-      </div>
-    </div>
-  );
-}
-function visual(s: number, t: number) {
-  switch (s) {
-    case 0:
-      return (
+      {layer(
+        540,
+        risk ? 1093 : 1110,
         <>
-          {layer(
-            540,
-            370,
+          {header("claude", "Claude")}
+          {risk ? (
             <>
-              <div style={{ fontSize: 32, color: gold }}>
-                Mögliche Erstattung
-              </div>
-              {Math.round(1063 * enter(t)).toLocaleString("de-DE")} €
-            </>,
-            "scale(" + pulse(t - 22) + ")",
-            { fontSize: 144, textAlign: "center" },
-          )}
-          {layer(
-            540,
-            870,
-            chat(s, t),
-            "translateY(" + (1 - enter(t - 26)) * 480 + "px)",
-            { opacity: enter(t - 26) },
-          )}
-          {t >= 69 &&
-            layer(
-              545,
-              873,
-              "KEIN VERSAND",
-              "rotate(-10deg) scale(" + (1 + 0.8 * (1 - p(t - 69, 5))) + ")",
-              {
-                background: "#fff1de",
-                color: "#b61711",
-                fontSize: 76,
-                border: "12px double",
-                padding: "4px 24px",
-                boxShadow: "0 12px 26px #0008",
-              },
-            )}
-        </>
-      );
-    case 1:
-      return (
-        <>
-          {repeat(3, (i) => {
-            const k = enter(t - 85 - i * 7);
-            return layer(
-              540 + (i - 1) * (223 + 100 * k),
-              690 + (i === 1 ? -130 : 140) * (1 - k),
-              receipt(i),
-              "rotate(" +
-                (i - 1) * 15 * (1 - k) +
-                "deg) scale(" +
-                (1 - k * 0.38) +
-                ")",
-            );
-          })}
-          {t < 85
-            ? layer(
-                300 + 6 * t,
-                660 + 130 * Math.sin(t / 13),
-                <Search
-                  size={280}
-                  color={gold}
-                  fill="#ffc75820"
-                  strokeWidth={2.8}
-                />,
-                "",
-                { filter: "drop-shadow(3px 8px 4px #0007)" },
-              )
-            : cursor(540, 740, t - 85)}
-        </>
-      );
-    case 2:
-    case 3: {
-      const k = p(t, 48) ** 2;
-      return (
-        <>
-          {layer(540, 728, chat(s, t))}
-          {s === 2 &&
-            t < 48 &&
-            layer(
-              750 - 485 * k,
-              840 - 320 * k,
-              receipt(0),
-              "rotate(" +
-                (-12 + 12 * k) +
-                "deg) scale(" +
-                (1 - 0.94 * k ** 3) +
-                ")",
-            )}
-          {s === 2 && t < 65 && cursor(800 - 525 * k, 960 - 420 * k, t - 48)}
-          {s === 3 && t < 25 && (
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage:
-                  "radial-gradient(circle," +
-                  gold +
-                  " " +
-                  16 * (1 - p(t, 25)) +
-                  "px, transparent 17px)",
-                backgroundSize: "32px 32px",
-                opacity: 1 - p(t, 25),
-              }}
-            />
-          )}
-        </>
-      );
-    }
-    case 4:
-      return (
-        <>
-          {layer(770, 541, receipt(0), "rotate(11deg)")}
-          {layer(
-            496,
-            799,
-            <>
-              <div style={{ fontSize: 30 }}>2026　 /　 PERSONALABRECHNUNG</div>
-              <h3>Lohnsteuerbescheinigung</h3>
+              <div>{command}</div>
               {[
-                "Max Beispiel",
-                "Musterstraße 12",
-                "Steuer-ID: 12 345 678 901",
+                "15 % ohne Marktvergleich",
+                "Umsatz ist eine Teamleistung",
+                "Frist erzeugt unnötigen Druck",
               ].map((v, i) => (
                 <div
-                  key={i}
+                  key={v}
                   style={{
-                    position: "relative",
                     padding: 12,
-                    borderBottom: "2px solid #aaa",
+                    marginTop: 10,
+                    background: "#562723",
+                    borderLeft: "7px solid " + red,
+                    opacity: p(t - i * 13, 10),
                   }}
                 >
-                  {v}
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "black",
-                      width: 100 * p(t - 7 - i * 13, 12) + "%",
-                    }}
-                  />
+                  ×　{v}
                 </div>
               ))}
-              <div style={{ marginTop: 34, fontSize: 28 }}>
-                01　Bescheinigungszeitraum　 01.01. – 31.12.
-              </div>
-            </>,
-            "rotate(-3deg)",
-            { ...paper, width: 844, fontSize: 42 },
-          )}
-          {cursor(
-            145 +
-              745 *
-                p(
-                  t -
-                    7 -
-                    13 * Math.min(2, Math.max(0, Math.floor((t - 7) / 13))),
-                  12,
-                ),
-            755 + 78 * Math.min(2, Math.max(0, Math.floor((t - 7) / 13))),
-            t - 45,
-          )}
-        </>
-      );
-    case 5:
-      return (
-        <>
-          {layer(540, 720, form(t))}
-          {cursor(782 - 125 * p(t - 36, 34), 652 + 380 * p(t - 36, 34), t - 70)}
-        </>
-      );
-    default:
-      return (
-        <>
-          {repeat(2, (i) =>
-            layer(
-              i ? 792 : 288,
-              730,
-              i ? form(90) : chat(2, 125),
-              "scale(" + 0.5 * enter(t + 13 - i * 5) + ")",
-            ),
-          )}
-          {layer(
-            540,
-            488,
-            <ShieldCheck size={148} />,
-            "scale(" + enter(t - 10) * pulse(t - 27) + ")",
-            {
-              background: metal,
-              color: ink,
-              padding: 24,
-              borderRadius: 110,
-              boxShadow: "0 12px 40px #0008",
-            },
-          )}
-          {repeat(2, (i) =>
-            layer(
-              i ? 792 : 288,
-              1000,
-              i ? "Selbst geprüft" : "KI-Vorschlag",
-              "",
-              { fontSize: 45, color: gold },
-            ),
-          )}
-        </>
-      );
-  }
-}
-export function LiveVisualStage({ frame: f }: { frame: number }) {
-  const s = starts.filter((x) => f >= x).length - 1,
-    t = f - starts[s];
-  if (!f)
-    return (
-      <>
-        {layer(540, 168, data.tag.toUpperCase(), "", {
-          fontSize: 35,
-          letterSpacing: 6,
-          color: gold,
-        })}
-        {layer(540, 440, words(data.headline), "", {
-          width: 960,
-          fontFamily: "Playfair Display",
-          textAlign: "center",
-          fontSize: 115,
-          lineHeight: 1.2,
-        })}
-        {cards(true, 0)}
-        {layer(
-          540,
-          1515,
-          <Img
-            src={staticFile("avatar.png")}
-            style={{ width: 935, maskImage }}
-          />,
-        )}
-      </>
-    );
-  return (
-    <>
-      <Presenter key={s === 7 ? "outro" : "main"} outro={s === 7} />
-      {s === 7 ? (
-        <>
-          {layer(540, 165, words(data.outroTitle, 30, false), "", {
-            fontSize: 62,
-            fontFamily: "Playfair Display",
-          })}
-          {cards(false, t)}
-          <div
-            style={{
-              position: "absolute",
-              left: 56,
-              top: 1270,
-              width: 575,
-              display: "flex",
-              flexDirection: "column",
-              gap: 52,
-              color: "#171717",
-            }}
-          >
+            </>
+          ) : (
             <div
               style={{
-                background: "white",
-                padding: 30,
-                borderRadius: 40,
-                fontSize: 46,
+                height: 228,
+                background: "#34332f",
+                borderRadius: 24,
+                padding: 22,
+                fontSize: 32,
+                color: paste ? "white" : "#bbb",
               }}
             >
-              <div style={{ fontSize: 28, marginBottom: 22 }}>
-                Kommentar hinzufügen
-              </div>
-              <div
-                style={{
-                  borderRadius: 70,
-                  border: "2px solid #bbb",
-                  padding: "12px 26px",
-                  height: 92,
-                }}
-              >
-                <Send
-                  style={{ float: "right", color: "#2579ec", marginTop: 8 }}
-                  size={44}
+              {paste ? (
+                <>
+                  <b style={{ color: gold }}>
+                    {command.slice(
+                      0,
+                      Math.floor(p(t - 160, 48) * command.length),
+                    )}
+                  </b>
+                  <br />
+                  {answer}
+                </>
+              ) : (
+                "Antwort hier einfügen …"
+              )}
+              <div style={{ textAlign: "right" }}>
+                <ArrowUp
+                  size={40}
+                  style={{ background: "#bb6741", borderRadius: 12 }}
                 />
-                {"STEUER".slice(0, Math.floor(Math.max(0, t - 10) / 7))}
-                {t < 55 ? "│" : ""}
               </div>
             </div>
-            {t >= 65 && (
-              <div
-                style={{
-                  background: "white",
-                  borderRadius: 40,
-                  padding: 30,
-                  fontSize: 37,
-                  transformOrigin: "top center",
-                  transform: "scale(" + enter(t - 65) * pulse(t - 78) + ")",
-                }}
-              >
-                <div
-                  style={{ color: "#80550c", fontSize: 26, marginBottom: 16 }}
-                >
-                  Direktnachricht · @updaite_ki
-                </div>
-                Hier ist deine kostenlose PDF-Anleitung!
-              </div>
-            )}
+          )}
+        </>,
+        "",
+        { ...windowStyle, background: "#262521" },
+      )}
+      {!risk &&
+        layer(
+          700 -
+            430 * enter(t - 56) +
+            50 * p(t - 104, 45) +
+            630 * p(t - 209, 26),
+          663 +
+            144 * enter(t - 56) +
+            300 * p(t - 104, 45) +
+            90 * p(t - 209, 26),
+          <MousePointer2 size={72} fill="white" color="#111" />,
+          "scale(" + pulse(t - 80) * pulse(t - 154) + ")",
+        )}
+    </>
+  );
+}
+function Outro({ t }: { t: number }) {
+  return (
+    <>
+      <Cards hero={false} t={t} />
+      {layer(
+        327,
+        1395,
+        <>
+          <div style={{ fontSize: 30, color: "#cbc6ba" }}>
+            Kommentar hinzufügen …
           </div>
-        </>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginTop: 20,
+            }}
+          >
+            {"DUELL".slice(0, Math.floor(p(t - 18, 32) * 5))}
+            <Send size={52} color={gold} />
+          </div>
+        </>,
+        "",
+        { ...panel, width: 568, textAlign: "left", padding: 30, fontSize: 52 },
+      )}
+      {layer(
+        327,
+        1625,
+        <>
+          <div style={{ color: gold, fontSize: 30, marginBottom: 10 }}>
+            DM　@updaite_ki
+          </div>
+          Hier sind beide Arena-Prompts als PDF!
+        </>,
+        "scale(" + enter(t - 60) * pulse(t - 65) + ")",
+        { ...panel, width: 568, textAlign: "left", padding: 30, fontSize: 38 },
+      )}
+    </>
+  );
+}
+export function LiveVisualStage({ frame: f }: { frame: number }) {
+  const s = starts.filter((a) => a <= f).length - 1,
+    t = f - (starts[s] ?? 0);
+  const line = <div style={{ background: gold, width: 265, height: 2 }} />;
+  return (
+    <>
+      {layer(
+        540,
+        91,
+        <>
+          {line}
+          {data.tag}
+          {line}
+        </>,
+        "",
+        {
+          display: "flex",
+          alignItems: "center",
+          gap: 38,
+          color: gold,
+          letterSpacing: 12,
+          fontSize: 39,
+        },
+      )}
+      {layer(887, 163, "@updaite_ki", "", { fontSize: 31, color: gold })}
+      {!f ? (
+        <Intro />
+      ) : s === 6 ? (
+        <Outro t={t} />
       ) : (
         <>
-          {layer(
-            540,
-            187,
-            [
-              "Keine Abgabe per KI",
-              "Belege sortieren",
-              "Beleg hochladen",
-              "Checkliste exportieren",
-              "Daten schwärzen",
-              "Beträge prüfen",
-              "Wer prüft was?",
-            ][s],
-            "",
-            { fontFamily: "Playfair Display", fontSize: 72, color: gold },
-          )}
-          <div style={{ opacity: p(starts[s + 1] - f, 9) }}>{visual(s, t)}</div>
-          {layer(540, 1290, "Fiktives Beispiel", "", {
-            fontSize: 29,
-            color: "#eddbb6",
-          })}
-          {layer(
-            540,
-            1360,
+          {s !== 3 && (
             <div
               style={{
-                height: 5,
-                width: 846,
-                background:
-                  "linear-gradient(90deg," +
-                  gold +
-                  " " +
-                  (s / 6) * 100 +
-                  "%,#725725 0)",
+                transform: s === 4 ? "translateY(60px) scale(.61)" : "none",
+                transformOrigin: "540px 0",
               }}
-            />,
+            >
+              <Arena
+                s={s === 2 && f < counterStart ? 1 : s}
+                t={
+                  s === 2
+                    ? f < counterStart
+                      ? f - starts[1]
+                      : f - counterStart
+                    : t
+                }
+              />
+            </div>
           )}
-          {repeat(7, (i) =>
-            layer(117 + 141 * i, 1360, i + 1, "", {
-              background: i <= s ? gold : "#261d0d",
-              color: i <= s ? ink : gold,
-              width: 52,
-              lineHeight: "52px",
-              textAlign: "center",
-              borderRadius: 50,
-              fontSize: 26,
-              border: "2px solid " + gold,
-            }),
+          {(s === 3 || s === 4) && (
+            <Demo
+              t={s === 3 ? Math.max(0, (t - 209) * 2.65) : t}
+              risk={s === 4}
+            />
           )}
           {layer(
-            363,
-            1632,
-            words(captions[s], t - [8, 20, 14, 25, 22, 22, 14][s]),
+            341,
+            1540,
+            captions[s]
+              .replace(/\[[^\]]*\]/g, "")
+              .split("*")
+              .map((v, i) =>
+                i % 2 ? (
+                  <span
+                    key={i}
+                    style={{
+                      display: "inline-block",
+                      border: "4px solid " + gold,
+                      padding: "0 12px 5px",
+                      borderRadius: 17,
+                      transform:
+                        "scale(" + pulse(t - [0, 30, 74, 124, 77, 34][s]) + ")",
+                    }}
+                  >
+                    {v}
+                  </span>
+                ) : (
+                  v
+                ),
+              ),
             "",
-            { width: 622, fontSize: 56, lineHeight: 1.34 },
+            { width: 592, fontSize: 56, lineHeight: 1.32, letterSpacing: -1 },
           )}
         </>
       )}
+      <Sequence from={1}>
+        <Loop durationInFrames={129}>
+          <OffthreadVideo
+            src={staticFile("avatar-talk.mp4")}
+            trimBefore={5}
+            muted
+            style={{
+              position: "absolute",
+              right: -38,
+              bottom: 40,
+              width: 510,
+              mixBlendMode: "screen",
+              maskImage,
+            }}
+          />
+        </Loop>
+      </Sequence>
     </>
   );
 }
