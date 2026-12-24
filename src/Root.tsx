@@ -1,7 +1,7 @@
 import { Composition } from "remotion";
 import { OrbitReel } from "./OrbitReel";
 const fps = 30;
-const durationInFrames = Math.ceil((2139264 / 44100) * fps);
+import { durationInFrames } from "./timing";
 export const Root = () => (
   <Composition
     id="OrbitReel"

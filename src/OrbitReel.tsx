@@ -6,25 +6,21 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { Decor, LiveVisualStage } from "./components/LiveVisualStage";
-import { starts, counterStart as counter } from "./timing";
+import { starts } from "./timing";
 export function OrbitReel() {
   const f = useCurrentFrame();
-  const [, yes, , demo, risk, decision, outro] = starts;
+  const [, washer, chat, voice, scan, steps, outro] = starts;
   const effects: [number, string][] = [
-    [12, "hit"],
-    [yes, "gong"],
-    [yes + 20, "pop"],
-    [yes + 56, "pop"],
-    [counter, "gong"],
-    [counter + 32, "hit"],
-    [demo, "whoosh"],
-    [demo + 241, "click"],
-    [demo + 269, "click"],
-    [risk, "hit"],
-    [risk + 48, "hit"],
-    [risk + 96, "hit"],
-    [decision, "gong"],
-    [decision + 52, "chime"],
+    [washer + 5, "pop"],
+    [washer + 45, "hit"],
+    [chat + 56, "hit"],
+    [chat + 100, "whoosh"],
+    [voice + 140, "click"],
+    [scan + 105, "click"],
+    [steps + 8, "click"],
+    [steps + 40, "click"],
+    [steps + 72, "click"],
+    [steps + 104, "chime"],
     [outro + 30, "click"],
     [outro + 67, "pop"],
   ];
