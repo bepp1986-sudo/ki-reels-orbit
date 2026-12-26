@@ -1,16 +1,15 @@
 import "@fontsource/playfair-display/800.css";
 import type { CSSProperties, ReactNode } from "react";
-import { Img, staticFile } from "remotion";
-export const gold = "#ffcb5c";
+import { Img, spring, staticFile } from "remotion";
+export const gold = "#F5D061";
 export const box: CSSProperties = {
-  border: "2px solid #977332",
+  border: "2px solid #F5D061",
   borderRadius: 36,
   boxShadow: "inset 0 2px #ffeeaa38,0 8px #49310d,0 18px 34px #0008",
 };
 const p = (t: number, d = 16) => Math.min(1, Math.max(0, t / d));
 export const pulse = (t: number) => 1 + 0.085 * Math.sin(Math.PI * p(t));
 const enter = (t: number) => 1 - (1 - p(t, 24)) ** 3;
-const metal = "linear-gradient(145deg,#fff1ad,#e29721 62%,#ffe8a0)";
 const ink = "#29180b";
 function layer(
   x: number,
@@ -56,68 +55,26 @@ export function Decor({ f }: { f: number }) {
     </>
   );
 }
-import {
-  Smartphone,
-  MessageSquare,
-  ChevronLeft,
-  Share,
-  Cloud,
-  Navigation,
-  Compass,
-  Video,
-  Menu,
-  Plus,
-  Link2,
-  ChevronRight,
-  StickyNote,
-  List,
-  Terminal,
-  Share2,
-  Wallet,
-  FileText,
-  Hotel,
-  Fuel,
-  Users,
-  Sun,
-  Mail,
-  Clock,
-  MapPin,
-  Phone,
-  Image as Photo,
-} from "lucide-react";
-import {
-  Zap,
-  ShieldCheck,
-  SlidersHorizontal,
-  CircleAlert,
-  CircleCheck,
-  Copy,
-  MousePointer2,
-  Send,
-  Check,
-  ArrowUp,
-} from "lucide-react";
 import data from "../data/episode.json";
-import {
-  Eye,
-  ListChecks,
-  Sparkles,
-  Camera,
-  Mic,
-  X,
-  Crosshair,
-  AudioLines,
-  BatteryFull,
-  Wifi,
-} from "lucide-react";
+import { ArrowUp, FileText } from "lucide-react";
+
 const maskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
 const panel = {
   ...box,
   background: "linear-gradient(145deg,#322919,#100e0b 66%)",
   textAlign: "center",
 } as const;
-const red = "#ff6558",
-  green = "#64e3af";
+function valuePill(gain: boolean): CSSProperties {
+  return {
+    color: gain ? "#FFFFFF" : "#FF5A5A",
+    background: "rgba(25,20,10,0.9)",
+    border: "1.5px solid rgba(245,208,97,0.45)",
+    borderRadius: 14,
+    backdropFilter: "blur(12px)",
+    boxShadow: "0 9px 23px #0009,inset 0 2px #ffffff18",
+  };
+}
+const neon = { background: "#FFFFFF", boxShadow: "0 0 24px #38BDF8" };
 function mark(s: string) {
   return s.split("*").map((v, i) =>
     i % 2 ? (
@@ -150,15 +107,20 @@ function Cards({
                 hero ? 540 + (i - 1) * 339 : 300 + (i % 2) * 480,
                 hero
                   ? 830 + Math.abs(i - 1) * 42
-                  : 500 + Math.floor(i / 2) * 310,
+                  : 310 + Math.floor(i / 2) * 290,
                 <>
-                  <CardIcon brand={brand} icon={icon} />
-                  <div style={{ fontSize: hero ? 36 : 38, margin: "14px 0" }}>
+                  <CardIcon
+                    brand={brand}
+                    icon={
+                      ["", "dokument", "lupe-gold", "kalender-3d"][i] || icon
+                    }
+                  />
+                  <div style={{ fontSize: hero ? 36 : 34, margin: "14px 0" }}>
                     {title}
                   </div>
                   <div
                     style={{
-                      fontSize: hero ? 29 : 31,
+                      fontSize: hero ? 29 : 28,
                       fontWeight: 700,
                       color: "#ded7c9",
                     }}
@@ -171,10 +133,11 @@ function Cards({
                   : "scale(" + enter(t - i * 3) + ")",
                 {
                   ...panel,
+                  boxSizing: "border-box",
                   width: hero ? 319 : 453,
-                  height: hero ? 375 : 285,
+                  height: hero ? 375 : 255,
                   padding: "30px 14px",
-                  borderColor: brand ? gold : "#b18b40",
+                  borderColor: gold,
                 },
               )}
             </div>
@@ -183,46 +146,56 @@ function Cards({
     </>
   );
 }
-export const durationInFrames = 1214;
-// Cut in the pauses between spoken sections at 30 fps.
-export const starts = [0, 1, 162, 351, 655, 831, 1025];
-const designLengths = [1, 280, 280, 280, 280, 260, 179];
-export function sceneLength(s: number) {
-  return (starts[s + 1] ?? durationInFrames) - starts[s];
-}
-function sceneTime(f: number, s: number) {
-  return ((f - starts[s]) * designLengths[s]) / sceneLength(s);
-}
+export const fps = 30;
 
-// Additional sentence breaks within the same phone view.
-function captionAt(f: number, s: number) {
-  switch (s) {
-    case 1:
-      return "Hör auf, für teure *Planer-Apps* zu zahlen – bau dir deine eigene jetzt in dreißig Sekunden.";
-    case 2:
-      return f < 253
-        ? "Öffne *Claude* kostenlos im Browser oder in der App."
-        : "Und beschreibe in einem *einzigen Satz*, was deine App können soll.";
-    case 3:
-      return f < 536
-        ? "Direkt daneben öffnet sich sofort eine echte, *klickbare* App. Ganz ohne eine Zeile Code."
-        : "Zum Beispiel eine *Urlaubskasse*, die alle Ausgaben sofort aufteilt.";
-    case 4:
-      return f < 752
-        ? "Fehlt dir noch ein *Regler* oder Button, schreib es einfach dazu."
-        : "Die App baut sich *live* vor deinen Augen um.";
-    case 5:
-      return f < 977
-        ? "Danach tippst du oben auf *Teilen*, kopierst den Link und legst sie auf deinen Startbildschirm."
-        : "Wie eine *echte App*.";
-    default:
-      return "";
-  }
-}
+export const durationInFrames = 1399;
+export const starts = [
+  ...data.segments.map((x) => x.startFrame),
+  data.segments[5].endFrame + 1,
+];
+export const sceneLength = (s: number) =>
+  (starts[s + 1] ?? durationInFrames) - starts[s];
+const sceneTime = (f: number, s: number) => f - (starts[s - 1] ?? 0);
+const captions = [
+  [],
+  ...data.segments.map(({ text }, i) => {
+    const breaks = [
+      "googeln|Minuten",
+      "Check|schwärzen,|machen",
+      "Fachbegriff|Werte",
+      "direkt|Fragen",
+      "Beipackzetteln|Einnahme",
+      "Blutbild|Bericht|Arzt,",
+    ][i].split("|");
+    let rest = text;
+    return [
+      ...breaks.map((word) => {
+        const end = rest.indexOf(word) + word.length;
+        const cut = end + Number(rest[end] === "*");
+        const part = rest.slice(0, cut);
+        rest = rest.slice(cut).trim();
+        return part;
+      }),
+      rest,
+    ];
+  }),
+];
+const cuts = [
+  [],
+  [0, 100, 150],
+  [0, 80, 119, 143],
+  [0, 81, 135],
+  [0, 61, 113],
+  [0, 84, 148],
+  [0, 50, 102, 159],
+];
+const cueIndex = (f: number, s: number) =>
+  cuts[s].filter((x) => x <= sceneTime(f, s)).length - 1;
+const captionAt = (f: number, s: number) => captions[s][cueIndex(f, s)];
 export function Overlay({ frame: f }: { frame: number }) {
-  const s = starts.filter((a) => a <= f).length - 1,
+  const s = starts.filter((a) => a <= f).length,
     t = sceneTime(f, s);
-  const line = <div style={{ background: gold, width: 213, height: 2 }} />;
+  const line = <div style={{ background: gold, width: 180, height: 2 }} />;
   return (
     <>
       {layer(
@@ -251,10 +224,10 @@ export function Overlay({ frame: f }: { frame: number }) {
           1630,
           <Img
             src={staticFile("avatar.png")}
-            style={{ width: 710, maskImage }}
+            style={{ width: 680, maskImage }}
           />,
         )
-      ) : s === 6 ? (
+      ) : s === 7 ? (
         <Comment t={t} />
       ) : (
         <>
@@ -274,19 +247,7 @@ export function Overlay({ frame: f }: { frame: number }) {
                       padding: "0 12px 5px",
                       borderRadius: 17,
                       transform:
-                        "scale(" +
-                        pulse(
-                          t -
-                            [
-                              0,
-                              50,
-                              f < 253 ? 17 : 170,
-                              f < 536 ? 81 : 191,
-                              f < 752 ? 33 : 201,
-                              f < 977 ? 42 : 207,
-                            ][s],
-                        ) +
-                        ")",
+                        "scale(" + pulse(t - cuts[s][cueIndex(f, s)]) + ")",
                     }}
                   >
                     {v}
@@ -321,19 +282,18 @@ const glow = {
   boxShadow: "0 0 38px #ffae2038",
   background: "#30240e",
 };
-const prompt =
-  "Baue eine interaktive Urlaubskassen-App für vier Personen mit automatischer Aufteilung";
-const add = "Füge einen Trinkgeld-Regler hinzu";
 function Keys({ value }: { value: string }) {
   const key = value.slice(-1).toUpperCase();
   return (
     <div style={{ ...row, gap: 4, marginTop: 16 }}>
       {Array.from(
-        "QWERTZUIOP".includes(key)
-          ? "QWERTZUIOP"
-          : "ASDFGHJKL".includes(key)
-            ? "ASDFGHJKL"
-            : "YXCVBNMÜ- ",
+        /\d/.test(key)
+          ? "1234567890"
+          : "QWERTZUIOP".includes(key)
+            ? "QWERTZUIOP"
+            : "ASDFGHJKL".includes(key)
+              ? "ASDFGHJKL"
+              : "YXCVBNMÜ- ",
       ).map((k) => (
         <div
           key={k}
@@ -354,13 +314,24 @@ function Keys({ value }: { value: string }) {
   );
 }
 function Comment({ t }: { t: number }) {
-  const value = "APP".slice(0, Math.floor(p(t - 8, 30) * 3));
+  const value = "KLAR".slice(0, Math.floor(p(t - 8, 30) * 4));
   return layer(
-    335,
+    320,
     1570,
     <>
-      <div style={{ ...tile, ...row, marginTop: 20, fontSize: 45 }}>
-        {value + "|"}
+      <div
+        style={{
+          ...tile,
+          ...row,
+          borderColor: gold,
+          marginTop: 20,
+          fontSize: 45,
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 26, color: gold }}>Kommentiere jetzt</div>
+          {value + "|"}
+        </div>
         <ArrowUp color={gold} size={46} />
       </div>
       {t < 50 ? (
@@ -387,785 +358,6 @@ function Comment({ t }: { t: number }) {
     { width: 560, fontSize: 32 },
   );
 }
-const blue = "#0A84FF",
-  greenIOS = "#30D158",
-  gray = "#8E8E93",
-  divider = "1.5px solid #2C2C2E";
-const card: CSSProperties = {
-  background: "#1C1C1E",
-  borderRadius: 20,
-  padding: "0 23px",
-};
-const title: CSSProperties = {
-  fontSize: 47,
-  fontWeight: 750,
-  letterSpacing: -1.6,
-};
-const center: CSSProperties = { display: "grid", placeItems: "center" };
-type Scene = { s: number; t: number };
-const money = (n: number) =>
-  n.toLocaleString("de-DE", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }) + " €";
-function Range({
-  name,
-  value,
-  fraction,
-}: {
-  name: string;
-  value: string;
-  fraction: number;
-}) {
-  return (
-    <div style={{ ...card, padding: "14px 24px 26px", marginTop: 18 }}>
-      <div style={row}>
-        {name}
-        <b style={{ color: greenIOS }}>{value}</b>
-      </div>
-      <div
-        style={{
-          height: 9,
-          borderRadius: 8,
-          background: "#48484A",
-          marginTop: 23,
-        }}
-      >
-        <div
-          style={{
-            height: 9,
-            borderRadius: 8,
-            width: fraction * 100 + "%",
-            background: greenIOS,
-            position: "relative",
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              right: -19,
-              top: -15,
-              width: 39,
-              height: 39,
-              borderRadius: 40,
-              background: "white",
-              boxShadow: "0 3px 9px #0009",
-            }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-function Composer({ value, t }: { value: string; t: number }) {
-  return (
-    <div
-      style={{
-        ...row,
-        ...card,
-        padding: "15px 16px",
-        fontSize: 26,
-        borderRadius: 35,
-        lineHeight: 1.28,
-        marginTop: 18,
-      }}
-    >
-      <Plus color={gray} size={34} style={{ flexShrink: 0 }} />
-      <div style={{ flex: 1 }}>
-        {value || <span style={{ color: gray }}>Nachricht eingeben</span>}
-        <span style={{ color: blue }}>|</span>
-      </div>
-      <div
-        style={{
-          ...center,
-          width: 51,
-          height: 51,
-          borderRadius: 51,
-          background: blue,
-          transform: "scale(" + pulse(t) + ")",
-        }}
-      >
-        <ArrowUp size={35} />
-      </div>
-    </div>
-  );
-}
-function Ledger({ s, t }: Scene) {
-  const hero = s === 0,
-    editing = s === 4;
-  const amount = (n: number, start: number) =>
-    s === 3 ? Number(String(n).slice(0, Math.floor(3 * p(t - start, 22)))) : n;
-  const hotel = hero ? 280 : amount(640, 49),
-    fuel = hero ? 60 : amount(120, 108);
-  const tip = editing ? Math.round(p(t - 183, 52) * 10) : s === 5 ? 10 : 0;
-  const total = ((hotel + fuel) * (100 + tip)) / 100;
-  return (
-    <div style={{ padding: "0 28px" }}>
-      <div
-        style={{
-          ...row,
-          color: blue,
-          fontSize: 25,
-          display: hero || editing ? "none" : "flex",
-        }}
-      >
-        <div style={{ ...row, gap: 2 }}>
-          <ChevronLeft size={34} />
-          Reisen
-        </div>
-        <Share
-          size={35}
-          style={{ transform: "scale(" + pulse(s === 5 ? t - 8 : -1) + ")" }}
-        />
-      </div>
-      <div style={{ ...title, margin: "13px 0 20px" }}>Urlaubs-Kasse</div>
-      <div
-        style={{
-          ...row,
-          justifyContent: "flex-start",
-          marginBottom: hero || editing ? 14 : 26,
-        }}
-      >
-        {["L", "M", "J", "S"].map((a, i) => (
-          <div
-            key={a}
-            style={{
-              ...center,
-              width: 60,
-              height: 60,
-              borderRadius: 60,
-              border: "3px solid #111215",
-              marginLeft: i ? -22 : 0,
-              background: ["#6255be", "#ac5074", "#167e90", "#ac672d"][i],
-              fontWeight: 700,
-              fontSize: 25,
-            }}
-          >
-            {a}
-          </div>
-        ))}
-        <span style={{ color: "#b2b2b8", fontSize: 25 }}>4 Personen</span>
-      </div>
-      <div style={{ ...row, color: gray, fontSize: 23, margin: "0 8px 11px" }}>
-        Ausgaben<span>{money(hotel + fuel)}</span>
-      </div>
-      <div style={card}>
-        {[Hotel, Fuel].map((Icon, i) => (
-          <div
-            key={i}
-            style={{ ...row, height: 91, borderTop: i ? divider : undefined }}
-          >
-            <div
-              style={{
-                ...center,
-                width: 55,
-                height: 55,
-                borderRadius: 15,
-                background: i ? "#ed8720" : blue,
-              }}
-            >
-              <Icon size={34} />
-            </div>
-            <div style={{ flex: 1 }}>{i ? "Tanken" : "Hotel"}</div>
-            <b style={{ fontWeight: 600 }}>{money(i ? fuel : hotel)}</b>
-          </div>
-        ))}
-      </div>
-      {hero && <Range name="Personen" value="4" fraction={0.4} />}
-      {(hero || s === 5 || (editing && t >= 155)) && (
-        <div
-          style={{ transform: "scale(" + enter(editing ? t - 155 : 30) + ")" }}
-        >
-          <Range name="Trinkgeld" value={tip + " %"} fraction={tip / 20} />
-        </div>
-      )}
-      <div
-        style={{
-          ...card,
-          marginTop: 22,
-          padding: "24px",
-          background: "linear-gradient(115deg,#18322c,#14231f)",
-        }}
-      >
-        <div style={{ ...row, color: "#b6d2c8", fontSize: 25 }}>
-          <CircleCheck color={greenIOS} />
-          <span style={{ flex: 1 }}>
-            {hero ? "340 €" : money(total)} aufgeteilt
-          </span>
-        </div>
-        <div style={{ ...row, marginTop: 10, fontSize: 29 }}>
-          Jeder zahlt:
-          <b style={{ fontSize: 39, color: "#63e49c" }}>{money(total / 4)}</b>
-        </div>
-      </div>
-      {editing && (
-        <Composer
-          value={
-            t < 155 ? add.slice(0, Math.floor(add.length * p(t - 15, 118))) : ""
-          }
-          t={t - 135}
-        />
-      )}
-      {s === 3 && (
-        <div
-          style={{
-            ...card,
-            ...row,
-            color: blue,
-            marginTop: 22,
-            height: 78,
-            justifyContent: "center",
-          }}
-        >
-          <Plus />
-          Ausgabe hinzufügen
-        </div>
-      )}
-    </div>
-  );
-}
-function Keyboard({ value }: { value: string }) {
-  const key = value.slice(-1).toUpperCase();
-  return (
-    <div
-      style={{
-        padding: "18px 9px 54px",
-        background: "#1C1C1E",
-        borderTop: divider,
-        marginTop: 20,
-      }}
-    >
-      {[
-        ..."QWERTZUIOP ASDFGHJKL ⇧YXCVBNM⌫".split(" ").map((r) => [...r]),
-        ["123", "Leertaste", "Return"],
-      ].map((r, i) => (
-        <div
-          key={i}
-          style={{
-            ...row,
-            gap: 7,
-            marginBottom: 11,
-            padding: i === 1 ? "0 22px" : 0,
-          }}
-        >
-          {r.map((k) => (
-            <div
-              key={k}
-              style={{
-                ...center,
-                flex: k === "Leertaste" ? 3 : 1,
-                height: 64,
-                background:
-                  k === key || (key === " " && k === "Leertaste")
-                    ? blue
-                    : "#2C2C2E",
-                borderRadius: 10,
-                fontSize: i === 3 ? 23 : 28,
-                boxShadow: "0 2px #000",
-              }}
-            >
-              {k}
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-function Chat({ s, t }: Scene) {
-  const value =
-    s === 2 ? prompt.slice(0, Math.floor(prompt.length * p(t - 25, 184))) : "";
-  const sent = t > 224 && s === 2;
-  return (
-    <>
-      <div style={{ ...row, padding: "0 28px", fontWeight: 650 }}>
-        <Menu />
-        Neuer Chat
-        <Plus />
-      </div>
-      {s === 1
-        ? layer(
-            300,
-            365,
-            <>
-              <div style={{ fontSize: 27, color: gray }}>
-                Zeit für deine App
-              </div>
-              <div
-                style={{ fontSize: 116, letterSpacing: -5, fontWeight: 400 }}
-              >
-                00:30<span style={{ fontSize: 52 }}>s</span>
-              </div>
-              <div
-                style={{
-                  background: "#333338",
-                  height: 8,
-                  borderRadius: 10,
-                  marginTop: 17,
-                }}
-              >
-                <div
-                  style={{
-                    height: 8,
-                    borderRadius: 10,
-                    background: gold,
-                    width: 100 * p(t - 45, 210) + "%",
-                  }}
-                />
-              </div>
-            </>,
-            "",
-            { textAlign: "center" },
-          )
-        : layer(
-            300,
-            238,
-            <>
-              <Sparkles color={blue} size={60} />
-              <div>Was möchtest du bauen?</div>
-            </>,
-            "",
-            { fontSize: 32, textAlign: "center", fontWeight: 650 },
-          )}
-      <div
-        style={{
-          position: "absolute",
-          bottom: s === 1 ? 68 : 0,
-          left: 0,
-          right: 0,
-        }}
-      >
-        <div style={{ padding: "0 24px" }}>
-          {sent && (
-            <div
-              style={{ ...card, background: blue, padding: 22, marginLeft: 48 }}
-            >
-              {value}
-            </div>
-          )}
-          <Composer value={sent ? "" : value} t={t - 211} />
-        </div>
-        {s === 2 && <Keyboard value={sent ? "" : value} />}
-      </div>
-      {s === 1 && t < 52 && (
-        <div
-          style={{
-            ...center,
-            position: "absolute",
-            inset: "70px 0 0",
-            background: "#000b",
-            opacity: 1 - p(t - 34, 18),
-          }}
-        >
-          <div
-            style={{
-              ...card,
-              width: 505,
-              textAlign: "center",
-              padding: 38,
-              background: "#252528",
-              transform: "scale(" + pulse(t - 5) + ")",
-            }}
-          >
-            <div style={{ fontSize: 38, fontWeight: 700 }}>Pro-Abo</div>
-            <div style={{ margin: "26px 0" }}>9,99 €/Monat</div>
-            <div
-              style={{
-                background: "white",
-                color: "black",
-                padding: 19,
-                borderRadius: 50,
-                fontWeight: 600,
-              }}
-            >
-              Weiter mit Apple Pay
-            </div>
-            <X
-              color="#ff453a"
-              size={105}
-              strokeWidth={4}
-              style={{
-                marginTop: 25,
-                transform: "scale(" + enter(t * 2) + ")",
-              }}
-            />
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-const apps = [
-  "Wetter",
-  "Kalender",
-  "Fotos",
-  "Karten",
-  "Kamera",
-  "Uhr",
-  "Notizen",
-  "Urlaubs-Kasse",
-  "Telefon",
-  "Mail",
-  "Safari",
-  "Nachrichten",
-];
-function Icon({ i }: { i: number }) {
-  const colors = [
-    "#1366e0,#69d4ff",
-    "white,#fafafa",
-    "white,#fff",
-    "#78df90,#38b975",
-    "#d7d9de,#81848a",
-    "#111,#020202",
-    "#ffcf31 28%,white 28%",
-    "#342916,#040403",
-    "#68ec73,#06be34",
-    "#0864e6,#62dafa",
-    "white,#e9e9ee",
-    "#72ed73,#04bb37",
-  ];
-  return (
-    <div
-      style={{
-        ...center,
-        width: 108,
-        height: 108,
-        position: "relative",
-        background: "linear-gradient(" + colors[i] + ")",
-        borderRadius: 24,
-        overflow: "hidden",
-        boxShadow: "0 3px 8px #0002",
-      }}
-    >
-      {
-        [
-          <>
-            <Sun
-              size={49}
-              color="#ffdb48"
-              fill="#ffdb48"
-              style={{ position: "absolute", left: 15, top: 18 }}
-            />
-            <Cloud
-              size={65}
-              fill="white"
-              style={{ position: "absolute", bottom: 11, right: 12 }}
-            />
-          </>,
-          <div style={{ fontSize: 21, color: "red", textAlign: "center" }}>
-            Di
-            <div
-              style={{
-                fontSize: 61,
-                lineHeight: 1,
-                color: "black",
-                fontWeight: 400,
-              }}
-            >
-              15
-            </div>
-          </div>,
-          repeat(8, (i) => (
-            <div
-              style={{
-                position: "absolute",
-                top: 9,
-                left: 39,
-                width: 30,
-                height: 48,
-                borderRadius: 40,
-                background: "hsla(" + i * 45 + ",90%,55%,.8)",
-                transformOrigin: "15px 45px",
-                transform: "rotate(" + i * 45 + "deg)",
-              }}
-            />
-          )),
-          <>
-            <div
-              style={{
-                position: "absolute",
-                width: 150,
-                height: 25,
-                background: "white",
-                transform: "rotate(35deg)",
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                width: 26,
-                height: 160,
-                background: "#ffc346",
-                transform: "rotate(16deg)",
-                border: "5px solid white",
-              }}
-            />
-            <Navigation
-              size={61}
-              fill={blue}
-              style={{ position: "relative" }}
-            />
-          </>,
-          <Camera size={70} fill="black" color="#333" />,
-          <Clock size={94} fill="white" color="#222" strokeWidth={1.4} />,
-          <div
-            style={{
-              width: 108,
-              height: 65,
-              marginTop: 32,
-              background:
-                "repeating-linear-gradient(#fff 0 15px,#ccc 16px 17px)",
-            }}
-          />,
-          <Wallet color={gold} size={65} />,
-          <Phone size={69} fill="white" />,
-          <Mail size={78} color="white" strokeWidth={2.2} />,
-          <Compass size={94} fill={blue} color="white" />,
-          <MessageSquare size={70} fill="white" />,
-        ][i]
-      }
-    </div>
-  );
-}
-function Home({ t }: { t: number }) {
-  return (
-    <>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4,1fr)",
-          rowGap: 44,
-          margin: "42px 12px",
-        }}
-      >
-        {apps.slice(0, 8).map((name, i) => (
-          <div
-            key={name}
-            style={{
-              ...center,
-              position: "relative",
-              transform:
-                i === 7 ? "scale(" + enter(t) * pulse(t - 16) + ")" : "",
-            }}
-          >
-            <Icon i={i} />
-            <div
-              style={{
-                fontSize: 20,
-                letterSpacing: -0.6,
-                marginTop: 10,
-                textShadow: "0 1px 5px #000",
-              }}
-            >
-              {name}
-            </div>
-            {i === 7 && (
-              <CircleCheck
-                size={41}
-                fill={greenIOS}
-                style={{ position: "absolute", top: -10, right: 4 }}
-              />
-            )}
-          </div>
-        ))}
-      </div>
-      {layer(300, 742, "Suche", "", {
-        fontSize: 22,
-        background: "#ffffff29",
-        padding: "7px 23px",
-        borderRadius: 36,
-      })}
-      <div
-        style={{
-          ...row,
-          position: "absolute",
-          bottom: 49,
-          left: 16,
-          right: 16,
-          borderRadius: 52,
-          padding: 23,
-          background: "#ffffff36",
-          border: "1px solid #ffffff36",
-          backdropFilter: "blur(25px)",
-        }}
-      >
-        {[8, 9, 10, 11].map((i) => (
-          <Icon key={i} i={i} />
-        ))}
-      </div>
-    </>
-  );
-}
-function ShareSheet({ t }: { t: number }) {
-  const show = enter(t - 16);
-  return (
-    <>
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "#0006",
-          opacity: show,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          padding: "16px 28px 75px",
-          background: "#242426",
-          borderRadius: 28,
-          transform: "translateY(" + (1 - show) * 100 + "%)",
-        }}
-      >
-        <div
-          style={{
-            width: 80,
-            height: 7,
-            borderRadius: 6,
-            background: "#59595d",
-            margin: "0 auto 30px",
-          }}
-        />
-        <div style={row}>
-          <Icon i={7} />
-          <div style={{ flex: 1, marginLeft: 8 }}>
-            <b>Urlaubs-Kasse</b>
-            <div style={{ color: "#aaaab0", fontSize: 24 }}>
-              App-Link teilen
-            </div>
-          </div>
-          <X color={gray} />
-        </div>
-        <div style={{ ...row, margin: "34px 0" }}>
-          {[11, 9, 6, 2].map((i) => (
-            <div key={i} style={{ textAlign: "center", fontSize: 21 }}>
-              <Icon i={i} />
-              <div style={{ marginTop: 8 }}>{apps[i]}</div>
-            </div>
-          ))}
-        </div>
-        <div
-          style={{
-            ...card,
-            background: "#37373a",
-            transform: "scale(" + pulse(t - 74) + ")",
-          }}
-        >
-          <div style={{ ...row, height: 91 }}>
-            Link kopieren
-            {t >= 84 ? <CircleCheck color={greenIOS} size={44} /> : <Copy />}
-          </div>
-          <div style={{ ...row, height: 91, borderTop: "1px solid #555" }}>
-            Zum Home-Bildschirm
-            <Plus />
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
-function Device({ s, t }: Scene) {
-  const home = s === 5 && t >= 155;
-  const zoom = s === 2 ? p(t, 28) - p(t - 225, 36) : 0;
-  return layer(
-    540,
-    s ? 514 : 630,
-    <div
-      style={{
-        position: "absolute",
-        inset: 10,
-        borderRadius: 58,
-        overflow: "hidden",
-        background: home
-          ? "radial-gradient(ellipse at 115% 95%,#101632 42%,#655b95 43%,transparent 66%),radial-gradient(ellipse at -20% 5%,#102647 42%,#367599 43%,#1d2242 75%)"
-          : "#111215",
-        fontFamily:
-          '-apple-system, "SF Pro Display", Inter, system-ui, sans-serif',
-        fontSize: 29,
-        fontWeight: 500,
-        fontVariantNumeric: "tabular-nums",
-      }}
-    >
-      <div
-        style={{
-          ...row,
-          height: 79,
-          padding: "0 37px 9px 49px",
-          fontSize: 26,
-          fontWeight: 700,
-          marginBottom: 15,
-        }}
-      >
-        9:41
-        {layer(
-          300,
-          35,
-          <div
-            style={{
-              position: "absolute",
-              right: 13,
-              top: 12,
-              width: 17,
-              height: 17,
-              borderRadius: 20,
-              background: "#10101e",
-              boxShadow: "inset 2px 2px 6px #26263b",
-            }}
-          />,
-          "",
-          { width: 169, height: 42, background: "black", borderRadius: 40 },
-        )}
-        <div style={{ ...row, gap: 9 }}>
-          <div style={{ display: "flex", alignItems: "end", gap: 3 }}>
-            {[9, 14, 19, 24].map((h) => (
-              <div
-                key={h}
-                style={{
-                  height: h,
-                  width: 6,
-                  borderRadius: 2,
-                  background: "white",
-                }}
-              />
-            ))}
-          </div>
-          <Wifi size={30} strokeWidth={3} />
-          <BatteryFull size={37} />
-        </div>
-      </div>
-      {home ? (
-        <Home t={t - 155} />
-      ) : s === 1 || s === 2 ? (
-        <Chat s={s} t={t} />
-      ) : (
-        <Ledger s={s} t={t} />
-      )}
-      {s === 5 && !home && <ShareSheet t={t} />}
-      {layer(300, 962, null, "", {
-        width: 205,
-        height: 8,
-        background: "white",
-        borderRadius: 10,
-      })}
-    </div>,
-    "scale(" +
-      (s ? 1 + 0.13 * zoom : 0.79) +
-      ") translateY(" +
-      -52 * zoom +
-      "px)",
-    {
-      width: 620,
-      height: 1000,
-      borderRadius: 68,
-      background: "#2A2A2E",
-      boxShadow:
-        "inset 0 0 0 2px #a5a5aa,inset 0 0 0 5px #424248,inset 0 0 0 11px #030303,0 18px 48px #000b",
-    },
-  );
-}
 export function LiveVisualStage({
   frame: f,
   CardIcon,
@@ -1173,7 +365,7 @@ export function LiveVisualStage({
   frame: number;
   CardIcon: IconRenderer;
 }) {
-  const s = starts.filter((a) => a <= f).length - 1,
+  const s = starts.filter((a) => a <= f).length,
     t = sceneTime(f, s);
   return (
     <div
@@ -1183,39 +375,280 @@ export function LiveVisualStage({
         overflow: "hidden",
       }}
     >
-      {!f &&
+      {s === 0 && (
+        <>
+          {layer(
+            540,
+            91,
+            <>
+              {data.headline.replaceAll("*", "")}
+              <div style={{ color: gold, fontSize: 47 }}>
+                {data.subHeadline.replaceAll("*", "")}
+              </div>
+            </>,
+            "",
+            {
+              textAlign: "center",
+              fontSize: 51,
+              whiteSpace: "nowrap",
+              letterSpacing: -2,
+              lineHeight: 1.16,
+            },
+          )}
+
+          <Studio s={0} t={0} />
+        </>
+      )}
+      {f > 0 && f < starts[6] && <Studio s={s} t={t} />}
+      {s === 7 && (
+        <>
+          {layer(540, 72, mark(data.outroTitle), "", { fontSize: 49 })}
+          <Cards hero={false} CardIcon={CardIcon} t={t} />
+        </>
+      )}
+    </div>
+  );
+}
+function object(name: string, w: number, h = w) {
+  return (
+    <Img
+      src={staticFile(name + ".png")}
+      style={{
+        width: w,
+        height: h,
+        objectFit: "contain",
+        filter: "drop-shadow(0 18px 14px #000b)",
+      }}
+    />
+  );
+}
+function logo(name = "openai", size = 125) {
+  return (
+    <Img
+      src={staticFile("brands/" + name + ".svg")}
+      style={{
+        width: size,
+        height: size,
+        filter: "drop-shadow(0 0 24px #fff3)",
+      }}
+    />
+  );
+}
+function pill(label: string, good = true, size = 38) {
+  return (
+    <div
+      style={{
+        ...valuePill(good),
+        padding: "15px 26px",
+        fontSize: size,
+        whiteSpace: "nowrap",
+      }}
+    >
+      {label}
+    </div>
+  );
+}
+function ChatGPTBadge() {
+  return (
+    <div style={{
+      display: "flex", alignItems: "center",
+      gap: 12,
+      color: "#FFFFFF", fontSize: 37, fontWeight: 800,
+    }}>
+      {logo("openai", 60)} ChatGPT
+    </div>
+  );
+}
+
+function Studio({ s, t }: { s: number; t: number }) {
+  const pop = (delay: number) =>
+    "scale(" + enter(t - delay) * pulse(t - delay - 10) + ")";
+  const drift = 9 * Math.sin(t / 32);
+  const lab = (size: number) => (
+    <div
+      style={{
+        position: "relative",
+        width: 610,
+        height: 605,
+        transform: "scale(" + size + ")",
+      }}
+    >
+      {object("scenes/befund", 610, 605)}
+      {s !== 1 &&
         layer(
-          540,
-          105,
-          <>
-            Eigene App bauen<div style={{ color: gold }}>in 30 Sekunden!</div>
-          </>,
+          315,
+          209,
+          null,
+          "rotate(-5deg) scaleX(" + (s === 2 ? p(t, 32) : 1) + ")",
+          { width: 150, height: 34, background: "black" },
+        )}
+    </div>
+  );
+  const warningY = 405 + 98 * Math.sin(t / 14);
+  const scanY = 192 + 511 * ((t % 178) / 178);
+  return (
+    <div style={{position:"absolute", inset:0}}>
+      {(s === 0 || s === 2 || s === 4) &&
+        layer(
+          s === 0 ? 416 : 510,
+          (s === 0 ? 535 : 465) + drift,
+          s === 4 ? lab(1.39) : object("scenes/laborbefund", 670, 690),
+          s === 4 ? "" : "rotate(-2deg)",
+        )}
+      {s < 6 &&
+        layer(
+          s === 1 || s === 5 ? 540 : 875,
+          s === 1 ? 34 : s === 5 ? 63 : !s ? 245 : 65,
+          "Fiktives Beispiel",
           "",
           {
-            fontSize: 94,
-            letterSpacing: -4,
-            textAlign: "center",
-            lineHeight: 1.1,
+            fontSize: 26,
+            color: gold,
+            background: "#161109",
+            padding: "10px 20px",
+            borderRadius: 24,
           },
         )}
-      {s === 6 ? (
-        <div style={{ position: "absolute", top: -240 }}>
-          {layer(540, 292, mark(data.outroTitle), "", { fontSize: 59 })}
-          <Cards CardIcon={CardIcon} hero={false} t={t} />
-        </div>
-      ) : (
+      {!s && (
         <>
-          <Device s={s} t={t} />
-          {layer(540, 1053, "Fiktives Beispiel", "", {
-            background: "#120f09",
-            borderRadius: 10,
-            padding: "1px 12px",
-            fontSize: 25,
-            color: "#d2c4ac",
-            textShadow: "0 1px 5px black",
+          {layer(899, 535, <ChatGPTBadge />)}
+          {layer(322, 899, pill("Google · Panik", false, 39))}
+          {layer(741, 899, pill("KI · Klartext ✓", true, 39))}
+        </>
+      )}
+      {s === 1 && (
+        <>
+          {layer(540, 393, object("scenes/laborbefund", 670, 632))}
+          {layer(540, warningY, null, "", {
+            width: 650, height: 6, background: "#FF3232",
+            boxShadow: "0 0 8px #ff1010, 0 0 26px 8px #ff2020aa",
+          })}
+          {layer(583, warningY, null, `scale(${0.4 + ((t + 13) % 30) / 32})`, {
+            width: 128, height: 128, borderRadius: "50%", opacity: 1 - ((t + 13) % 30) / 30,
+            border: "6px solid #ff3030", boxShadow: "0 0 20px red, inset 0 0 18px red",
+          })}
+          {layer(540, 780, <>⌕　{"Blutwerte erhöht – was tun?".slice(0, Math.floor(p(t, 44) * 27))}{t < 53 ? "|" : ""}</>, "", {
+            width: 730, whiteSpace: "nowrap", textAlign: "center", fontSize: 37, padding: "14px 30px",
+            borderRadius: 60, background: "#fffaf4", color: "#292421", opacity: p(t, 8),
+          })}
+          {layer(540, 935, "GOOGLE-PANIK · FACHCHINESISCH", pop(50), {
+            color: "#FFFFFF", fontSize: 48, fontWeight: 900, padding: "25px 35px",
+            background: "linear-gradient(#ef2828,#b30612)", borderRadius: 16,
+            boxShadow: "0 8px 0 #700810, 0 0 42px #ff242444",
           })}
         </>
       )}
+      {s === 2 && (
+        <>
+          {layer(759, 363, pill("Name geschwärzt ✓", true, 30), pop(30))}
+          {t >= 60 &&
+            t < 165 &&
+            layer(540, 89 + 760 * p(t - 60, 105), null, "", {
+              ...neon,
+              width: 720,
+              height: 9,
+            })}
+          {layer(540, 765, logo("openai", 135), pop(155))}
+          {layer(540, 950, pill("✓ Sicher hochgeladen · 15 Sek."), pop(161))}
+        </>
+      )}
+      {s === 3 && (
+        <>
+          {layer(312, 448, object("scenes/laborbefund", 560, 528))}
+          {layer(830, 209, <ChatGPTBadge />)}
+          {layer(312, scanY, null, "", {
+            width: 554, height: 5, background: "#FFFFFF",
+            boxShadow: "0 0 5px 2px #38BDF8, 0 0 23px 9px #38BDF8aa",
+          })}
+          {[
+            ["Fachbegriffe", "Klartext"],
+            ["Laborwerte", "Im Normalbereich"],
+            ["3 Fragen", "Für deinen Arzt"],
+          ].map(([label, result], i) => {
+            const sourceY = [396, 500, 623][i];
+            const targetY = 373 + i * 219;
+            const age = t - Math.round((sourceY - 192) * 178 / 511);
+            if (age < 0) return null;
+            const reveal = spring({frame: age, fps, config: {damping: 20, stiffness: 230}});
+            return <div key={label}>
+              <svg width={1080} height={1080} style={{position:"absolute", inset:0}}>
+                <path d={`M571 ${sourceY} H603 L634 ${targetY} H651`}
+                  fill="none" stroke={gold} strokeWidth={4} pathLength={1}
+                  strokeDasharray={1} strokeDashoffset={1 - p(age, 7)} />
+                <circle cx={571} cy={sourceY} r={8} fill={gold} stroke="#61491e" strokeWidth={3} />
+              </svg>
+              {layer(845, targetY, <>
+                <div style={{color:gold, fontSize:32, marginBottom:10}}>{label} →</div>
+                {result} <span style={{color:"#10A37F"}}>✓</span>
+              </>, `translateX(${35 * (1 - reveal)}px)`, {
+                width: 390, padding: "23px 0", borderRadius: 24, opacity: p(age, 8),
+                background: "linear-gradient(135deg,#31291a,#12100c)",
+                border: "2px solid #F5D06199", boxShadow:"0 10px 24px #0009",
+                textAlign: "center", fontSize: 34, color:"#FFFFFF",
+              })}
+            </div>;
+          })}
+        </>
+      )}
+      {s === 4 &&
+        layer(
+          540,
+          640,
+          <>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: 55,
+                marginBottom: 30,
+              }}
+            >
+              {["openai", "claude", "gemini"].map((name) => (
+                <span key={name}>{logo(name, 110)}</span>
+              ))}
+            </div>
+            {pill("3 gezielte Fragen für den Arzt ✓")}
+          </>,
+          pop(0),
+          { ...panel, padding: 54 },
+        )}
+      {s === 5 && (
+        <>
+          {layer(540, 504 + drift, object("scenes/arznei", 812), pop(-12))}
+          {layer(540, 964, pill("✓ Beipackzettel in 3 Sätzen"), pop(19))}
+        </>
+      )}
+      {s === 6 &&
+        [
+          "Arztbriefe & Befunde",
+          "Blutbild & Laborwerte",
+          "MRT- & Röntgen-Berichte",
+        ].map((v, i) => (
+          <div key={v}>
+            {layer(
+              540,
+              185 + 349 * i,
+              <>
+                {i === 0
+                  ? lab(0.43)
+                  : object("scenes/" + (i === 1 ? "blut" : "mrt"), 253)}
+                <div style={{ ...valuePill(true), fontSize: 38, padding: "14px 26px", whiteSpace: "nowrap" }}>{v}</div>
+              </>,
+              pop(i * 34 - 10),
+              {
+                ...panel,
+                width: 895,
+                height: 298,
+                display: "grid",
+                gridTemplateColumns: "290px 1fr",
+                justifyItems: "center",
+                alignItems: "center",
+                paddingRight: 28,
+                gridTemplateRows: "298px",
+              },
+            )}
+          </div>
+        ))}
     </div>
   );
 }
