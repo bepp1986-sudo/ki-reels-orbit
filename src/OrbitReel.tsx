@@ -22,6 +22,13 @@ import { useId } from "react";
 
 function CardIcon({ brand, icon }: { brand: string; icon: string }) {
   const id = "gold-" + useId().replace(/:/g, "");
+  if (!brand)
+    return (
+      <Img
+        src={staticFile("icons/" + icon + ".png")}
+        style={{ width: 56, height: 56, display: "block", margin: "auto" }}
+      />
+    );
   const name = icon
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -74,10 +81,9 @@ function CardIcon({ brand, icon }: { brand: string; icon: string }) {
   );
 }
 export function OrbitReel() {
-  const mask =
-    "radial-gradient(ellipse 78% 82% at 50% 44%, black 62%, transparent 96%)";
+  const mask = "linear-gradient(to bottom, black 78%, transparent 100%)";
   const f = useCurrentFrame();
-  const outro = starts[6];
+  const pointStart = starts[3];
   const cue = (s: number, progress: number) =>
     starts[s] + Math.round(progress * sceneLength(s));
   const effects: [number, string][] = [
@@ -123,17 +129,19 @@ export function OrbitReel() {
           pointerEvents: "none",
         }}
       >
-        {[1, outro].map((from, i) => (
+        {[1, pointStart].map((from, i) => (
           <Sequence
             key={from}
             from={from}
-            durationInFrames={i ? durationInFrames - outro : outro - 1}
+            durationInFrames={
+              i ? durationInFrames - pointStart : pointStart - 1
+            }
             layout="none"
           >
             <Loop durationInFrames={i ? 125 : 129} layout="none">
               <OffthreadVideo
                 muted
-                trimBefore={i ? 10 : 5}
+                trimBefore={i ? 0 : 5}
                 src={staticFile(i ? "avatar-point.mp4" : "avatar-talk.mp4")}
                 style={{
                   width: "100%",
