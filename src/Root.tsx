@@ -1,7 +1,6 @@
-import { durationInFrames } from "./components/LiveVisualStage";
+import { durationInFrames, fps } from "./components/LiveVisualStage";
 import { Composition } from "remotion";
 import { OrbitReel } from "./OrbitReel";
-const fps = 30;
 export const Root = () => (
   <Composition
     id="OrbitReel"

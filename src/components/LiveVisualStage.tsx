@@ -183,9 +183,10 @@ function Cards({
     </>
   );
 }
-export const durationInFrames = 1214;
+export const fps = 30;
+export const durationInFrames = Math.ceil(40.4375 * fps);
 // Cut in the pauses between spoken sections at 30 fps.
-export const starts = [0, 1, 162, 351, 655, 831, 1025];
+export const starts = [0, 1, 167, 362, 661, 840, 1032];
 const designLengths = [1, 280, 280, 280, 280, 260, 179];
 export function sceneLength(s: number) {
   return (starts[s + 1] ?? durationInFrames) - starts[s];
@@ -200,20 +201,20 @@ function captionAt(f: number, s: number) {
     case 1:
       return "Hör auf, für teure *Planer-Apps* zu zahlen – bau dir deine eigene jetzt in dreißig Sekunden.";
     case 2:
-      return f < 253
+      return f < 260
         ? "Öffne *Claude* kostenlos im Browser oder in der App."
         : "Und beschreibe in einem *einzigen Satz*, was deine App können soll.";
     case 3:
-      return f < 536
+      return f < 543
         ? "Direkt daneben öffnet sich sofort eine echte, *klickbare* App. Ganz ohne eine Zeile Code."
         : "Zum Beispiel eine *Urlaubskasse*, die alle Ausgaben sofort aufteilt.";
     case 4:
-      return f < 752
+      return f < 762
         ? "Fehlt dir noch ein *Regler* oder Button, schreib es einfach dazu."
         : "Die App baut sich *live* vor deinen Augen um.";
     case 5:
-      return f < 977
-        ? "Danach tippst du oben auf *Teilen*, kopierst den Link und legst sie auf deinen Startbildschirm."
+      return f < 986
+        ? "Danach tippst du oben auf *Teilen*, kopierst den Link und legst ihn auf deinen Startbildschirm."
         : "Wie eine *echte App*.";
     default:
       return "";
@@ -280,10 +281,10 @@ export function Overlay({ frame: f }: { frame: number }) {
                             [
                               0,
                               50,
-                              f < 253 ? 17 : 170,
-                              f < 536 ? 81 : 191,
-                              f < 752 ? 33 : 201,
-                              f < 977 ? 42 : 207,
+                              f < 260 ? 17 : 170,
+                              f < 543 ? 81 : 191,
+                              f < 762 ? 33 : 201,
+                              f < 986 ? 42 : 207,
                             ][s],
                         ) +
                         ")",
