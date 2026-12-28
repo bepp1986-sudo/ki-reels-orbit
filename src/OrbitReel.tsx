@@ -14,7 +14,7 @@ import {
   Overlay,
   starts,
   durationInFrames,
-  sceneLength,
+  sounds,
 } from "./components/LiveVisualStage";
 
 import { icons, Sparkles, SlidersHorizontal } from "lucide-react";
@@ -84,22 +84,6 @@ export function OrbitReel() {
   const mask = "linear-gradient(to bottom, black 78%, transparent 100%)";
   const f = useCurrentFrame();
   const pointStart = starts[3];
-  const cue = (s: number, progress: number) =>
-    starts[s] + Math.round(progress * sceneLength(s));
-  const effects: [number, string][] = [
-    [cue(1, 0.04), "pop"],
-    [cue(1, 0.16), "hit"],
-    [cue(2, 0.78), "click"],
-    [starts[3], "whoosh"],
-    [cue(3, 0.47), "click"],
-    [cue(4, 0.51), "click"],
-    [cue(4, 0.6), "pop"],
-    [cue(5, 0.04), "click"],
-    [cue(5, 0.32), "click"],
-    [cue(5, 0.67), "chime"],
-    [cue(6, 0.21), "click"],
-    [cue(6, 0.32), "pop"],
-  ];
   return (
     <AbsoluteFill
       style={{
@@ -109,13 +93,10 @@ export function OrbitReel() {
         fontWeight: 800,
       }}
     >
-      <Audio
-        src={staticFile("voiceover.mp3")}
-        volume={1}
-      />
-      {effects.map(([at, name]) => (
+      <Audio src={staticFile("voiceover.mp3")} volume={1} />
+      {sounds.map(([at, name, volume]) => (
         <Sequence key={at} from={at}>
-          <Audio src={staticFile("sounds/" + name + ".wav")} volume={0.25} />
+          <Audio src={staticFile("sounds/" + name + ".wav")} volume={volume} />
         </Sequence>
       ))}
       <Decor f={f} />

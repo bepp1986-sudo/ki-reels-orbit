@@ -1,1 +1,252 @@
-{"tag":"KI-Klartext-Helfer","headline":"Googelst du deine *Blutwerte* noch selbst?","subHeadline":"Genau das macht dich nur *unnötig verrückt*!","outroTitle":"Dein persönlicher *Befund-Übersetzer*","segments":[{"startFrame":1,"endFrame":198,"text":"Hör sofort auf, deine *Blutwerte* selbst zu googeln — sonst hast du nach drei Minuten gefühlt nur noch *zwei Wochen*!"},{"startFrame":199,"endFrame":401,"text":"Mach stattdessen diesen *15-Sekunden-Check*: Namen kurz schwärzen, *Foto machen* und in *ChatGPT* hochladen."},{"startFrame":402,"endFrame":592,"text":"Sofort übersetzt dir die KI jeden *Fachbegriff* und zeigt dir, welche Werte im *Normalbereich* liegen."},{"startFrame":593,"endFrame":755,"text":"Und das Beste: Sie schreibt dir direkt die *3 wichtigsten Fragen* für dein nächstes *Arztgespräch*."},{"startFrame":756,"endFrame":958,"text":"Das klappt sogar bei *Beipackzetteln* — Nebenwirkungen und Einnahme in *drei Sätzen* zusammengefasst."},{"startFrame":959,"endFrame":1199,"text":"Egal ob *Arztbrief*, *Blutbild* oder *MRT-Bericht* — das ersetzt keinen Arzt, bereitet dich aber *perfekt vor*."}],"cards":[{"brand":"openai","icon":"sparkles","title":"Befund-Scanner","description":"Per *Handy-Foto* hochladen"},{"brand":"","icon":"sparkles","title":"Klartext-Übersetzung","description":"Ohne *Fachchinesisch*"},{"brand":"","icon":"sparkles","title":"Laborwerte prüfen","description":"Werte *einfach erklärt*"},{"brand":"","icon":"sparkles","title":"3 Arzt-Fragen","description":"Perfekt *vorbereitet*"},{"brand":"claude","icon":"sparkles","title":"Auch mit Claude","description":"Ideal für *lange PDFs*"},{"brand":"gemini","icon":"sparkles","title":"Datenschutz-Tipp","description":"Vorher *Namen schwärzen*"}],"guide":{"title":"Arztbriefe & Laborwerte in *Klartext übersetzen*","intro":"Mit einem einzigen Foto und dem richtigen Befehl übersetzt dir ChatGPT oder Claude komplizierte Befunde, Laborwerte und Beipackzettel in verständliches Alltagswissen.","steps":["Persönliche Daten (Name, Adresse, Geburtsdatum) auf dem Blatt abdecken oder auf dem Handy schwärzen","Ein scharfes Foto vom Arztbrief, Blutbild oder Beipackzettel machen und in ChatGPT oder Claude hochladen","Den fertigen Klartext-Befehl unten kopieren und absenden","Die verständliche Zusammenfassung aller Begriffe und Normalwerte in Ruhe durchlesen","Die automatisch erstellten 3 Fragen notieren und mit ins nächste Arztgespräch nehmen"],"prompt":"Übersetze mir diesen medizinischen Befund, diese Laborwerte bzw. diesen Beipackzettel in einfaches, verständliches Deutsch ohne Fachchinesisch. Erkläre mir Punkt für Punkt, was die Begriffe bedeuten, welche Werte im Normalbereich liegen und was auffällig ist. Erstelle mir am Ende die 3 wichtigsten konkreten Fragen, die ich meinem Arzt beim nächsten Termin dazu stellen sollte.","links":[{"label":"ChatGPT öffnen","url":"https://chatgpt.com"},{"label":"Claude öffnen","url":"https://claude.ai"}],"note":"Wichtiger Hinweis: Bitte schwärze vor dem Hochladen immer deinen Namen, deine Adresse und deine Versicherungsnummer. Eine KI-Übersetzung hilft dir beim Verstehen und Vorbereiten, ersetzt aber niemals eine ärztliche Diagnose oder Beratung.","date":"Dezember 2026"}}
+{
+  "tag": "SKYDIVE VS FREEFALL",
+  "headline": "*Freefall* steuert deinen Mac gratis…",
+  "subHeadline": "*statt 100 $ für OpenAI Skydive!*",
+  "outroTitle": "Dein eigener *PC-Autopilot*",
+  "cards": [
+    {
+      "brand": "openai",
+      "icon": "sparkles",
+      "title": "OpenAI Skydive",
+      "description": "100 $ / Business · *5 Std.-Limit*"
+    },
+    {
+      "brand": "",
+      "icon": "icon-2",
+      "title": "Freefall (0 €)",
+      "description": "Open Source & *sofort nutzbar*"
+    },
+    {
+      "brand": "claude",
+      "icon": "sparkles",
+      "title": "Claude & Gemini",
+      "description": "Freie *Modell-Wahl* statt Zwang"
+    },
+    {
+      "brand": "gemini",
+      "icon": "sparkles",
+      "title": "Lokal via Ollama",
+      "description": "Läuft auch *komplett offline*"
+    },
+    {
+      "brand": "",
+      "icon": "icon-5",
+      "title": "Hintergrund-Modus",
+      "description": "Klickt, während *deine Maus* frei bleibt"
+    },
+    {
+      "brand": "",
+      "icon": "icon-6",
+      "title": "Sicherheits-Stopp",
+      "description": "Dry-Run & *2× Escape* Abbruch"
+    }
+  ],
+  "guide": {
+    "title": "*Skydive* vs. *Freefall* — Der Praxis-Check",
+    "intro": "OpenAI Skydive kostet 100 $ im Monat, ist für private Pro-Tarife in Deutschland zum Start gesperrt und im Business-Tarif auf 5 Stunden pro Woche begrenzt. Die kostenlose Open-Source-Alternative Freefall bringt KI-Steuerung direkt auf deinen Mac (macOS 14+).",
+    "steps": [
+      "Lade Freefall nur über freefall.run oder das echte GitHub-Repo.",
+      "Erlaube in macOS Bedienungshilfen und Bildschirmaufnahme.",
+      "Verbinde ChatGPT, Claude, Gemini oder lokal Ollama.",
+      "Starte per Control + Space im sicheren Dry-Run-Vorschau-Modus.",
+      "Drücke zweimal schnell Escape für den sofortigen Not-Stopp."
+    ],
+    "prompt": "Trag Lena für morgen 10 Uhr in meinen Kalender ein und schreib ihr eine kurze Bestätigungs-Mail",
+    "links": [
+      {
+        "label": "Offizielle Freefall Seite",
+        "url": "https://freefall.run"
+      },
+      {
+        "label": "Verifiziertes GitHub Repo",
+        "url": "https://github.com"
+      }
+    ],
+    "note": "Wichtiger Sicherheitshinweis: Auf GitHub und Fake-Domains (z. B. freefall.site) kursieren bereits nachgemachte Kopien mit Schadcode. Nutze nur die beiden offiziellen Links oben und prüfe vor dem Start den Dry-Run-Modus.",
+    "date": "Dezember 2026"
+  },
+  "segments": [
+    {
+      "startFrame": 1,
+      "endFrame": 404,
+      "text": "*OpenAI* hat gerade *Skydive* gestartet — einen *PC-Autopiloten* für *100 Dollar* im Monat! Bei uns in *Deutschland* brauchst du dafür einen teuren *ChatGPT-Business-Platz* — und selbst dort ist nach *5 Stunden* pro Woche Schluss!",
+      "cues": [
+        {
+          "frame": 1,
+          "text": "*OpenAI* hat gerade"
+        },
+        {
+          "frame": 37,
+          "text": "*Skydive* gestartet —"
+        },
+        {
+          "frame": 85,
+          "text": "einen *PC-Autopiloten* für"
+        },
+        {
+          "frame": 136,
+          "text": "*100 Dollar* im Monat!"
+        },
+        {
+          "frame": 198,
+          "text": "Bei uns in *Deutschland*"
+        },
+        {
+          "frame": 222,
+          "text": "brauchst du dafür einen teuren"
+        },
+        {
+          "frame": 264,
+          "text": "*ChatGPT-Business-Platz* —"
+        },
+        {
+          "frame": 319,
+          "text": "und selbst dort ist nach"
+        },
+        {
+          "frame": 348,
+          "text": "*5 Stunden* pro Woche Schluss!"
+        }
+      ]
+    },
+    {
+      "startFrame": 405,
+      "endFrame": 681,
+      "text": "Der kostenlose Open-Source-Klon *Freefall* macht auf deinem *Mac* genau dasselbe für *0 Euro* — ganz ohne *Business-Abo*, ohne *Zeitlimit* und mit freier Wahl zwischen",
+      "cues": [
+        {
+          "frame": 405,
+          "text": "Der kostenlose Open-Source-Klon"
+        },
+        {
+          "frame": 455,
+          "text": "*Freefall* macht auf deinem *Mac*"
+        },
+        {
+          "frame": 505,
+          "text": "genau dasselbe für *0 Euro* —"
+        },
+        {
+          "frame": 573,
+          "text": "ganz ohne *Business-Abo*,"
+        },
+        {
+          "frame": 617,
+          "text": "ohne *Zeitlimit*"
+        },
+        {
+          "frame": 646,
+          "text": "und mit freier Wahl zwischen"
+        }
+      ]
+    },
+    {
+      "startFrame": 682,
+      "endFrame": 862,
+      "text": "*ChatGPT*, *Claude*, *Gemini* oder lokal *Ollama*. Ein Klick auf *Control und Space* reicht.",
+      "cues": [
+        {
+          "frame": 682,
+          "text": "*ChatGPT*,"
+        },
+        {
+          "frame": 718,
+          "text": "*Claude*, *Gemini*"
+        },
+        {
+          "frame": 744,
+          "text": "oder lokal *Ollama*."
+        },
+        {
+          "frame": 797,
+          "text": "Ein Klick auf"
+        },
+        {
+          "frame": 814,
+          "text": "*Control und Space* reicht."
+        }
+      ]
+    },
+    {
+      "startFrame": 863,
+      "endFrame": 1131,
+      "text": "Du sagst, was zu tun ist, und *Freefall* beantwortet *Mails*, trägt *Termine* ein oder sortiert *Dateien* im *Hintergrund*, während deine *eigene Maus* komplett *frei* bleibt.",
+      "cues": [
+        {
+          "frame": 863,
+          "text": "Du sagst, was zu tun ist,"
+        },
+        {
+          "frame": 902,
+          "text": "und *Freefall* beantwortet *Mails*,"
+        },
+        {
+          "frame": 963,
+          "text": "trägt *Termine* ein"
+        },
+        {
+          "frame": 988,
+          "text": "oder sortiert *Dateien*"
+        },
+        {
+          "frame": 1024,
+          "text": "im *Hintergrund*,"
+        },
+        {
+          "frame": 1048,
+          "text": "während deine *eigene Maus*"
+        },
+        {
+          "frame": 1085,
+          "text": "komplett *frei* bleibt."
+        }
+      ]
+    },
+    {
+      "startFrame": 1132,
+      "endFrame": 1406,
+      "text": "Aber *Achtung*! Auf *GitHub* kursieren bereits *Fake-Kopien* mit Schadcode. Nutze nur das geprüfte *Original* mit *Vorschau-Modus* und dem *zweimal Escape*- *Sofortstopp*.",
+      "cues": [
+        {
+          "frame": 1132,
+          "text": "Aber *Achtung*!"
+        },
+        {
+          "frame": 1159,
+          "text": "Auf *GitHub* kursieren bereits"
+        },
+        {
+          "frame": 1195,
+          "text": "*Fake-Kopien* mit Schadcode."
+        },
+        {
+          "frame": 1252,
+          "text": "Nutze nur das geprüfte *Original*"
+        },
+        {
+          "frame": 1304,
+          "text": "mit *Vorschau-Modus*"
+        },
+        {
+          "frame": 1335,
+          "text": "und dem *zweimal Escape*-"
+        },
+        {
+          "frame": 1374,
+          "text": "*Sofortstopp*."
+        }
+      ]
+    },
+    {
+      "startFrame": 1407,
+      "endFrame": 1544,
+      "text": "Kommentiere jetzt *SKYDIVE* für den direkten Link und meinen besten Startbefehl.",
+      "cues": [
+        {
+          "frame": 1407,
+          "text": "Kommentiere jetzt *SKYDIVE* für den direkten Link und meinen besten Startbefehl."
+        }
+      ]
+    }
+  ]
+}
