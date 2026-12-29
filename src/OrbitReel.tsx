@@ -12,33 +12,25 @@ import {
   Decor,
   LiveVisualStage,
   Overlay,
-  starts,
+  outroStart,
   durationInFrames,
   sounds,
 } from "./components/LiveVisualStage";
 
-import { icons, Sparkles, SlidersHorizontal } from "lucide-react";
-import { useId } from "react";
-
 function CardIcon({ brand, icon }: { brand: string; icon: string }) {
-  const id = "gold-" + useId().replace(/:/g, "");
   if (!brand)
     return (
       <Img
         src={staticFile("icons/" + icon + ".png")}
-        style={{ width: 56, height: 56, display: "block", margin: "auto" }}
+        style={{
+          width: 56,
+          height: 56,
+          objectFit: "contain",
+          display: "block",
+          margin: "auto",
+        }}
       />
     );
-  const name = icon
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-  const Icon =
-    name === "Sliders"
-      ? SlidersHorizontal
-      : Object.hasOwn(icons, name)
-        ? icons[name as keyof typeof icons]
-        : Sparkles;
   return (
     <div
       style={{
@@ -54,36 +46,17 @@ function CardIcon({ brand, icon }: { brand: string; icon: string }) {
         border: "1px solid rgba(212,175,55,0.45)",
       }}
     >
-      {brand ? (
-        <Img
-          src={staticFile("brands/" + brand + ".svg")}
-          style={{ width: 46, height: 46 }}
-        />
-      ) : (
-        <Icon size={44} strokeWidth={2.2} color={"url(#" + id + ")"}>
-          <defs>
-            <linearGradient
-              id={id}
-              gradientUnits="userSpaceOnUse"
-              x1="5"
-              y1="2"
-              x2="18"
-              y2="22"
-            >
-              <stop stopColor="#FFF1B8" />
-              <stop offset="0.55" stopColor="#D4AF37" />
-              <stop offset="1" stopColor="#9A7418" />
-            </linearGradient>
-          </defs>
-        </Icon>
-      )}
+      <Img
+        src={staticFile("brands/" + brand + ".svg")}
+        style={{ width: 56, height: 56 }}
+      />
     </div>
   );
 }
 export function OrbitReel() {
   const mask = "linear-gradient(to bottom, black 78%, transparent 100%)";
   const f = useCurrentFrame();
-  const pointStart = starts[3];
+  const pointStart = outroStart;
   return (
     <AbsoluteFill
       style={{

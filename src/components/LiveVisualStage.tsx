@@ -1,6 +1,6 @@
 import "@fontsource/playfair-display/800.css";
 import type { CSSProperties, ReactNode } from "react";
-import { Img, interpolate, staticFile } from "remotion";
+import { Img, staticFile } from "remotion";
 export const gold = "#F5D061";
 export const box: CSSProperties = {
   border: "2px solid #F5D061",
@@ -56,7 +56,7 @@ export function Decor({ f }: { f: number }) {
   );
 }
 import data from "../data/episode.json";
-import { ArrowUp, FileText } from "lucide-react";
+import { ArrowUp, CircleCheck, FileText } from "lucide-react";
 
 const maskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
 const panel = {
@@ -64,17 +64,6 @@ const panel = {
   background: "linear-gradient(145deg,#322919,#100e0b 66%)",
   textAlign: "center",
 } as const;
-function valuePill(gain: boolean): CSSProperties {
-  return {
-    color: gain ? "#FFFFFF" : "#FF5A5A",
-    background: "rgba(25,20,10,0.9)",
-    border: "1.5px solid rgba(245,208,97,0.45)",
-    borderRadius: 14,
-    backdropFilter: "blur(12px)",
-    boxShadow: "0 9px 23px #0009,inset 0 2px #ffffff18",
-  };
-}
-
 function mark(s: string) {
   return s.split("*").map((v, i) =>
     i % 2 ? (
@@ -87,172 +76,78 @@ function mark(s: string) {
   );
 }
 type IconRenderer = React.ComponentType<{ brand: string; icon: string }>;
-function FreefallDrop({ size = 64 }: { size?: number }) {
-  return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        margin: "auto",
-        display: "grid",
-        placeItems: "center",
-        filter: "drop-shadow(0 6px 6px #0009) drop-shadow(0 0 12px #f5d06155)",
-      }}
-    >
-      <div
-        style={{
-          width: "72%",
-          height: "72%",
-          transform: "translateY(9%) rotate(-45deg)",
-          borderRadius: "55% 9% 55% 55%",
-          background:
-            "radial-gradient(ellipse at 38% 18%,white 2%,transparent 17%),radial-gradient(ellipse at 35% 36%,#ffffff 0%,#dce4ed 17%,#748194 36%,#2c3039 49%,#b77a1b 54%,#ffe593 64%,#fff5ce 69%,#ac7018 79%)",
-          boxShadow: "inset 2px 3px 4px #fff,inset -3px -3px 5px #ffdc84",
-          position: "relative",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            inset: "8% 12% 39% 7%",
-            borderRadius: "70% 8% 80% 10%",
-            background: "linear-gradient(165deg,#fff 5%,#fff1 70%)",
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-function FreefallLogo({ hero = false }: { hero?: boolean }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        flexDirection: hero ? "column" : "row",
-        gap: 12,
-        whiteSpace: "nowrap",
-      }}
-    >
-      {hero && <FreefallDrop size={156} />}
-      {!hero && <FreefallDrop size={96} />}
-      <div style={{ textAlign: "center" }}>
-        <div
-          style={{
-            fontSize: 42,
-            fontWeight: 900,
-            letterSpacing: 2,
-            color: "#F5D061",
-            lineHeight: 1.1,
-            textShadow: "0 2px 3px black",
-          }}
-        >
-          FREEFALL
-        </div>
-        <div
-          style={{
-            ...valuePill(true),
-            fontSize: 25,
-            padding: "3px 12px",
-            marginTop: 5,
-          }}
-        >
-          0 € · Open Source
-        </div>
-      </div>
-    </div>
-  );
-}
-function Duel() {
-  return (
-    <>
-      {[false, true].map((free) => {
-        const accent = free ? gold : "#FF5A5A";
-        return (
-          <div key={String(free)}>
-            {layer(
-              free ? 765 : 315,
-              401,
-              <>
-                {free ? (
-                  <FreefallLogo hero />
-                ) : (
-                  <>
-                    <div style={{ height: 168 }}>{logo("openai", 146)}</div>
-                    <div
-                      style={{
-                        fontSize: 42,
-                        lineHeight: 1.1,
-                        letterSpacing: -1,
-                      }}
-                    >
-                      OpenAI Skydive
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 25,
-                        marginTop: 5,
-                        padding: "4px 12px",
-                      }}
-                    >
-                      ChatGPT
-                    </div>
-                  </>
-                )}
-                <div
-                  style={{
-                    margin: "26px auto 8px",
-                    height: 2,
-                    width: 310,
-                    background: accent + "55",
-                  }}
-                />
-                <div
-                  style={{ fontSize: 78, lineHeight: 1.2, letterSpacing: -3 }}
-                >
-                  {free ? "0 €" : "100 $"}
-                </div>
-                <div style={{ fontSize: 36, color: free ? "white" : accent }}>
-                  {free ? "Mac-Autopilot" : "/ Business"}
-                </div>
-              </>,
-              "",
-              {
-                color: accent,
-                textAlign: "center",
-                width: 418,
-                height: 488,
-                paddingTop: 21,
-                boxSizing: "border-box",
-                borderRadius: 32,
-                border: "2px solid " + accent + "bf",
-                background:
-                  "radial-gradient(ellipse at top," +
-                  (free ? "#493716" : "#46191d") +
-                  ",#141211 80%)",
-                boxShadow:
-                  "inset 0 2px 3px #ffffff30,0 12px 30px #000b,0 0 26px " +
-                  accent +
-                  "22",
-              },
-            )}
-          </div>
-        );
-      })}
-      {layer(
-        540,
-        730,
-        <>
-          Läuft mit: {logo("openai", 72)}
-          {logo("claude", 72)}
-          {logo("gemini", 72)}
-        </>,
-        "",
-        { ...row, fontSize: 32, gap: 44 },
-      )}
-    </>
-  );
-}
+import {
+  Mail,
+  MessageCircle,
+  Notebook,
+  MousePointer2,
+  Mic,
+  Sparkles,
+  TriangleAlert,
+  MousePointerClick,
+} from "lucide-react";
+import { TransitionSeries, linearTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
+
+import { useCurrentFrame, Sequence } from "remotion";
+// Absolute word onsets in frames, measured against voiceover.mp3.
+const captions: [number, string][][] = [
+  [],
+  [
+    [1, "Bezahlte *Diktier-Apps* im Abo"],
+    [50, "kannst du ab heute *kündigen*,"],
+    [103, "denn *Claude* schreibt jetzt"],
+    [134, "*kostenlos* in fast jedem Programm"],
+    [193, "*direkt* für dich mit."],
+  ],
+  [
+    [238, "Und so *schaltest* du das"],
+    [275, "in *10 Sekunden* frei."],
+    [331, "Öffne die *Claude Desktop* App,"],
+    [386, "gehe in die *Einstellungen*"],
+    [417, "unter *Desktop-App*"],
+    [449, "und schalte *Quick Write* ein."],
+  ],
+  [
+    [503, "Danach *klickst* du in ein"],
+    [532, "beliebiges *Textfeld*,"],
+    [573, "egal ob *E-Mail*,"],
+    [608, "*Chat* oder Notiz,"],
+    [651, "hältst am Mac die rechte *Command-*"],
+    [700, "oder unter *Windows*"],
+    [731, "die rechte *Steuerungstaste* gedrückt"],
+    [785, "und *sprichst* einfach los."],
+  ],
+  [
+    [831, "Selbst wenn du dich *verhaspelst*,"],
+    [898, "streicht die *KI* alle"],
+    [929, "*Füllwörter* wie „ähm“"],
+    [970, "*komplett* raus"],
+    [1000, "und setzt *Satzzeichen*"],
+    [1044, "völlig *selbstständig*."],
+  ],
+  [
+    [1088, "Und mit *Option* oder *Shift*"],
+    [1128, "wird aus einem kurzen *Zuruf*"],
+    [1177, "sofort ein fertiger *Profi-Befehl*."],
+    [1249, "Ganz ohne *Tippen*."],
+  ],
+];
+const timeline = [0, ...captions.slice(1).map((scene) => scene[0][0]), 1284];
+export const outroStart = timeline[6];
+export const durationInFrames = 1458;
+export const sounds: [number, string, number][] = [
+  [1, "pop", 0.18],
+  [6, "pop", 0.18],
+  [11, "pop", 0.18],
+  [timeline[2] + 231, "click", 0.22],
+  [timeline[3] + 165, "click", 0.18],
+  [timeline[4] + 97, "whoosh", 0.21],
+  [timeline[5] + 54, "pop", 0.18],
+];
+const sceneTime = (f: number, s: number) => f - timeline[s];
+const cueAt = (f: number, s: number) =>
+  captions[s].filter(([at]) => at <= f).at(-1)!;
 function Cards({ hero, CardIcon }: { hero: boolean; CardIcon: IconRenderer }) {
   return (
     <>
@@ -267,14 +162,7 @@ function Cards({ hero, CardIcon }: { hero: boolean; CardIcon: IconRenderer }) {
                   ? 830 + Math.abs(i - 1) * 42
                   : 310 + Math.floor(i / 2) * 290,
                 <>
-                  {i === 1 ? (
-                    <FreefallDrop />
-                  ) : (
-                    <CardIcon
-                      brand={brand}
-                      icon={["", "", "", "", "kalender-3d", "uhr"][i] || icon}
-                    />
-                  )}
+                  <CardIcon brand={brand} icon={icon} />
                   <div style={{ fontSize: hero ? 36 : 34, margin: "14px 0" }}>
                     {title}
                   </div>
@@ -306,57 +194,15 @@ function Cards({ hero, CardIcon }: { hero: boolean; CardIcon: IconRenderer }) {
 }
 export const fps = 30;
 
-export const durationInFrames = data.segments[5].endFrame + 1;
-export const starts = [
-  0,
-  ...data.segments.map((segment) => segment.startFrame),
-];
-export const sceneLength = (s: number) =>
-  (starts[s + 1] ?? durationInFrames) - starts[s];
-const sceneTime = (f: number, s: number) => f - starts[s];
-const captions = [
-  [],
-  ...data.segments.map((segment) => segment.cues.map((c) => c.text)),
-];
-const cuts = [
-  [],
-  ...data.segments.map((segment) =>
-    segment.cues.map((c) => c.frame - segment.startFrame),
-  ),
-];
-export const modelClicks = [0, 36, 52, 88];
-export const escapePresses = [215, 229];
-export const sounds: [number, string, number][] = [
-  [starts[1] + 84, "pop", 0.21],
-  [starts[1] + 197, "hit", 0.22],
-  [starts[1] + 318, "click", 0.21],
-  [starts[2], "whoosh", 0.21],
-  ...modelClicks.map((offset): [number, string, number] => [
-    starts[3] + offset,
-    "click",
-    0.19,
-  ]),
-  [starts[3] + 132, "pop", 0.18],
-  [starts[5] + 6, "hit", 0.21],
-  ...escapePresses.map((offset): [number, string, number] => [
-    starts[5] + offset + 6,
-    "click",
-    0.24,
-  ]),
-  [starts[6] + 26, "chime", 0.18],
-];
-const cueIndex = (f: number, s: number) =>
-  cuts[s].filter((n) => n <= sceneTime(f, s)).length - 1;
-const captionAt = (f: number, s: number) => captions[s][cueIndex(f, s)];
 export function Overlay({ frame: f }: { frame: number }) {
-  const s = starts.filter((a) => a <= f).length - 1,
+  const s = timeline.filter((a) => a <= f).length - 1,
     t = sceneTime(f, s);
   const line = <div style={{ background: gold, width: 138, height: 2 }} />;
   return (
     <>
       {layer(
         540,
-        91,
+        f ? 91 : 306,
         <>
           {line}
           {data.tag.toUpperCase()}
@@ -373,11 +219,14 @@ export function Overlay({ frame: f }: { frame: number }) {
           fontSize: 39,
         },
       )}
-      {layer(887, 163, "@updaite_ki", "", { fontSize: 31, color: gold })}
+      {layer(887, f ? 163 : 378, data.handle, "", {
+        fontSize: 31,
+        color: gold,
+      })}
       {!f ? (
         layer(
           540,
-          1630,
+          1550,
           <Img
             src={staticFile("avatar.png")}
             style={{ width: 680, maskImage }}
@@ -390,7 +239,7 @@ export function Overlay({ frame: f }: { frame: number }) {
           {layer(
             341,
             1600,
-            captionAt(f, s)
+            cueAt(f, s)[1]
               .replace(/\[[^\]]*\]/g, "")
               .split("*")
               .map((v, i) =>
@@ -405,8 +254,7 @@ export function Overlay({ frame: f }: { frame: number }) {
                       border: "4px solid " + gold,
                       padding: "0 12px 5px",
                       borderRadius: 17,
-                      transform:
-                        "scale(" + pulse(t - cuts[s][cueIndex(f, s)]) + ")",
+                      transform: "scale(" + pulse(f - cueAt(f, s)[0]) + ")",
                     }}
                   >
                     {v}
@@ -473,7 +321,10 @@ function Keys({ value }: { value: string }) {
   );
 }
 function Comment({ t }: { t: number }) {
-  const value = "SKYDIVE".slice(0, Math.floor(p(t - 19, 21) * 7));
+  const value = data.keyword.slice(
+    0,
+    Math.floor(p(t - 19, 21) * data.keyword.length),
+  );
   return layer(
     320,
     1570,
@@ -517,15 +368,765 @@ function Comment({ t }: { t: number }) {
     { width: 560, fontSize: 32 },
   );
 }
+import { Lottie } from "@remotion/lottie";
+const red = "#FF5A5A";
+const logo = (width: number) => (
+  <Img src={staticFile("brands/claude.svg")} style={{ width, height: width }} />
+);
+const pill = (label: string, color = gold) => (
+  <div
+    style={{
+      ...glow,
+      color,
+      fontSize: 40,
+      padding: "20px 44px",
+      borderRadius: 90,
+    }}
+  >
+    {mark(label)}
+  </div>
+);
+function Hero() {
+  return (
+    <>
+      {layer(
+        540,
+        330,
+        <>
+          {mark(data.headline.replace(" ", "\n"))}
+          <div style={{ fontSize: 42, letterSpacing: 0, marginTop: 18 }}>
+            {data.subHeadline}
+          </div>
+        </>,
+        "",
+        {
+          fontSize: 88,
+          textAlign: "center",
+          whiteSpace: "pre",
+          letterSpacing: -3,
+          lineHeight: 1.08,
+        },
+      )}
+      {layer(
+        540,
+        635,
+        <>
+          {logo(158)}
+          <div
+            style={{
+              ...panel,
+              fontSize: 40,
+              padding: "24px 58px",
+              position: "relative",
+            }}
+          >
+            Diktier-Abo<div style={{ color: "#ccc" }}>12 €/Monat</div>
+            <div
+              style={{
+                position: "absolute",
+                inset: "50% -18px auto",
+                height: 12,
+                background: red,
+                transform: "rotate(-19deg)",
+                borderRadius: 10,
+              }}
+            />
+          </div>
+        </>,
+        "",
+        { ...row, gap: 68 },
+      )}
+      {layer(540, 852, pill("0 € · *Ab Free-Plan*", "white"))}
+    </>
+  );
+}
+function LottieBadge({ src }: { src: string }) {
+  const Icon = src.includes("alert")
+    ? TriangleAlert
+    : src.includes("check")
+      ? CircleCheck
+      : src.includes("click")
+        ? MousePointerClick
+        : Sparkles;
+  const color = Icon === TriangleAlert ? red : gold;
+  const animationData = {
+    v: "5.7.4",
+    fr: 30,
+    ip: 0,
+    op: 40,
+    w: 100,
+    h: 100,
+    assets: [],
+    layers: [
+      {
+        ty: 4,
+        ind: 1,
+        ip: 0,
+        op: 40,
+        st: 0,
+        sr: 1,
+        ks: {
+          o: { a: 0, k: 100 },
+          r: { a: 0, k: 0 },
+          p: { a: 0, k: [50, 50] },
+          a: { a: 0, k: [0, 0] },
+          s: {
+            a: 1,
+            k: [
+              {
+                t: 0,
+                s: [65, 65],
+                e: [100, 100],
+                i: { x: [0.4, 0.4], y: [1, 1] },
+                o: { x: [0.4, 0.4], y: [0, 0] },
+              },
+              { t: 40, s: [100, 100] },
+            ],
+          },
+        },
+        shapes: [
+          { ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [96, 96] } },
+          {
+            ty: "st",
+            c: { a: 0, k: [1, 0.8, 0.4, 1] },
+            o: { a: 0, k: 65 },
+            w: { a: 0, k: 3 },
+            lc: 1,
+            lj: 1,
+          },
+        ],
+      },
+    ],
+  };
+  return (
+    <div
+      style={{
+        width: 100,
+        height: 100,
+        display: "grid",
+        placeItems: "center",
+        position: "relative",
+      }}
+    >
+      <Lottie
+        animationData={animationData}
+        loop
+        style={{ position: "absolute", inset: 0 }}
+      />
+      <Icon size={48} color={color} />
+    </div>
+  );
+}
+function Apps({ t }: { t: number }) {
+  return (
+    <>
+      <div style={{ ...row, gap: 16 }}>
+        {[
+          ["Wispr", "12 €/Mo"],
+          ["Diktier-Pro", "15 €/Mo"],
+          ["Abo-App", "9 €/Mo"],
+        ].map(([name, price], i) => (
+          <div
+            key={name}
+            style={{
+              ...tile,
+              flex: 1,
+              padding: "13px 0",
+              textAlign: "center",
+              fontSize: 32,
+              color: red,
+              background: "#321b1c",
+              borderColor: "#a43e3e",
+              position: "relative",
+            }}
+          >
+            {name}
+            <div style={{ fontSize: 37 }}>{price}</div>
+            <div
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "5%",
+                width: "90%",
+                height: 7,
+                borderRadius: 6,
+                background: red,
+                boxShadow: "0 2px 3px #210202",
+                transformOrigin: "left",
+                transform:
+                  "translateY(42px) rotate(-20deg) scaleX(" +
+                  p(t - i * 5, 12) +
+                  ")",
+              }}
+            />
+          </div>
+        ))}
+      </div>
+      {[Mail, MessageCircle, Notebook].map((Icon, i) => {
+        const msg = [
+          "Angebot geht heute raus",
+          "Bin gleich am Bahnhof",
+          "Steuer-Belege morgen sortieren",
+        ][i];
+        return (
+          <div
+            key={msg}
+            style={{
+              ...tile,
+              ...row,
+              justifyContent: "start",
+              gap: 32,
+              margin: "18px 0",
+              height: 130,
+              transform: "scale(" + (0.94 + 0.06 * enter(t - i * 5)) + ")",
+            }}
+          >
+            <div
+              style={{
+                background: ["#eb443a", "#28b763", "#efbc29"][i],
+                padding: 22,
+                borderRadius: 30,
+                boxShadow: "inset 0 5px 9px #fff8,0 8px 12px #0009",
+                display: "flex",
+              }}
+            >
+              <Icon size={64} />
+            </div>
+            <div>
+              <div style={label}>{["E-Mail", "Chat", "Notizen"][i]}</div>
+              {msg.slice(0, Math.ceil(msg.length * p(t - 12, 52)))}
+              <span style={{ color: gold, opacity: t % 30 < 18 ? 1 : 0 }}>
+                |
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+const label: CSSProperties = { fontSize: 28, color: gold, marginBottom: 10 };
+
+import {
+  Settings2,
+  UserRound,
+  LockKeyhole,
+  Blocks,
+  Monitor,
+  ChevronDown,
+  Plus,
+  CodeXml,
+  BriefcaseBusiness,
+  MessageSquare,
+} from "lucide-react";
+const mutedText: CSSProperties = {
+  fontSize: 26,
+  fontWeight: 700,
+  color: "#bcbab5",
+  marginTop: 12,
+};
+function Settings({ t: frame }: { t: number }) {
+  const t = frame - 133;
+  const move = p(t - 40, 54);
+  const travel = move * move * (3 - 2 * move);
+  const clicked = p(t - 98, 8);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "315px 1fr",
+        height: 783,
+        overflow: "hidden",
+        borderRadius: "0 0 40px 40px",
+        position: "relative",
+      }}
+    >
+      <div
+        style={{
+          background: "#222221",
+          borderRight: "2px solid #373735",
+          padding: "60px 17px",
+        }}
+      >
+        <div style={{ fontSize: 34, margin: "0 10px 49px" }}>Einstellungen</div>
+        {[Settings2, UserRound, LockKeyhole, Blocks, Monitor].map((Icon, i) => (
+          <div
+            key={i}
+            style={{
+              ...row,
+              justifyContent: "start",
+              fontSize: 28,
+              gap: 16,
+              fontWeight: i === 4 ? 800 : 700,
+              color: i === 4 ? "white" : "#ceccc7",
+              background: i === 4 ? "#41413f" : "transparent",
+              padding: "23px 15px",
+              borderRadius: 18,
+              marginBottom: 12,
+            }}
+          >
+            <Icon size={34} strokeWidth={1.8} />
+            {
+              [
+                "Allgemein",
+                "Konto",
+                "Datenschutz",
+                "Funktionen",
+                "Desktop-App",
+              ][i]
+            }
+          </div>
+        ))}
+      </div>
+      <div style={{ padding: "56px 36px" }}>
+        <div style={{ ...row, justifyContent: "start", fontSize: 30, gap: 16 }}>
+          {logo(48)} Desktop-App
+        </div>
+        <div style={{ fontSize: 49, letterSpacing: -2, marginTop: 57 }}>
+          Schnellschreiben
+        </div>
+        <div style={{ ...mutedText, marginBottom: 42 }}>
+          auf Englisch: Quick Write
+        </div>
+        {[
+          ["Überall diktieren", "Taste halten und sprechen"],
+          ["Diktat bereinigen", "Ohne Ähms und Fehler"],
+        ].map(([title, hint], i) => {
+          const progress = i ? 1 : clicked;
+          return (
+            <div
+              key={title}
+              style={{ ...row, height: 172, borderTop: "2px solid #41413f" }}
+            >
+              <div style={{ fontSize: 34, letterSpacing: -0.8 }}>
+                {title}
+                <div style={mutedText}>{hint}</div>
+              </div>
+              <div
+                role="switch"
+                aria-label={title}
+                aria-checked={progress > 0.5}
+                style={{
+                  background: progress > 0.5 ? "#cf704d" : "#565653",
+                  padding: 6,
+                  width: 94,
+                  borderRadius: 60,
+                  flexShrink: 0,
+                  boxShadow:
+                    !i && t >= 98 && t < 119
+                      ? "0 0 0 " +
+                        (t - 98) +
+                        "px rgba(245,208,97," +
+                        0.5 * (1 - p(t - 98, 21)) +
+                        ")"
+                      : "none",
+                }}
+              >
+                <div
+                  style={{
+                    width: 46,
+                    height: 46,
+                    background: "white",
+                    borderRadius: 50,
+                    boxShadow: "0 2px 6px #0005",
+                    transform: "translateX(" + 48 * progress + "px)",
+                  }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {layer(
+        256 + 612 * travel,
+        550 - 113 * travel,
+        <MousePointer2
+          size={72}
+          color="#111"
+          fill="white"
+          style={{ filter: "drop-shadow(0 3px 4px #0009)" }}
+        />,
+        "scale(" + (1 - 0.18 * Math.sin(Math.PI * p(t - 94, 10))) + ")",
+      )}
+    </div>
+  );
+}
+function KeyboardDemo({ t }: { t: number }) {
+  return (
+    <>
+      <div style={{ ...glow, ...row, height: 100, marginBottom: 36 }}>
+        <Mic size={56} color={gold} />
+        {repeat(39, (i) => (
+          <div
+            style={{
+              background: gold,
+              width: 7,
+              borderRadius: 9,
+              height:
+                t < 165
+                  ? 6
+                  : 14 +
+                    78 *
+                      Math.abs(
+                        Math.sin(t * 0.14 + i * 0.7) * Math.sin(i * 0.08),
+                      ),
+            }}
+          />
+        ))}
+      </div>
+      {["fn control option command", "Strg Win Alt AltGr Fn Strg"].map(
+        (keys, i) => (
+          <div key={keys} style={{ marginTop: 36 }}>
+            <div style={label}>{i ? "Windows" : "Mac"}</div>
+            <div
+              style={{
+                ...row,
+                background: "linear-gradient(#fafafa,#86898e)",
+                padding: 17,
+                borderRadius: 24,
+              }}
+            >
+              {keys.split(" ").map((k, j, arr) => {
+                const active = j === arr.length - 1 && t >= 165;
+                return (
+                  <div
+                    key={j}
+                    style={{
+                      flex: k.length + 3,
+                      textAlign: "center",
+                      fontSize: 31,
+                      padding: "24px 0",
+                      borderRadius: 14,
+                      background: active
+                        ? gold
+                        : "linear-gradient(#41444a,#18191b)",
+                      color: active ? ink : "white",
+                      boxShadow: active ? "0 0 26px gold" : "0 6px #101010",
+                    }}
+                  >
+                    {k}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ),
+      )}
+    </>
+  );
+}
+
+function Correction({ t }: { t: number }) {
+  const scan = 100 * p(t - 20, 230);
+  const glowColor = "rgba(245,208,97,0.22)";
+  const strike = (word: string) => (
+    <span style={{ textDecoration: "line-through 6px " + red }}>{word}</span>
+  );
+  const column: CSSProperties = {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    width: "50%",
+    boxSizing: "border-box",
+    padding: "56px 36px",
+    fontSize: 44,
+    lineHeight: 1.45,
+    letterSpacing: -1,
+  };
+  return (
+    <div
+      style={{
+        ...tile,
+        position: "relative",
+        height: 538,
+        overflow: "hidden",
+        background: "linear-gradient(120deg,#241a1c,#15120d 50%,#282312)",
+        borderColor: glowColor,
+      }}
+    >
+      <div
+        style={{
+          ...column,
+          left: 0,
+          color: "#ddd",
+          clipPath: "inset(0 " + Math.max(0, 100 - 2 * scan) + "% 0 0)",
+        }}
+      >
+        <div style={{ ...label, color: red, marginBottom: 34 }}>Gesprochen</div>
+        {strike("Ähm,")} {strike("also,")}
+        <br />
+        schickst du
+        <br />
+        mir {strike("äh")} morgen
+        <br />
+        den Vertrag?
+      </div>
+      <div
+        style={{
+          ...column,
+          right: 0,
+          opacity: p(t - 45, 50),
+        }}
+      >
+        <div style={{ ...label, marginBottom: 34 }}>Korrigiert</div>
+        Schickst du
+        <br />
+        mir <span style={{ color: gold }}>morgen</span>
+        <br />
+        den Vertrag<span style={{ color: gold }}>?</span>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: scan + "%",
+          width: 6,
+          background: gold,
+          boxShadow: `0 0 8px 3px ${gold}, 0 0 52px 14px ${glowColor}`,
+          transform: "translateX(-50%)",
+        }}
+      />
+    </div>
+  );
+}
+
+function Prompt({ t }: { t: number }) {
+  const dictation = "Plane meinen Städtetrip Rom.";
+  const expanded =
+    "Erstelle einen 3-Tage-Reiseplan für Rom. Gruppiere die Ziele nach Vierteln und ergänze für jeden Tag einen Geheimtipp und eine Restaurantempfehlung.";
+  const text =
+    t < 54
+      ? dictation.slice(0, Math.ceil(dictation.length * p(t, 32)))
+      : expanded.slice(0, Math.ceil(expanded.length * p(t - 54, 76)));
+  return (
+    <div style={{ padding: "52px 40px 0" }}>
+      <div
+        style={{
+          ...row,
+          background: "#302d29",
+          border: "2px solid #846747",
+          borderRadius: 70,
+          padding: "22px 24px",
+          boxShadow: "0 14px 36px #0007",
+          fontSize: 29,
+          letterSpacing: -0.6,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            background: "#652f29",
+            padding: 14,
+            borderRadius: 60,
+          }}
+        >
+          <Mic size={36} color={gold} />
+        </div>
+        <div>
+          <span style={{ color: gold }}>Du sagst: </span>
+          {dictation}
+        </div>
+        <div style={{ ...row, gap: 6, height: 60 }}>
+          {repeat(11, (i) => (
+            <div
+              style={{
+                width: 6,
+                borderRadius: 6,
+                background: gold,
+                height:
+                  10 +
+                  42 *
+                    Math.abs(
+                      Math.sin(t * 0.16 + i * 0.87) * Math.sin(i * 0.32),
+                    ),
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      <div
+        style={{
+          ...row,
+          width: "fit-content",
+          margin: "52px auto 32px",
+          background: "#232322",
+          borderRadius: 48,
+          padding: 7,
+          border: "1px solid #444",
+        }}
+      >
+        {[MessageSquare, BriefcaseBusiness, CodeXml].map((Icon, i) => (
+          <div
+            key={i}
+            style={{
+              ...row,
+              background: i ? "transparent" : "#464542",
+              padding: "14px 26px",
+              borderRadius: 40,
+              fontSize: 29,
+              color: i ? "#c7c5c0" : "white",
+            }}
+          >
+            <Icon size={31} />
+            {["Chat", "Cowork", "Code"][i]}
+          </div>
+        ))}
+      </div>
+      <div
+        style={{
+          background: "#30302e",
+          border: "2px solid #555551",
+          borderRadius: 38,
+          padding: 34,
+          height: 408,
+          boxSizing: "border-box",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          boxShadow: "0 16px 38px #0005",
+        }}
+      >
+        <div
+          style={{
+            fontSize: 35,
+            lineHeight: 1.42,
+            fontWeight: 700,
+            letterSpacing: -0.5,
+            background: t >= 43 && t < 54 ? "#735337" : "transparent",
+          }}
+        >
+          {text}
+          <span style={{ color: gold, opacity: t % 30 < 19 ? 1 : 0 }}>|</span>
+        </div>
+        <div style={row}>
+          <Plus size={44} />
+          <div style={{ ...row, gap: 24 }}>
+            <div
+              style={{
+                ...row,
+                fontSize: 28,
+                background: "#3c3c39",
+                borderRadius: 34,
+                padding: "12px 19px",
+              }}
+            >
+              Opus 5.6 <ChevronDown size={29} />
+            </div>
+            <div
+              style={{
+                background: "#cf704d",
+                borderRadius: 20,
+                padding: 12,
+                display: "flex",
+              }}
+            >
+              <ArrowUp size={42} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+function Scene({ s }: { s: number }) {
+  const t = useCurrentFrame();
+  const desktop = s === 1 || s === 4;
+  const Content = [Apps, Settings, KeyboardDemo, Correction, Prompt][s];
+  const step = [
+    "",
+    "1. Quick Write einschalten",
+    "2. Rechte Taste halten & reden",
+    "3. Ähms & Fehler automatisch weg",
+    "4. Zuruf wird zum Profi-Prompt",
+  ][s];
+  return (
+    <>
+      {layer(
+        540,
+        463,
+        <>
+          <div
+            style={{
+              ...row,
+              borderBottom: "2px solid #444",
+              padding: "25px 38px",
+              fontSize: 26,
+              color: "#ccc",
+            }}
+          >
+            <div style={row}>
+              {["#ff6258", "#ffbf31", "#28c940"].map((background) => (
+                <div
+                  key={background}
+                  style={{
+                    width: 24,
+                    height: 24,
+                    borderRadius: 20,
+                    background,
+                  }}
+                />
+              ))}
+            </div>
+            {desktop && (
+              <div style={{ ...row, fontSize: 29 }}>{logo(37)} Claude</div>
+            )}
+            Fiktives Beispiel
+          </div>
+          {desktop ? (
+            <Content t={t} />
+          ) : (
+            <div style={{ padding: "20px 45px" }}>
+              <div style={{ ...row, marginBottom: 14, fontSize: 48 }}>
+                {
+                  [
+                    "Überall diktieren",
+                    "Quick Write",
+                    "Rechte Taste halten",
+                    "Automatische Korrektur",
+                    "Profi-Prompt",
+                  ][s]
+                }
+                <LottieBadge
+                  src={
+                    "lottie/" +
+                    [
+                      t < 45 ? "alert" : "sparkle",
+                      "click",
+                      "click",
+                      "check",
+                      "sparkle",
+                    ][s] +
+                    ".json"
+                  }
+                />
+              </div>
+              <Content t={t} />
+            </div>
+          )}
+        </>,
+        "scale(" + (1 + 0.012 * p(t, 250)) + ")",
+        {
+          width: 942,
+          height: 866,
+          background: desktop ? "#191919" : "#141414",
+          border: "2px solid #555",
+          borderRadius: 42,
+          boxShadow: "0 28px 72px #000b",
+          fontSize: 38,
+        },
+      )}
+      {step && layer(540, 1002, pill(step, s % 2 ? gold : "white"))}
+    </>
+  );
+}
 export function LiveVisualStage({
-  frame: f,
+  frame,
   CardIcon,
 }: {
   frame: number;
   CardIcon: IconRenderer;
 }) {
-  const s = starts.filter((a) => a <= f).length - 1,
-    t = sceneTime(f, s);
   return (
     <div
       style={{
@@ -534,644 +1135,34 @@ export function LiveVisualStage({
         overflow: "hidden",
       }}
     >
-      {s === 0 && (
-        <>
-          {layer(
-            540,
-            91,
-            <>
-              {data.headline.replaceAll("*", "")}
-              <div style={{ color: gold, fontSize: 47 }}>
-                {data.subHeadline.replaceAll("*", "")}
-              </div>
-            </>,
-            "",
-            {
-              textAlign: "center",
-              fontSize: 51,
-              whiteSpace: "nowrap",
-              letterSpacing: -2,
-              lineHeight: 1.16,
-            },
-          )}
-
-          <Studio s={0} t={0} />
-        </>
-      )}
-      {f > 0 && f < starts[6] && <Studio s={s} t={t} />}
-      {s === 6 && (
+      {!frame ? (
+        <Hero />
+      ) : frame >= timeline[6] ? (
         <>
           {layer(540, 72, mark(data.outroTitle), "", { fontSize: 49 })}
           <Cards hero={false} CardIcon={CardIcon} />
         </>
+      ) : (
+        <Sequence from={1}>
+          <TransitionSeries>
+            {timeline.slice(1, 6).flatMap((start, s) => [
+              s > 0 ? (
+                <TransitionSeries.Transition
+                  key={"cut" + s}
+                  presentation={fade()}
+                  timing={linearTiming({ durationInFrames: 10 })}
+                />
+              ) : null,
+              <TransitionSeries.Sequence
+                key={s}
+                durationInFrames={timeline[s + 2] - start + (s === 4 ? 0 : 10)}
+              >
+                <Scene s={s} />
+              </TransitionSeries.Sequence>,
+            ])}
+          </TransitionSeries>
+        </Sequence>
       )}
     </div>
-  );
-}
-function logo(name = "openai", size = 125) {
-  return (
-    <Img
-      src={staticFile("brands/" + name + ".svg")}
-      style={{
-        width: size,
-        height: size,
-        filter: "drop-shadow(0 0 24px #fff3)",
-      }}
-    />
-  );
-}
-function pill(label: string, good = true, size = 38) {
-  return (
-    <div
-      style={{
-        ...valuePill(good),
-        padding: "14px 28px",
-        fontWeight: 800,
-        fontSize: Math.max(28, size),
-        boxShadow: "0 0 28px rgba(245,208,97,0.28)",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {label}
-    </div>
-  );
-}
-import {
-  Folder,
-  Mail,
-  CalendarDays,
-  MousePointer2,
-  LockKeyhole,
-  ShieldCheck,
-  TriangleAlert,
-} from "lucide-react";
-const surface: CSSProperties = {
-  background: "linear-gradient(145deg,#38393e,#191a1f)",
-  border: "2px solid #ffffff36",
-  borderRadius: 28,
-  boxShadow: "0 24px 44px #000b,inset 0 2px #ffffff19",
-  padding: 26,
-  fontSize: 36,
-};
-function Studio({ s, t }: { s: number; t: number }) {
-  const events = [
-    [0],
-    [0, 84, 197, 318],
-    [0, 50, 130, 212],
-    [...modelClicks, 132],
-    [0, 70, 100, 138, 154, 170, 190],
-    [0, 120, ...escapePresses],
-  ];
-  const age = t - Math.max(...events[s].filter((n) => n <= t));
-  const flash = 1 - p(age, 25),
-    float = Math.sin(t / 14) * 9;
-  const zoom = interpolate(t, [0, sceneLength(s)], [1, 1.12]);
-  const red = "#FF5A5A";
-  const shadow = "drop-shadow(0 22px 14px #000b)";
-  const mouse = (x: number, y: number) =>
-    layer(
-      x,
-      y + float,
-      <div
-        style={{
-          width: 126,
-          height: 205,
-          borderRadius: "50% 50% 45% 45%",
-          background:
-            "radial-gradient(ellipse at 38% 30%,white 20%,#e2e4e9 59%,#888e97 74%)",
-          boxShadow:
-            "inset 2px 3px 6px white,0 6px 1px #999,0 " +
-            (32 - float) +
-            "px 24px #000b",
-          textAlign: "center",
-          color: "#b2b5bc",
-          fontSize: 47,
-        }}
-      >
-        │
-      </div>,
-      "rotate(23deg)",
-    );
-  const cursor = (x: number, y: number) =>
-    layer(
-      x + float,
-      y,
-      <MousePointer2 size={72} fill={gold} color="#352400" />,
-      "scale(" + pulse(age) + ")",
-      { filter: "drop-shadow(0 0 " + (6 + flash * 30) + "px #ffcd55)" },
-    );
-  const models = ["ChatGPT", "Claude", "Gemini", "Ollama"];
-  const selected = modelClicks.filter((x) => x <= t).length - 1;
-  const remaining = 1 - p(t - 318, 60);
-  const minutes = Math.ceil(300 * remaining);
-  const clock = [Math.floor(minutes / 60), minutes % 60]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
-  const warning: CSSProperties = {
-    ...valuePill(false),
-    background: "radial-gradient(ellipse at top,#571818,#210d10 78%)",
-    border: "3px solid #ff5a5a",
-    borderRadius: 36,
-    textAlign: "center",
-    padding: "38px 44px",
-    boxShadow:
-      "inset 0 3px 6px #ffaaaa66,0 12px 0 #661518,0 20px 75px #ff303065",
-  };
-  const command = (text: string, y: number) =>
-    layer(540, y, text, "", {
-      ...surface,
-      borderColor: gold,
-      color: gold,
-      fontSize: 40,
-      boxShadow: "0 0 40px #ffc64230,0 20px 34px #0009",
-    });
-  return layer(
-    540,
-    s ? 540 : 615,
-    <>
-      <div
-        style={{
-          ...row,
-          padding: s >= 2 ? "4px 26px" : "20px 30px",
-          fontSize: 26,
-          background: "#303034",
-          borderRadius: "34px 34px 0 0",
-        }}
-      >
-        <div style={{ letterSpacing: 6, color: red }}>
-          ●<span style={{ color: "#ffbd46" }}>●</span>
-          <span style={{ color: "#32c654" }}>●</span>
-        </div>
-        {s >= 2 ? <FreefallLogo /> : s ? "Posteingang" : "Arbeitsbereich"}
-        {pill("Fiktives Beispiel", true, 20)}
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          display: s ? "block" : "none",
-          top: 101,
-          bottom: 0,
-          width: 116,
-          background: "#ffffff08",
-          borderRight: "1px solid #ffffff1c",
-          textAlign: "center",
-          paddingTop: 60,
-        }}
-      >
-        {[Mail, CalendarDays, Folder].map((Icon, i) => (
-          <div key={i} style={{ marginBottom: 48 }}>
-            <Icon size={48} color={["#76bcff", "#ff8585", "#74bcff"][i]} />
-          </div>
-        ))}
-      </div>
-      <div style={{ position: "absolute", inset: "0 0 0 -72px" }}>
-        {" "}
-        {s === 0 ? (
-          <Duel />
-        ) : (
-          repeat(6, (i) =>
-            layer(
-              600,
-              166 + i * 110,
-              <>
-                <Mail color="#88caff" size={40} />
-                <span>
-                  {
-                    [
-                      "Lena Berger",
-                      "Team",
-                      "Reiseplanung",
-                      "Alex",
-                      "Rechnung",
-                      "Entwürfe",
-                    ][i]
-                  }
-                </span>
-                <span style={{ marginLeft: "auto" }}>0{9 - i}:15</span>
-              </>,
-              "",
-              {
-                ...row,
-                width: 710,
-                fontSize: 27,
-                paddingBottom: 24,
-                borderBottom: "2px solid #ffffff35",
-                opacity: 0.15,
-              },
-            ),
-          )
-        )}
-        {s >= 2 &&
-          s !== 3 &&
-          layer(540, 890, "FREEFALL · ⌃ Control + Space", "", {
-            ...surface,
-            fontSize: 35,
-            padding: "14px 32px",
-            color: gold,
-            borderColor: gold,
-          })}
-        {s === 1 &&
-          (t < 84 ? (
-            <>
-              {layer(
-                540,
-                406 + float,
-                logo("openai", 324),
-                "scale(" + (1 + 0.12 * p(t, 84)) + ")",
-              )}
-              {command("OpenAI Skydive · PC-Autopilot", 712)}
-            </>
-          ) : t < 197 ? (
-            <>
-              {layer(540, 248 + float, logo("openai", 146))}
-              {layer(
-                540,
-                567,
-                <>
-                  <div style={{ fontSize: 42 }}>OpenAI Skydive</div>
-                  <div
-                    style={{
-                      fontSize: 155,
-                      letterSpacing: -7,
-                      lineHeight: 1.24,
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    -{Math.round(100 * p(t - 84, 21))} $
-                  </div>
-                  <div style={{ fontSize: 48 }}>/ Monat</div>
-                </>,
-                "scale(" + pulse(t - 84) * pulse(t - 135) + ")",
-                { ...warning, width: 580 },
-              )}
-            </>
-          ) : t < 318 ? (
-            <>
-              {layer(
-                540,
-                411 + float,
-                <>
-                  <LockKeyhole
-                    size={122}
-                    style={{ filter: "drop-shadow(0 0 20px #ff4040aa)" }}
-                  />
-                  <div style={{ fontSize: 49 }}>Pro-Tarife in DE gesperrt</div>
-                  <div
-                    style={{
-                      fontSize: 43,
-                      borderTop: "2px solid #ff5a5a77",
-                      marginTop: 20,
-                      paddingTop: 20,
-                    }}
-                  >
-                    Nur ChatGPT Business
-                  </div>
-                </>,
-                "scale(" + pulse(t - 197) + ")",
-                warning,
-              )}
-              {layer(
-                540,
-                739,
-                pill("-100 $ / Monat", false, 55),
-                "scale(" + pulse(t - 263) + ")",
-              )}
-            </>
-          ) : (
-            <>
-              {layer(540, 233, logo("openai", 138))}
-              {layer(
-                540,
-                573,
-                <>
-                  <div style={{ fontSize: 54 }}>Max. 5 Std./Woche</div>
-                  <div
-                    style={{
-                      height: 32,
-                      margin: "32px 0",
-                      borderRadius: 16,
-                      overflow: "hidden",
-                      background: "#100608",
-                      border: "2px solid #a03737",
-                    }}
-                  >
-                    <div
-                      style={{
-                        height: "100%",
-                        width: remaining * 100 + "%",
-                        background: red,
-                        boxShadow: "0 0 24px #ff5050",
-                      }}
-                    />
-                  </div>
-                  <div
-                    style={{
-                      fontSize: minutes ? 116 : 65,
-                      height: 148,
-                      display: "grid",
-                      placeItems: "center",
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    {minutes ? clock : "00:00 · Schluss!"}
-                  </div>
-                </>,
-                "scale(" + pulse(t - 378) + ")",
-                { ...warning, width: 624 },
-              )}
-            </>
-          ))}
-        {s === 2 && (
-          <>
-            {layer(
-              540,
-              335 + float,
-              <FreefallLogo />,
-              "scale(" +
-                (1.85 + 0.11 * p(t, 50) + 0.05 * Math.sin(t / 16)) +
-                ")",
-            )}
-            {layer(
-              540,
-              570,
-              pill("0 € · Kein Business-Abo", true, 46),
-              "scale(" + pulse(t - 130) * pulse(t - 182) + ")",
-            )}
-            {layer(
-              540,
-              732,
-              pill("∞ Ohne Zeitlimit", true, 48),
-              "scale(" + pulse(t - 212) + ")",
-            )}
-          </>
-        )}
-        {s === 3 && (
-          <>
-            {layer(
-              540,
-              195,
-              pill(
-                "Bildschirmaufnahme & Bedienungshilfen " +
-                  (t >= 52 ? "✓" : "○"),
-                true,
-                31,
-              ),
-            )}
-            {command("FREEFALL · ⌃ Control + Space", 331)}
-            {layer(
-              540,
-              634,
-              models.map((m, i) => (
-                <div
-                  key={m}
-                  style={{
-                    ...row,
-                    width: 485,
-                    padding: "8px 16px",
-                    borderRadius: 18,
-                    background: selected === i ? "#63502c" : "transparent",
-                    justifyContent: "start",
-                    gap: 6,
-                  }}
-                >
-                  {i < 3 ? (
-                    logo(["openai", "claude", "gemini"][i], 62)
-                  ) : (
-                    <span style={{ width: 62 }}>◎</span>
-                  )}
-                  {m}
-                  {selected === i && (
-                    <MousePointer2
-                      size={54}
-                      fill={gold}
-                      color="#352400"
-                      style={{
-                        marginLeft: "auto",
-                        transform: "scale(" + pulse(age) + ")",
-                        filter: "drop-shadow(0 0 8px #ffcd55)",
-                      }}
-                    />
-                  )}
-                </div>
-              )),
-              "",
-              { ...surface, display: "grid", gap: 6, padding: 18 },
-            )}
-          </>
-        )}
-        {s === 4 && (
-          <>
-            {layer(
-              550,
-              250,
-              <>
-                <Mail size={85} fill="#308ee7" /> An Lena
-                <br />
-                {"Hallo Lena, morgen 10:00 ✓".slice(
-                  0,
-                  Math.floor(p(t, 100) * 26),
-                )}
-                │
-              </>,
-              "",
-              {
-                ...surface,
-                width: 680,
-                background: "#e7f2ff",
-                color: "#123761",
-              },
-            )}
-            {layer(
-              330,
-              535,
-              <>
-                <div
-                  style={{ background: "#cd3b3b", color: "white", padding: 9 }}
-                >
-                  Morgen
-                </div>
-                {t >= 100 ? "10:00" : "–"}
-              </>,
-              "rotate(-6deg)",
-              {
-                ...surface,
-                padding: 0,
-                width: 232,
-                textAlign: "center",
-                fontSize: 52,
-                background: "white",
-                color: "#232329",
-                overflow: "hidden",
-              },
-            )}
-            {repeat(3, (i) =>
-              layer(
-                524 + i * 48 + (222 - i * 48) * p(t - 138 - i * 16, 20),
-                486 - 85 * Math.sin(Math.PI * p(t - 138 - i * 16, 20)),
-                "PDF",
-                "rotate(" + i * 9 + "deg)",
-                {
-                  ...surface,
-                  padding: 16,
-                  background: "white",
-                  color: red,
-                  fontSize: 24,
-                },
-              ),
-            )}
-            {layer(
-              753,
-              548,
-              <Folder size={220} fill="#459ce9" color="#8aceff" />,
-              "",
-              { filter: shadow },
-            )}
-            {mouse(335 + 110 * Math.sin(t / 35), 720)}
-            {layer(
-              703,
-              743,
-              pill(
-                t > 190 ? "3 Aufgaben erledigt ✓" : "Deine Maus frei",
-                true,
-                31,
-              ),
-            )}
-            {cursor(
-              t < 100 ? 320 + 410 * p(t, 100) : 350 + 434 * p(t - 104, 35),
-              t < 100 ? 318 : 555,
-            )}
-          </>
-        )}
-        {s === 5 && (
-          <>
-            {t < 120 ? (
-              <>
-                {layer(540, 205, pill("✓ freefall.run"))}
-                {layer(
-                  540,
-                  416,
-                  <>
-                    <TriangleAlert
-                      size={88}
-                      style={{ display: "block", margin: "0 auto 10px" }}
-                    />
-                    Fake-Repo blockiert
-                    <div style={{ fontSize: 38 }}>freefall.site</div>
-                  </>,
-                  "scale(" + enter(t) + ")",
-                  {
-                    ...valuePill(false),
-                    fontSize: 51,
-                    textAlign: "center",
-                    padding: "28px 54px",
-                    boxShadow: "0 0 52px #ff41415c",
-                  },
-                )}
-              </>
-            ) : (
-              layer(
-                540,
-                364,
-                <>
-                  <ShieldCheck
-                    size={176}
-                    strokeWidth={1.6}
-                    fill="#503912"
-                    style={{
-                      display: "block",
-                      margin: "0 auto 14px",
-                      filter: "drop-shadow(0 0 22px #ffc52c88)",
-                    }}
-                  />
-                  ✓ Original geprüft
-                  <div style={{ fontSize: 34, color: "white", marginTop: 15 }}>
-                    Vorschau-Modus &amp; 2× ESC Stopp aktiv
-                  </div>
-                </>,
-                "scale(" + pulse(t - 120) + ")",
-                {
-                  ...valuePill(true),
-                  borderRadius: 34,
-                  color: gold,
-                  border: "2px solid #f5d061",
-                  fontSize: 60,
-                  textAlign: "center",
-                  padding: "34px 42px",
-                  boxShadow: "inset 0 0 50px #f5d06129,0 0 60px #ffc44066",
-                },
-              )
-            )}
-            {repeat(2, (i) => {
-              const down = Math.sin(Math.PI * p(t - escapePresses[i], 12));
-              return layer(
-                403 + i * 274,
-                689 + float + down * 13,
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: "6px 12px 24px",
-                    display: "grid",
-                    placeItems: "center",
-                    background: "linear-gradient(145deg,#404046,#141416 70%)",
-                    borderRadius: 19,
-                    border: "2px solid #77777e",
-                    fontSize: 54,
-                    textShadow: "0 3px 3px black",
-                    boxShadow: "inset 0 4px 12px #0007",
-                  }}
-                >
-                  ESC
-                </div>,
-                "perspective(550px) rotateX(17deg) scale(" +
-                  enter(t - 70) +
-                  ")",
-                {
-                  width: 180,
-                  height: 150,
-                  borderRadius: 24,
-                  background:
-                    "conic-gradient(from 45deg,#39393e,#141415 25%,#29292d 25%,#111113 50%,#57575c 50%,#333339 75%,#93939a 75%,#54545a)",
-                  boxShadow: "0 14px 0 #09090b, 0 24px 40px rgba(0,0,0,0.9)",
-                  filter:
-                    "drop-shadow(0 0 " +
-                    down * 28 +
-                    "px rgba(245,208,97," +
-                    down +
-                    "))",
-                  outline: "3px solid rgba(245,208,97," + down + ")",
-                },
-              );
-            })}
-          </>
-        )}
-        {s > 0 &&
-          flash > 0 &&
-          repeat(24, (i) =>
-            layer(
-              540 + 420 * Math.cos(i * 4) * (1 - flash),
-              472 + 340 * Math.sin(i * 4) * (1 - flash),
-              "✦",
-              "",
-              {
-                color: gold,
-                fontSize: 26,
-                opacity: flash,
-                textShadow: "0 0 14px #ffc255",
-              },
-            ),
-          )}
-      </div>{" "}
-    </>,
-    "scale(" + (s ? zoom : 1) + ")",
-    {
-      width: 940,
-      boxSizing: "border-box",
-      height: s ? 950 : 820,
-      background: "#141414",
-      border: "2px solid rgba(245,208,97,0.35)",
-      borderRadius: 36,
-      overflow: "hidden",
-      boxShadow: "0 30px 80px rgba(0,0,0,0.9)",
-    },
   );
 }
