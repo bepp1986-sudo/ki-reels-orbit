@@ -1,70 +1,70 @@
 {
-  "tag": "CLAUDE QUICK WRITE",
+  "tag": "2027 KI-PLANER",
   "handle": "@updaite_ki",
-  "headline": "DIKTIER-APPS *KÜNDIGEN*",
-  "subHeadline": "Claude schreibt überall gratis",
-  "keyword": "DIKTAT",
-  "outroTitle": "Dein *Sprach-Turbolader*",
+  "headline": "DEIN 2027 *KI-PLANER*",
+  "subHeadline": "Mit 1 Prompt in Claude & ChatGPT",
+  "keyword": "2027",
+  "outroTitle": "Dein *2027* Erfolgs-System",
   "cards": [
     {
       "brand": "claude",
       "icon": "",
-      "title": "Claude Quick Write",
-      "description": "Ab *Free-Plan* kostenlos"
+      "title": "Claude Artifacts",
+      "description": "Baut die *klickbare* App"
     },
     {
-      "brand": "",
-      "icon": "senden",
-      "title": "Überall nutzbar",
-      "description": "Mail, Chat & *Notizen*"
-    },
-    {
-      "brand": "",
-      "icon": "mischpult-3d",
-      "title": "Rechte Taste",
-      "description": "*Command* oder *Strg* halten"
+      "brand": "openai",
+      "icon": "",
+      "title": "ChatGPT Canvas",
+      "description": "Klappt *genauso* kostenlos"
     },
     {
       "brand": "",
       "icon": "lupe-gold",
-      "title": "Ähm-Filter",
-      "description": "Streicht *Füllwörter* raus"
+      "title": "5 Setup-Fragen",
+      "description": "Passt sich *exakt* dir an"
     },
     {
       "brand": "",
-      "icon": "dokument",
-      "title": "Profi-Prompts",
-      "description": "Kurzer *Zuruf* wird stark"
+      "icon": "kalender-3d",
+      "title": "Nur 3 Aufgaben",
+      "description": "Fokus statt *20 To-dos*"
     },
     {
       "brand": "",
-      "icon": "mikro",
-      "title": "60 Sprachen",
-      "description": "Kein *Audio* gespeichert"
+      "icon": "rakete-3d",
+      "title": "0–100 Punkte",
+      "description": "Wasser, Schlaf & *Ziele*"
+    },
+    {
+      "brand": "",
+      "icon": "paket",
+      "title": "Startbildschirm",
+      "description": "Wie eine *echte App*"
     }
   ],
   "guide": {
-    "title": "Reden statt tippen mit *Claude Quick Write*",
-    "intro": "Seit dem 17. Dezember 2026 ersetzt Claude bezahlte Diktier-Apps und schreibt per Tastenkürzel direkt in fast jedem Programm auf Mac, Windows und Linux.",
+    "title": "Deinen eigenen *2027 KI-Planer* in 30 Sekunden bauen",
+    "intro": "Mit diesem 5-Fragen-Prompt baut dir Claude (Artifacts) oder ChatGPT (Canvas) deinen eigenen interaktiven Jahresplaner mit 0–100 Punkte-System, Wasser- & Schlaf-Tracker und Fokus auf maximal 3 Aufgaben pro Tag.",
     "steps": [
-      "Claude Desktop App (ab Version 19.28495) öffnen und einloggen.",
-      "Einstellungen > Desktop-App öffnen und Quick Write aktivieren.",
-      "Cursor in E-Mail, Chat, Notiz oder KI-Eingabefeld setzen.",
-      "Rechte Command- (Mac) oder rechte Strg-Taste (Win) halten und reden.",
-      "Für Profi-Umschreiben: Rechts Cmd+Option (Win: Strg+Shift) halten."
+      "Öffne Claude (claude.ai oder die Claude-App) oder ChatGPT im kostenlosen Tarif.",
+      "Kopiere den kompletten 5-Fragen-Prompt unten in einen neuen Chat und schicke ihn ab.",
+      "Beantworte die 5 kurzen Fragen der KI nacheinander ganz normal in deinen eigenen Worten.",
+      "Lass dir dein interaktives Planer-Fenster bauen und passe es per Chat beliebig an (z. B. Schrift größer, Yoga ergänzen).",
+      "Tippe oben rechts auf Teilen -> Link kopieren und lege ihn auf deinen Smartphone-Startbildschirm."
     ],
-    "prompt": "Verwandle meinen kurzen Zuruf in einen klaren, strukturierten und professionellen Befehl mit allen wichtigen Rahmenbedingungen.",
+    "prompt": "Bau mir meinen persönlichen interaktiven Jahresplaner für 2027 als klickbare App im edlen Dark-Mode mit Gold-Akzenten. Stell mir vorher genau 5 kurze Fragen zu meinen wichtigsten Zielen für 2027, meinen täglichen Gewohnheiten (Wasser, Schlaf, Bewegung), meinen größten Hindernissen und wie viel Zeit ich am Tag habe — immer nur eine Frage pro Nachricht! Sobald ich alle 5 Fragen beantwortet habe, baue mir meinen fertigen Planer mit einem 0-bis-100-Punkte-Ring, maximal 3 Tagesaufgaben, Wasser- & Schlaf-Tracker und einer Fortschritts-Ansicht bis Ende 2027.",
     "links": [
       {
-        "label": "Claude Quick Write Anleitung (Anthropic)",
-        "url": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
+        "label": "Claude AI öffnen (kostenlos im Browser oder App)",
+        "url": "https://claude.ai"
       },
       {
-        "label": "Claude Desktop App herunterladen",
-        "url": "https://claude.com/download"
+        "label": "ChatGPT öffnen (kostenlos im Browser oder App)",
+        "url": "https://chatgpt.com"
       }
     ],
-    "note": "Hinweis: Funktioniert kostenlos ab dem Free-Plan (nicht in Team/Enterprise). Passwortfelder und Terminals sind aus Sicherheitsgründen gesperrt.",
-    "date": "Dezember 2026"
+    "note": "Tipp: Wenn du später etwas ändern möchtest, schreib einfach in denselben Chat z. B. „Mach die Schrift größer“ oder „Ersetze Sport durch 15 Minuten Dehnen“.",
+    "date": "Januar 2027"
   }
 }

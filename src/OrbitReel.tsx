@@ -7,13 +7,13 @@ import {
   Sequence,
   staticFile,
   useCurrentFrame,
+  useVideoConfig,
 } from "remotion";
 import {
   Decor,
   LiveVisualStage,
   Overlay,
   outroStart,
-  durationInFrames,
   sounds,
 } from "./components/LiveVisualStage";
 
@@ -57,6 +57,7 @@ export function OrbitReel() {
   const mask = "linear-gradient(to bottom, black 78%, transparent 100%)";
   const f = useCurrentFrame();
   const pointStart = outroStart;
+  const { durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill
       style={{
@@ -68,7 +69,7 @@ export function OrbitReel() {
     >
       <Audio src={staticFile("voiceover.mp3")} volume={1} />
       {sounds.map(([at, name, volume]) => (
-        <Sequence key={at} from={at}>
+        <Sequence key={at} from={at} durationInFrames={name === "pop" ? 3 : 15}>
           <Audio src={staticFile("sounds/" + name + ".wav")} volume={volume} />
         </Sequence>
       ))}

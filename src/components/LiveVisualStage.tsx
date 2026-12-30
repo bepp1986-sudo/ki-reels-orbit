@@ -1,3 +1,4 @@
+import { StudioPhone, IOSKeyboard } from "./StudioPhone";
 import "@fontsource/playfair-display/800.css";
 import type { CSSProperties, ReactNode } from "react";
 import { Img, staticFile } from "remotion";
@@ -56,7 +57,7 @@ export function Decor({ f }: { f: number }) {
   );
 }
 import data from "../data/episode.json";
-import { ArrowUp, CircleCheck, FileText } from "lucide-react";
+import { ArrowUp, FileText } from "lucide-react";
 
 const maskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
 const panel = {
@@ -76,75 +77,109 @@ function mark(s: string) {
   );
 }
 type IconRenderer = React.ComponentType<{ brand: string; icon: string }>;
-import {
-  Mail,
-  MessageCircle,
-  Notebook,
-  MousePointer2,
-  Mic,
-  Sparkles,
-  TriangleAlert,
-  MousePointerClick,
-} from "lucide-react";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 
 import { useCurrentFrame, Sequence } from "remotion";
-// Absolute word onsets in frames, measured against voiceover.mp3.
+import {
+  Menu,
+  ChevronDown,
+  SquarePen,
+  Plus,
+  Mic,
+  Hand,
+  ArrowRight,
+  Share,
+  ChevronLeft,
+  CloudSun,
+  NotebookText,
+  Phone,
+  MessageCircle,
+  Compass,
+  Music,
+  SquarePlus,
+  Copy,
+  X,
+  Check,
+  Moon,
+  Mountain,
+  Mail,
+} from "lucide-react";
+// Word onsets measured on the supplied 44.1 kHz narration, rounded to 30 fps.
 const captions: [number, string][][] = [
   [],
   [
-    [1, "Bezahlte *Diktier-Apps* im Abo"],
-    [50, "kannst du ab heute *kündigen*,"],
-    [103, "denn *Claude* schreibt jetzt"],
-    [134, "*kostenlos* in fast jedem Programm"],
-    [193, "*direkt* für dich mit."],
+    [1, "Ich habe *Claude* gesagt,"],
+    [35, "was ich *2027* erreichen will."],
+    [101, "Und *das hier* hat es mir gebaut."],
+    [169, "Meinen eigenen *interaktiven* Jahresplaner"],
+    [242, "mit Punkten von *0 bis 100*."],
   ],
   [
-    [238, "Und so *schaltest* du das"],
-    [275, "in *10 Sekunden* frei."],
-    [331, "Öffne die *Claude Desktop* App,"],
-    [386, "gehe in die *Einstellungen*"],
-    [417, "unter *Desktop-App*"],
-    [449, "und schalte *Quick Write* ein."],
+    [302, "Und das *Beste*?"],
+    [337, "Den kannst du dir in *2 Minuten*"],
+    [379, "komplett *kostenlos* selber bauen,"],
+    [444, "mit einem einzigen *Prompt*."],
+    [499, "Du öffnest *Claude* oder *ChatGPT*,"],
+    [571, "fügst den *Befehl* ein und"],
   ],
   [
-    [503, "Danach *klickst* du in ein"],
-    [532, "beliebiges *Textfeld*,"],
-    [573, "egal ob *E-Mail*,"],
-    [608, "*Chat* oder Notiz,"],
-    [651, "hältst am Mac die rechte *Command-*"],
-    [700, "oder unter *Windows*"],
-    [731, "die rechte *Steuerungstaste* gedrückt"],
-    [785, "und *sprichst* einfach los."],
+    [609, "die *KI* stellt dir vorher"],
+    [643, "*5 kurze Fragen*."],
+    [691, "Was soll Ende *2027* anders sein?"],
+    [778, "Was hat dich bisher *aufgehalten*?"],
+    [817, "Und wie viel *Zeit* hast du am Tag?"],
   ],
   [
-    [831, "Selbst wenn du dich *verhaspelst*,"],
-    [898, "streicht die *KI* alle"],
-    [929, "*Füllwörter* wie „ähm“"],
-    [970, "*komplett* raus"],
-    [1000, "und setzt *Satzzeichen*"],
-    [1044, "völlig *selbstständig*."],
+    [890, "Danach baut sie dir deinen *fertigen Planer*"],
+    [955, "mit *Wassertracker*,"],
+    [995, "*Schlafanzeige*"],
+    [1019, "und maximal *3 Aufgaben* pro Tag"],
+    [1081, "statt *20 To-dos*."],
   ],
   [
-    [1088, "Und mit *Option* oder *Shift*"],
-    [1128, "wird aus einem kurzen *Zuruf*"],
-    [1177, "sofort ein fertiger *Profi-Befehl*."],
-    [1249, "Ganz ohne *Tippen*."],
+    [1131, "Hast du mal einen Tag *verpasst*,"],
+    [1174, "machst du einfach *weiter*,"],
+    [1201, "ohne bei *null* anzufangen,"],
+  ],
+  [
+    [1244, "und legst ihn dir wie eine *echte App*"],
+    [1307, "auf deinen *Startbildschirm*."],
+    [1352, "Kommentiere *2027*"],
   ],
 ];
-const timeline = [0, ...captions.slice(1).map((scene) => scene[0][0]), 1284];
-export const outroStart = timeline[6];
-export const durationInFrames = 1458;
-export const sounds: [number, string, number][] = [
-  [1, "pop", 0.18],
-  [6, "pop", 0.18],
-  [11, "pop", 0.18],
-  [timeline[2] + 231, "click", 0.22],
-  [timeline[3] + 165, "click", 0.18],
-  [timeline[4] + 97, "whoosh", 0.21],
-  [timeline[5] + 54, "pop", 0.18],
+export const fps = 30;
+export const durationInFrames = Math.ceil((2241792 * fps) / 44100);
+export const outroStart = 1400;
+const timeline = [
+  0,
+  ...captions.slice(1).map((scene) => scene[0][0]),
+  outroStart,
 ];
+// Reuse the planner as a preview before the five walkthrough scenes.
+const shots = [2, 0, 1, 2, 3, 4];
+const animationLengths = [260, 280, 280, 300, 280, 260];
+const at = (shot: number, local: number) =>
+  timeline[shot + 1] +
+  Math.ceil(
+    (local * (timeline[shot + 2] - timeline[shot + 1])) /
+      animationLengths[shot],
+  );
+export const sounds: [number, string, number][] = [];
+for (const tick of [
+  36, 43, 51, 61, 73, 81, 90, 104, 111, 118, 131, 145, 153, 161, 174, 181, 194,
+]) {
+  sounds.push([at(1, tick), "pop", 0.18]);
+}
+sounds.push([at(1, 235), "click", 0.21]);
+for (const shot of [0, 3])
+  for (const tick of [51, 89, 127]) sounds.push([at(shot, tick), "pop", 0.22]);
+sounds.push(
+  [at(4, 94), "pop", 0.19],
+  [at(5, 6), "click", 0.19],
+  [at(5, 109), "click", 0.22],
+  [at(5, 164), "pop", 0.2],
+);
 const sceneTime = (f: number, s: number) => f - timeline[s];
 const cueAt = (f: number, s: number) =>
   captions[s].filter(([at]) => at <= f).at(-1)!;
@@ -162,7 +197,10 @@ function Cards({ hero, CardIcon }: { hero: boolean; CardIcon: IconRenderer }) {
                   ? 830 + Math.abs(i - 1) * 42
                   : 310 + Math.floor(i / 2) * 290,
                 <>
-                  <CardIcon brand={brand} icon={icon} />
+                  <CardIcon
+                    brand={brand}
+                    icon={icon === "rakete-3d" ? "senden" : icon}
+                  />
                   <div style={{ fontSize: hero ? 36 : 34, margin: "14px 0" }}>
                     {title}
                   </div>
@@ -192,7 +230,6 @@ function Cards({ hero, CardIcon }: { hero: boolean; CardIcon: IconRenderer }) {
     </>
   );
 }
-export const fps = 30;
 
 export function Overlay({ frame: f }: { frame: number }) {
   const s = timeline.filter((a) => a <= f).length - 1,
@@ -232,7 +269,7 @@ export function Overlay({ frame: f }: { frame: number }) {
             style={{ width: 680, maskImage }}
           />,
         )
-      ) : s === 6 ? (
+      ) : s === shots.length + 1 ? (
         <Comment t={t} />
       ) : (
         <>
@@ -368,11 +405,6 @@ function Comment({ t }: { t: number }) {
     { width: 560, fontSize: 32 },
   );
 }
-import { Lottie } from "@remotion/lottie";
-const red = "#FF5A5A";
-const logo = (width: number) => (
-  <Img src={staticFile("brands/claude.svg")} style={{ width, height: width }} />
-);
 const pill = (label: string, color = gold) => (
   <div
     style={{
@@ -386,738 +418,635 @@ const pill = (label: string, color = gold) => (
     {mark(label)}
   </div>
 );
+const logos = (
+  <>
+    {["claude", "openai"].map((b) => (
+      <Img
+        key={b}
+        src={staticFile("brands/" + b + ".svg")}
+        style={{ width: 145 }}
+      />
+    ))}
+  </>
+);
 function Hero() {
   return (
     <>
-      {layer(
-        540,
-        330,
-        <>
-          {mark(data.headline.replace(" ", "\n"))}
-          <div style={{ fontSize: 42, letterSpacing: 0, marginTop: 18 }}>
-            {data.subHeadline}
-          </div>
-        </>,
-        "",
-        {
-          fontSize: 88,
-          textAlign: "center",
-          whiteSpace: "pre",
-          letterSpacing: -3,
-          lineHeight: 1.08,
-        },
-      )}
-      {layer(
-        540,
-        635,
-        <>
-          {logo(158)}
-          <div
-            style={{
-              ...panel,
-              fontSize: 40,
-              padding: "24px 58px",
-              position: "relative",
-            }}
-          >
-            Diktier-Abo<div style={{ color: "#ccc" }}>12 €/Monat</div>
-            <div
-              style={{
-                position: "absolute",
-                inset: "50% -18px auto",
-                height: 12,
-                background: red,
-                transform: "rotate(-19deg)",
-                borderRadius: 10,
-              }}
-            />
-          </div>
-        </>,
-        "",
-        { ...row, gap: 68 },
-      )}
-      {layer(540, 852, pill("0 € · *Ab Free-Plan*", "white"))}
+      {layer(540, 303, mark(data.headline.replace(" *", "\n*")), "", {
+        whiteSpace: "pre",
+        fontSize: 88,
+        textAlign: "center",
+        lineHeight: 1.06,
+      })}
+      {layer(540, 453, data.subHeadline, "", { fontSize: 42 })}
+      {layer(540, 630, <>{logos}</>, "", { ...row, gap: 48 })}
+      {layer(540, 827, pill("0 € · *Ohne eine Zeile Code*", "white"))}
     </>
   );
 }
-function LottieBadge({ src }: { src: string }) {
-  const Icon = src.includes("alert")
-    ? TriangleAlert
-    : src.includes("check")
-      ? CircleCheck
-      : src.includes("click")
-        ? MousePointerClick
-        : Sparkles;
-  const color = Icon === TriangleAlert ? red : gold;
-  const animationData = {
-    v: "5.7.4",
-    fr: 30,
-    ip: 0,
-    op: 40,
-    w: 100,
-    h: 100,
-    assets: [],
-    layers: [
-      {
-        ty: 4,
-        ind: 1,
-        ip: 0,
-        op: 40,
-        st: 0,
-        sr: 1,
-        ks: {
-          o: { a: 0, k: 100 },
-          r: { a: 0, k: 0 },
-          p: { a: 0, k: [50, 50] },
-          a: { a: 0, k: [0, 0] },
-          s: {
-            a: 1,
-            k: [
-              {
-                t: 0,
-                s: [65, 65],
-                e: [100, 100],
-                i: { x: [0.4, 0.4], y: [1, 1] },
-                o: { x: [0.4, 0.4], y: [0, 0] },
-              },
-              { t: 40, s: [100, 100] },
-            ],
-          },
-        },
-        shapes: [
-          { ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [96, 96] } },
-          {
-            ty: "st",
-            c: { a: 0, k: [1, 0.8, 0.4, 1] },
-            o: { a: 0, k: 65 },
-            w: { a: 0, k: 3 },
-            lc: 1,
-            lj: 1,
-          },
-        ],
-      },
-    ],
-  };
-  return (
-    <div
-      style={{
-        width: 100,
-        height: 100,
-        display: "grid",
-        placeItems: "center",
-        position: "relative",
-      }}
-    >
-      <Lottie
-        animationData={animationData}
-        loop
-        style={{ position: "absolute", inset: 0 }}
-      />
-      <Icon size={48} color={color} />
-    </div>
-  );
-}
-function Apps({ t }: { t: number }) {
+const orange = "#d97757",
+  blue = "#087cff";
+const flex: CSSProperties = { display: "flex", alignItems: "center", gap: 12 };
+const slab: CSSProperties = {
+  borderRadius: 28,
+  padding: 22,
+  background: "#292929",
+  border: "1px solid #ffffff20",
+};
+const claude = (size: number) => (
+  <Img
+    src={staticFile("brands/claude.svg")}
+    style={{ width: size, height: size }}
+  />
+);
+const send = (
+  <div
+    style={{
+      background: blue,
+      borderRadius: 50,
+      padding: 6,
+      display: "grid",
+      color: "white",
+    }}
+  >
+    <ArrowUp size={36} strokeWidth={3} />
+  </div>
+);
+const prompt =
+  "Bau mir meinen persönlichen Jahresplaner für 2027. Stell mir vorher 5 Fragen...";
+function Chat({ s, t }: { s: number; t: number }) {
+  const typed = prompt.slice(0, Math.floor(p(t - 32, 164) * prompt.length));
+  const sent = t >= 238;
   return (
     <>
-      <div style={{ ...row, gap: 16 }}>
-        {[
-          ["Wispr", "12 €/Mo"],
-          ["Diktier-Pro", "15 €/Mo"],
-          ["Abo-App", "9 €/Mo"],
-        ].map(([name, price], i) => (
-          <div
-            key={name}
-            style={{
-              ...tile,
-              flex: 1,
-              padding: "13px 0",
-              textAlign: "center",
-              fontSize: 32,
-              color: red,
-              background: "#321b1c",
-              borderColor: "#a43e3e",
-              position: "relative",
-            }}
-          >
-            {name}
-            <div style={{ fontSize: 37 }}>{price}</div>
+      <div style={{ ...row, padding: "14px 26px", fontSize: 29 }}>
+        <Menu size={32} />{" "}
+        <div style={flex}>
+          Neuer Chat <ChevronDown />
+        </div>
+        <SquarePen size={31} />
+      </div>
+      {!s ? (
+        <>
+          <div style={{ textAlign: "center", marginTop: 53 }}>
+            {claude(88)}
             <div
               style={{
-                position: "absolute",
-                top: "50%",
-                left: "5%",
-                width: "90%",
-                height: 7,
-                borderRadius: 6,
-                background: red,
-                boxShadow: "0 2px 3px #210202",
-                transformOrigin: "left",
-                transform:
-                  "translateY(42px) rotate(-20deg) scaleX(" +
-                  p(t - i * 5, 12) +
-                  ")",
+                font: "bold 39px Georgia,serif",
+                margin: "15px auto",
+                width: 370,
               }}
+            >
+              Was möchtest du bauen?
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              width: "100%",
+              transform: "translateY(" + (1 - enter(t)) * 380 + "px)",
+            }}
+          >
+            <div
+              style={{
+                ...slab,
+                margin: 15,
+                fontSize: 27,
+                lineHeight: 1.28,
+                background: sent ? "#434343" : "#303030",
+              }}
+            >
+              {typed}
+              {!sent && <span style={{ color: "#59aaff" }}>|</span>}
+              {!sent && (
+                <div style={{ ...row, marginTop: 14 }}>
+                  <Plus size={32} />
+                  <span style={{ fontSize: 21, color: "#ccc" }}>
+                    Sonnet <ChevronDown size={17} />
+                  </span>
+                  {send}
+                </div>
+              )}
+            </div>
+            <IOSKeyboard
+              activeKey={sent ? undefined : typed.at(-1)?.toUpperCase()}
             />
           </div>
-        ))}
-      </div>
-      {[Mail, MessageCircle, Notebook].map((Icon, i) => {
-        const msg = [
-          "Angebot geht heute raus",
-          "Bin gleich am Bahnhof",
-          "Steuer-Belege morgen sortieren",
-        ][i];
-        return (
-          <div
-            key={msg}
-            style={{
-              ...tile,
-              ...row,
-              justifyContent: "start",
-              gap: 32,
-              margin: "18px 0",
-              height: 130,
-              transform: "scale(" + (0.94 + 0.06 * enter(t - i * 5)) + ")",
-            }}
-          >
-            <div
-              style={{
-                background: ["#eb443a", "#28b763", "#efbc29"][i],
-                padding: 22,
-                borderRadius: 30,
-                boxShadow: "inset 0 5px 9px #fff8,0 8px 12px #0009",
-                display: "flex",
-              }}
-            >
-              <Icon size={64} />
-            </div>
-            <div>
-              <div style={label}>{["E-Mail", "Chat", "Notizen"][i]}</div>
-              {msg.slice(0, Math.ceil(msg.length * p(t - 12, 52)))}
-              <span style={{ color: gold, opacity: t % 30 < 18 ? 1 : 0 }}>
-                |
-              </span>
-            </div>
-          </div>
-        );
-      })}
-    </>
-  );
-}
-const label: CSSProperties = { fontSize: 28, color: gold, marginBottom: 10 };
-
-import {
-  Settings2,
-  UserRound,
-  LockKeyhole,
-  Blocks,
-  Monitor,
-  ChevronDown,
-  Plus,
-  CodeXml,
-  BriefcaseBusiness,
-  MessageSquare,
-} from "lucide-react";
-const mutedText: CSSProperties = {
-  fontSize: 26,
-  fontWeight: 700,
-  color: "#bcbab5",
-  marginTop: 12,
-};
-function Settings({ t: frame }: { t: number }) {
-  const t = frame - 133;
-  const move = p(t - 40, 54);
-  const travel = move * move * (3 - 2 * move);
-  const clicked = p(t - 98, 8);
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "315px 1fr",
-        height: 783,
-        overflow: "hidden",
-        borderRadius: "0 0 40px 40px",
-        position: "relative",
-      }}
-    >
-      <div
-        style={{
-          background: "#222221",
-          borderRight: "2px solid #373735",
-          padding: "60px 17px",
-        }}
-      >
-        <div style={{ fontSize: 34, margin: "0 10px 49px" }}>Einstellungen</div>
-        {[Settings2, UserRound, LockKeyhole, Blocks, Monitor].map((Icon, i) => (
-          <div
-            key={i}
-            style={{
-              ...row,
-              justifyContent: "start",
-              fontSize: 28,
-              gap: 16,
-              fontWeight: i === 4 ? 800 : 700,
-              color: i === 4 ? "white" : "#ceccc7",
-              background: i === 4 ? "#41413f" : "transparent",
-              padding: "23px 15px",
-              borderRadius: 18,
-              marginBottom: 12,
-            }}
-          >
-            <Icon size={34} strokeWidth={1.8} />
-            {
-              [
-                "Allgemein",
-                "Konto",
-                "Datenschutz",
-                "Funktionen",
-                "Desktop-App",
-              ][i]
-            }
-          </div>
-        ))}
-      </div>
-      <div style={{ padding: "56px 36px" }}>
-        <div style={{ ...row, justifyContent: "start", fontSize: 30, gap: 16 }}>
-          {logo(48)} Desktop-App
-        </div>
-        <div style={{ fontSize: 49, letterSpacing: -2, marginTop: 57 }}>
-          Schnellschreiben
-        </div>
-        <div style={{ ...mutedText, marginBottom: 42 }}>
-          auf Englisch: Quick Write
-        </div>
-        {[
-          ["Überall diktieren", "Taste halten und sprechen"],
-          ["Diktat bereinigen", "Ohne Ähms und Fehler"],
-        ].map(([title, hint], i) => {
-          const progress = i ? 1 : clicked;
-          return (
-            <div
-              key={title}
-              style={{ ...row, height: 172, borderTop: "2px solid #41413f" }}
-            >
-              <div style={{ fontSize: 34, letterSpacing: -0.8 }}>
-                {title}
-                <div style={mutedText}>{hint}</div>
-              </div>
+          {t > 202 &&
+            !sent &&
+            layer(
+              464,
+              611,
+              <Hand size={82} fill="#ffcc9b" stroke="#925335" />,
+              "rotate(-26deg) scale(" + (1 - 0.2 * p(t - 225)) + ")",
+              { opacity: enter(t - 202) },
+            )}
+        </>
+      ) : (
+        <>
+          <div style={{ padding: "30px 24px", fontSize: 29, lineHeight: 1.35 }}>
+            <div style={{ ...flex, marginBottom: 26 }}>{claude(48)} Claude</div>
+            {[
+              "Was soll Ende 2027 anders sein?",
+              "Was hat dich bisher aufgehalten?",
+              "Wie viel Zeit hast du am Tag?",
+            ].map((q, i) => (
               <div
-                role="switch"
-                aria-label={title}
-                aria-checked={progress > 0.5}
+                key={q}
                 style={{
-                  background: progress > 0.5 ? "#cf704d" : "#565653",
-                  padding: 6,
-                  width: 94,
-                  borderRadius: 60,
-                  flexShrink: 0,
-                  boxShadow:
-                    !i && t >= 98 && t < 119
-                      ? "0 0 0 " +
-                        (t - 98) +
-                        "px rgba(245,208,97," +
-                        0.5 * (1 - p(t - 98, 21)) +
-                        ")"
-                      : "none",
+                  ...slab,
+                  marginBottom: 18,
+                  width: 428,
+                  transformOrigin: "bottom left",
+                  transform: "scale(" + enter(t - [73, 157, 205][i]) + ")",
                 }}
               >
-                <div
-                  style={{
-                    width: 46,
-                    height: 46,
-                    background: "white",
-                    borderRadius: 50,
-                    boxShadow: "0 2px 6px #0005",
-                    transform: "translateX(" + 48 * progress + "px)",
-                  }}
-                />
+                {i + 1}. {q}
               </div>
-            </div>
-          );
-        })}
-      </div>
-      {layer(
-        256 + 612 * travel,
-        550 - 113 * travel,
-        <MousePointer2
-          size={72}
-          color="#111"
-          fill="white"
-          style={{ filter: "drop-shadow(0 3px 4px #0009)" }}
-        />,
-        "scale(" + (1 - 0.18 * Math.sin(Math.PI * p(t - 94, 10))) + ")",
-      )}
-    </div>
-  );
-}
-function KeyboardDemo({ t }: { t: number }) {
-  return (
-    <>
-      <div style={{ ...glow, ...row, height: 100, marginBottom: 36 }}>
-        <Mic size={56} color={gold} />
-        {repeat(39, (i) => (
-          <div
-            style={{
-              background: gold,
-              width: 7,
-              borderRadius: 9,
-              height:
-                t < 165
-                  ? 6
-                  : 14 +
-                    78 *
-                      Math.abs(
-                        Math.sin(t * 0.14 + i * 0.7) * Math.sin(i * 0.08),
-                      ),
-            }}
-          />
-        ))}
-      </div>
-      {["fn control option command", "Strg Win Alt AltGr Fn Strg"].map(
-        (keys, i) => (
-          <div key={keys} style={{ marginTop: 36 }}>
-            <div style={label}>{i ? "Windows" : "Mac"}</div>
+            ))}
             <div
               style={{
-                ...row,
-                background: "linear-gradient(#fafafa,#86898e)",
-                padding: 17,
-                borderRadius: 24,
+                ...slab,
+                marginLeft: 48,
+                background: "#eeeae4",
+                color: "#222",
+                transformOrigin: "bottom right",
+                transform: "scale(" + enter(t - 239) + ")",
               }}
             >
-              {keys.split(" ").map((k, j, arr) => {
-                const active = j === arr.length - 1 && t >= 165;
-                return (
-                  <div
-                    key={j}
-                    style={{
-                      flex: k.length + 3,
-                      textAlign: "center",
-                      fontSize: 31,
-                      padding: "24px 0",
-                      borderRadius: 14,
-                      background: active
-                        ? gold
-                        : "linear-gradient(#41444a,#18191b)",
-                      color: active ? ink : "white",
-                      boxShadow: active ? "0 0 26px gold" : "0 6px #101010",
-                    }}
-                  >
-                    {k}
-                  </div>
-                );
-              })}
+              Ich will fitter sein, 12 Bücher lesen und 30 Min. am Tag nutzen.
             </div>
           </div>
-        ),
+          <div style={{ ...slab, ...row, margin: 18, color: "#bbb" }}>
+            <Plus />
+            Antworten …<Mic />
+          </div>
+        </>
       )}
     </>
   );
 }
-
-function Correction({ t }: { t: number }) {
-  const scan = 100 * p(t - 20, 230);
-  const glowColor = "rgba(245,208,97,0.22)";
-  const strike = (word: string) => (
-    <span style={{ textDecoration: "line-through 6px " + red }}>{word}</span>
-  );
-  const column: CSSProperties = {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    width: "50%",
-    boxSizing: "border-box",
-    padding: "56px 36px",
-    fontSize: 44,
-    lineHeight: 1.45,
-    letterSpacing: -1,
-  };
+function Artifact({ s, t }: { s: number; t: number }) {
+  const a = s === 2 ? p(t - 18, 128) : 1,
+    n = Math.round(100 * a),
+    edit = s === 3 ? enter(t - 91) : 0;
   return (
     <div
       style={{
-        ...tile,
-        position: "relative",
-        height: 538,
-        overflow: "hidden",
-        background: "linear-gradient(120deg,#241a1c,#15120d 50%,#282312)",
-        borderColor: glowColor,
+        padding: "0 20px",
+        transform: "translateX(" + (s === 2 ? 100 * (1 - enter(t)) : 0) + "%)",
       }}
     >
-      <div
-        style={{
-          ...column,
-          left: 0,
-          color: "#ddd",
-          clipPath: "inset(0 " + Math.max(0, 100 - 2 * scan) + "% 0 0)",
-        }}
-      >
-        <div style={{ ...label, color: red, marginBottom: 34 }}>Gesprochen</div>
-        {strike("Ähm,")} {strike("also,")}
-        <br />
-        schickst du
-        <br />
-        mir {strike("äh")} morgen
-        <br />
-        den Vertrag?
+      <div style={{ ...row, fontSize: 31, padding: "14px 0 26px" }}>
+        <ChevronLeft size={35} />
+        Mein 2027 Planer
+        <Share size={31} />
       </div>
-      <div
-        style={{
-          ...column,
-          right: 0,
-          opacity: p(t - 45, 50),
-        }}
-      >
-        <div style={{ ...label, marginBottom: 34 }}>Korrigiert</div>
-        Schickst du
-        <br />
-        mir <span style={{ color: gold }}>morgen</span>
-        <br />
-        den Vertrag<span style={{ color: gold }}>?</span>
+      <div style={{ ...flex, color: orange, fontSize: 21 }}>
+        {claude(32)} Claude · Artifact
       </div>
+      {s !== 3 ? (
+        <div
+          style={{
+            position: "relative",
+            height: 277,
+            margin: "15px 0",
+            textAlign: "center",
+          }}
+        >
+          <svg width="276" height="276">
+            <defs>
+              <linearGradient id="sun">
+                <stop stopColor="#ff8d31" />
+                <stop offset="1" stopColor={gold} />
+              </linearGradient>
+            </defs>
+            {["#39332c", "url(#sun)"].map((c, i) => (
+              <circle
+                key={c}
+                cx={138}
+                cy={138}
+                r={124}
+                stroke={c}
+                fill="none"
+                strokeWidth={17}
+                strokeLinecap="round"
+                pathLength={100}
+                strokeDasharray={i ? n + " 100" : undefined}
+                transform="rotate(-90 138 138)"
+              />
+            ))}
+            <g
+              textAnchor="middle"
+              style={{ fontVariantNumeric: "tabular-nums" }}
+            >
+              <text
+                x={138}
+                y={122}
+                dominantBaseline="central"
+                fill={gold}
+                fontSize={88}
+                fontWeight={750}
+              >
+                {n}
+              </text>
+              <text
+                x={138}
+                y={181}
+                dominantBaseline="central"
+                fill="white"
+                fontSize={22}
+              >
+                von 100 Punkten
+              </text>
+            </g>
+          </svg>
+        </div>
+      ) : (
+        <div
+          style={{
+            ...slab,
+            margin: "20px 0",
+            background: "linear-gradient(140deg,#493822,#201b13)",
+          }}
+        >
+          <div style={{ ...row, fontSize: 31, color: gold }}>
+            Dein Berg 2027
+            <Mountain size={58} />
+          </div>
+          <div style={{ marginTop: 18 }}>
+            Kein Neustart bei Verpassen · Einfach weiter
+          </div>
+        </div>
+      )}
+      <div style={{ ...slab, ...row }}>
+        <div
+          style={{
+            width: 61,
+            height: 80,
+            border: "4px solid #acd9ff",
+            borderTop: 0,
+            borderRadius: 12,
+            background:
+              "linear-gradient(to top,#339bff " + a * 95 + "%,transparent 0)",
+          }}
+        />
+        <div>
+          Wasser
+          <br />
+          <small style={{ color: "#91ccff" }}>
+            {Math.round(a * 8)} / 8 Gläser
+          </small>
+        </div>
+        <div
+          style={{
+            background: "#174e80",
+            borderRadius: 23,
+            padding: 14,
+            fontSize: 25,
+            transform: "scale(" + pulse(t % 32) + ")",
+          }}
+        >
+          + 1 Glas
+        </div>
+      </div>
+      <div style={{ ...slab, margin: "14px 0", fontSize: 27 + edit * 5 }}>
+        <div style={row}>
+          <Moon color={gold} />
+          Schlaf <span>{Math.round(4 + a * 4)} Std.</span>
+        </div>
+        <div
+          style={{
+            height: 9,
+            borderRadius: 9,
+            margin: "24px 0 10px",
+            background: "#595653",
+          }}
+        >
+          <div
+            style={{
+              height: 9,
+              borderRadius: 9,
+              background: gold,
+              width: a * (68 + edit * 18) + "%",
+            }}
+          >
+            <div
+              style={{
+                float: "right",
+                width: 30,
+                height: 30,
+                borderRadius: 30,
+                background: "white",
+                marginTop: -10,
+              }}
+            />
+          </div>
+        </div>
+      </div>
+      <div style={{ ...slab, fontSize: 26 + edit * 4 }}>
+        <strong style={{ color: gold }}>Nur diese 3 heute</strong>
+        {[
+          "30 Min. gehen",
+          "10 Seiten lesen",
+          edit > 0.4 ? "15 Min. Yoga" : "Frisch kochen",
+        ].map((x, i) => (
+          <div key={x} style={{ ...flex, marginTop: 12 }}>
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 10,
+                background: a > i * 0.3 + 0.25 ? gold : "#444",
+                display: "grid",
+                placeItems: "center",
+              }}
+            >
+              {a > i * 0.3 + 0.25 && <Check color="black" />}
+            </div>
+            {x}
+          </div>
+        ))}
+      </div>
+      {s === 3 && (
+        <div
+          style={{
+            ...slab,
+            ...row,
+            marginTop: 18,
+            transform: "scale(" + enter(t - 12) + ")",
+            fontSize: 25,
+          }}
+        >
+          Mach die Schrift größer &amp; bau noch Yoga ein {send}
+        </div>
+      )}
+    </div>
+  );
+}
+const plannerIcon = (
+  <div
+    style={{
+      background: "#151310",
+      color: gold,
+      borderRadius: 22,
+      padding: 10,
+    }}
+  >
+    <div
+      style={{
+        border: "5px solid",
+        borderRadius: 70,
+        width: 62,
+        height: 62,
+        display: "grid",
+        placeItems: "center",
+        fontSize: 21,
+      }}
+    >
+      2027
+    </div>
+  </div>
+);
+function ShareView({ t }: { t: number }) {
+  const home = enter(t - 132);
+  return (
+    <>
+      <Artifact s={4} t={t} />
       <div
         style={{
           position: "absolute",
-          top: 0,
-          bottom: 0,
-          left: scan + "%",
-          width: 6,
-          background: gold,
-          boxShadow: `0 0 8px 3px ${gold}, 0 0 52px 14px ${glowColor}`,
-          transform: "translateX(-50%)",
-        }}
-      />
-    </div>
-  );
-}
-
-function Prompt({ t }: { t: number }) {
-  const dictation = "Plane meinen Städtetrip Rom.";
-  const expanded =
-    "Erstelle einen 3-Tage-Reiseplan für Rom. Gruppiere die Ziele nach Vierteln und ergänze für jeden Tag einen Geheimtipp und eine Restaurantempfehlung.";
-  const text =
-    t < 54
-      ? dictation.slice(0, Math.ceil(dictation.length * p(t, 32)))
-      : expanded.slice(0, Math.ceil(expanded.length * p(t - 54, 76)));
-  return (
-    <div style={{ padding: "52px 40px 0" }}>
-      <div
-        style={{
-          ...row,
-          background: "#302d29",
-          border: "2px solid #846747",
-          borderRadius: 70,
-          padding: "22px 24px",
-          boxShadow: "0 14px 36px #0007",
-          fontSize: 29,
-          letterSpacing: -0.6,
+          inset: 0,
+          background: "#0006",
+          opacity: enter(t),
         }}
       >
         <div
           style={{
-            display: "flex",
-            background: "#652f29",
-            padding: 14,
-            borderRadius: 60,
+            ...slab,
+            position: "absolute",
+            bottom: 0,
+            width: "100%",
+            boxSizing: "border-box",
+            paddingBottom: 90,
+            background: "#29292dea",
+            backdropFilter: "blur(26px)",
+            transform: "translateY(" + 100 * (1 - enter(t - 6)) + "%)",
           }}
         >
-          <Mic size={36} color={gold} />
-        </div>
-        <div>
-          <span style={{ color: gold }}>Du sagst: </span>
-          {dictation}
-        </div>
-        <div style={{ ...row, gap: 6, height: 60 }}>
-          {repeat(11, (i) => (
-            <div
-              style={{
-                width: 6,
-                borderRadius: 6,
-                background: gold,
-                height:
-                  10 +
-                  42 *
-                    Math.abs(
-                      Math.sin(t * 0.16 + i * 0.87) * Math.sin(i * 0.32),
-                    ),
-              }}
-            />
-          ))}
-        </div>
-      </div>
-      <div
-        style={{
-          ...row,
-          width: "fit-content",
-          margin: "52px auto 32px",
-          background: "#232322",
-          borderRadius: 48,
-          padding: 7,
-          border: "1px solid #444",
-        }}
-      >
-        {[MessageSquare, BriefcaseBusiness, CodeXml].map((Icon, i) => (
-          <div
-            key={i}
-            style={{
-              ...row,
-              background: i ? "transparent" : "#464542",
-              padding: "14px 26px",
-              borderRadius: 40,
-              fontSize: 29,
-              color: i ? "#c7c5c0" : "white",
-            }}
-          >
-            <Icon size={31} />
-            {["Chat", "Cowork", "Code"][i]}
-          </div>
-        ))}
-      </div>
-      <div
-        style={{
-          background: "#30302e",
-          border: "2px solid #555551",
-          borderRadius: 38,
-          padding: 34,
-          height: 408,
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          boxShadow: "0 16px 38px #0005",
-        }}
-      >
-        <div
-          style={{
-            fontSize: 35,
-            lineHeight: 1.42,
-            fontWeight: 700,
-            letterSpacing: -0.5,
-            background: t >= 43 && t < 54 ? "#735337" : "transparent",
-          }}
-        >
-          {text}
-          <span style={{ color: gold, opacity: t % 30 < 19 ? 1 : 0 }}>|</span>
-        </div>
-        <div style={row}>
-          <Plus size={44} />
-          <div style={{ ...row, gap: 24 }}>
-            <div
-              style={{
-                ...row,
-                fontSize: 28,
-                background: "#3c3c39",
-                borderRadius: 34,
-                padding: "12px 19px",
-              }}
-            >
-              Opus 5.6 <ChevronDown size={29} />
-            </div>
-            <div
-              style={{
-                background: "#cf704d",
-                borderRadius: 20,
-                padding: 12,
-                display: "flex",
-              }}
-            >
-              <ArrowUp size={42} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-function Scene({ s }: { s: number }) {
-  const t = useCurrentFrame();
-  const desktop = s === 1 || s === 4;
-  const Content = [Apps, Settings, KeyboardDemo, Correction, Prompt][s];
-  const step = [
-    "",
-    "1. Quick Write einschalten",
-    "2. Rechte Taste halten & reden",
-    "3. Ähms & Fehler automatisch weg",
-    "4. Zuruf wird zum Profi-Prompt",
-  ][s];
-  return (
-    <>
-      {layer(
-        540,
-        463,
-        <>
           <div
             style={{
-              ...row,
-              borderBottom: "2px solid #444",
-              padding: "25px 38px",
-              fontSize: 26,
-              color: "#ccc",
+              width: 70,
+              height: 7,
+              borderRadius: 9,
+              background: "#666",
+              margin: "0 auto 32px",
             }}
-          >
-            <div style={row}>
-              {["#ff6258", "#ffbf31", "#28c940"].map((background) => (
-                <div
-                  key={background}
+          />
+          <div style={flex}>
+            {plannerIcon}
+            <div>
+              2027 Planer
+              <br />
+              <small style={{ color: "#ccc" }}>App-Link teilen</small>
+            </div>
+            <X style={{ marginLeft: "auto" }} />
+          </div>
+          <div style={{ ...row, margin: "40px 12px" }}>
+            {[
+              ["Nachrichten", MessageCircle, "#29bf52"],
+              ["Mail", Mail, blue],
+              ["Notizen", NotebookText, "#d39920"],
+            ].map(([label, Icon, color]) => (
+              <div
+                key={String(label)}
+                style={{ textAlign: "center", fontSize: 20 }}
+              >
+                <Icon
+                  size={48}
                   style={{
-                    width: 24,
-                    height: 24,
+                    display: "block",
+                    boxSizing: "content-box",
+                    padding: 16,
                     borderRadius: 20,
-                    background,
+                    background: String(color),
+                    margin: "0 auto 10px",
                   }}
                 />
-              ))}
-            </div>
-            {desktop && (
-              <div style={{ ...row, fontSize: 29 }}>{logo(37)} Claude</div>
-            )}
-            Fiktives Beispiel
-          </div>
-          {desktop ? (
-            <Content t={t} />
-          ) : (
-            <div style={{ padding: "20px 45px" }}>
-              <div style={{ ...row, marginBottom: 14, fontSize: 48 }}>
-                {
-                  [
-                    "Überall diktieren",
-                    "Quick Write",
-                    "Rechte Taste halten",
-                    "Automatische Korrektur",
-                    "Profi-Prompt",
-                  ][s]
-                }
-                <LottieBadge
-                  src={
-                    "lottie/" +
-                    [
-                      t < 45 ? "alert" : "sparkle",
-                      "click",
-                      "click",
-                      "check",
-                      "sparkle",
-                    ][s] +
-                    ".json"
-                  }
-                />
+                {String(label)}
               </div>
-              <Content t={t} />
+            ))}
+          </div>
+          <div style={{ ...slab, ...row, background: "#444" }}>
+            Kopieren
+            <Copy />
+          </div>
+          <div
+            style={{
+              ...slab,
+              ...row,
+              borderColor: gold,
+              boxShadow: "0 0 18px #f5d06140",
+              background: t > 108 ? "#275990" : "#444",
+              marginTop: 16,
+              fontSize: 28,
+            }}
+          >
+            <span>Zum Home-Bildschirm</span>
+            <div style={{ ...flex, gap: 5, color: gold }}>
+              <ArrowRight size={34} strokeWidth={3} />
+              <SquarePlus size={34} />
             </div>
-          )}
-        </>,
-        "scale(" + (1 + 0.012 * p(t, 250)) + ")",
-        {
-          width: 942,
-          height: 866,
-          background: desktop ? "#191919" : "#141414",
-          border: "2px solid #555",
-          borderRadius: 42,
-          boxShadow: "0 28px 72px #000b",
-          fontSize: 38,
-        },
+          </div>
+        </div>
+      </div>
+      {home > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "radial-gradient(ellipse at 92% 38%,#ffa178,#b04469 29%,transparent 30%),radial-gradient(ellipse at 0% 50%,#8889ee,#30386a 51%,#111936 52%)",
+            opacity: home,
+            padding: "115px 20px 0",
+          }}
+        >
+          <div style={row}>
+            {[
+              <CloudSun
+                size={56}
+                style={{
+                  background: blue,
+                  boxSizing: "content-box",
+                  padding: 14,
+                  borderRadius: 22,
+                }}
+              />,
+              <div
+                style={{
+                  background: "white",
+                  borderRadius: 22,
+                  textAlign: "center",
+                  width: 84,
+                  height: 84,
+                  color: "black",
+                  fontSize: 48,
+                }}
+              >
+                <div style={{ color: "red", fontSize: 18, paddingTop: 5 }}>
+                  FR
+                </div>
+                1
+              </div>,
+              <NotebookText
+                size={56}
+                style={{
+                  background: "linear-gradient(#ffce39 28%,white 28%)",
+                  boxSizing: "content-box",
+                  padding: 14,
+                  borderRadius: 22,
+                  color: "#888",
+                }}
+              />,
+              <div
+                style={{
+                  width: 84,
+                  height: 84,
+                  display: "grid",
+                  placeItems: "center",
+                  background: gold,
+                  color: "black",
+                  fontSize: 30,
+                  fontWeight: 900,
+                  borderRadius: 22,
+                  boxShadow: "0 0 30px #f5d061bc,inset 0 2px 3px #fff9",
+                  position: "relative",
+                }}
+              >
+                2027
+                <div
+                  style={{
+                    position: "absolute",
+                    right: -7,
+                    bottom: -7,
+                    background: "#0baf50",
+                    border: "3px solid white",
+                    borderRadius: 30,
+                    display: "grid",
+                    padding: 2,
+                  }}
+                >
+                  <Check size={24} strokeWidth={4} color="white" />
+                </div>
+              </div>,
+            ].map((icon, i) => (
+              <div
+                key={i}
+                style={{
+                  display: "grid",
+                  justifyItems: "center",
+                  gap: 10,
+                  fontSize: 19,
+                  transform:
+                    i === 3
+                      ? "scale(" + enter(t - 150) * pulse(t - 174) + ")"
+                      : "",
+                }}
+              >
+                {icon}
+                {["Wetter", "Kalender", "Notizen", "2027 Planer"][i]}
+              </div>
+            ))}
+          </div>
+          <div
+            style={{
+              ...row,
+              position: "absolute",
+              bottom: 46,
+              left: 20,
+              right: 20,
+              padding: 22,
+              background: "#ffffff35",
+              borderRadius: 44,
+            }}
+          >
+            {[Phone, Compass, MessageCircle, Music].map((Icon, i) => (
+              <Icon
+                key={i}
+                size={47}
+                style={{
+                  boxSizing: "content-box",
+                  padding: 16,
+                  background: ["#21ca54", blue, "#21ca54", "#ff3858"][i],
+                  borderRadius: 21,
+                }}
+              />
+            ))}
+          </div>
+        </div>
       )}
-      {step && layer(540, 1002, pill(step, s % 2 ? gold : "white"))}
     </>
+  );
+}
+function Scene({ s: shot }: { s: number }) {
+  const s = shots[shot];
+  const t =
+    (useCurrentFrame() * animationLengths[shot]) /
+    (timeline[shot + 2] - timeline[shot + 1]);
+  return layer(
+    540,
+    540,
+    <StudioPhone>
+      {" "}
+      {s < 2 ? (
+        <Chat s={s} t={t} />
+      ) : s === 4 ? (
+        <ShareView t={t} />
+      ) : (
+        <Artifact s={s} t={t} />
+      )}
+    </StudioPhone>,
   );
 }
 export function LiveVisualStage({
@@ -1132,12 +1061,23 @@ export function LiveVisualStage({
       style={{
         position: "absolute",
         inset: "240px 0 600px",
-        overflow: "hidden",
+        overflow: "visible",
       }}
     >
+      {frame > 0 &&
+        frame < outroStart &&
+        layer(540, 1107, "Fiktives Beispiel", "", {
+          fontSize: 23,
+          fontWeight: 700,
+          color: "#d6cdb9",
+          border: "1px solid #f5d06145",
+          borderRadius: 30,
+          background: "#19160f",
+          padding: "6px 21px",
+        })}
       {!frame ? (
         <Hero />
-      ) : frame >= timeline[6] ? (
+      ) : frame >= outroStart ? (
         <>
           {layer(540, 72, mark(data.outroTitle), "", { fontSize: 49 })}
           <Cards hero={false} CardIcon={CardIcon} />
@@ -1145,7 +1085,7 @@ export function LiveVisualStage({
       ) : (
         <Sequence from={1}>
           <TransitionSeries>
-            {timeline.slice(1, 6).flatMap((start, s) => [
+            {timeline.slice(1, -1).flatMap((start, s) => [
               s > 0 ? (
                 <TransitionSeries.Transition
                   key={"cut" + s}
@@ -1155,7 +1095,9 @@ export function LiveVisualStage({
               ) : null,
               <TransitionSeries.Sequence
                 key={s}
-                durationInFrames={timeline[s + 2] - start + (s === 4 ? 0 : 10)}
+                durationInFrames={
+                  timeline[s + 2] - start + (s === shots.length - 1 ? 0 : 10)
+                }
               >
                 <Scene s={s} />
               </TransitionSeries.Sequence>,
