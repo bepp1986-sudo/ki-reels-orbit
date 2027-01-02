@@ -1,0 +1,1049 @@
+{
+  "samples": 2489472,
+  "sampleRate": 44100,
+  "words": [
+    {
+      "id": 1,
+      "text": "Ich",
+      "startMs": 0,
+      "endMs": 160,
+      "page": 1
+    },
+    {
+      "id": 2,
+      "text": "habe",
+      "startMs": 160,
+      "endMs": 340,
+      "page": 1
+    },
+    {
+      "id": 3,
+      "text": "Claude",
+      "startMs": 340,
+      "endMs": 740,
+      "page": 1
+    },
+    {
+      "id": 4,
+      "text": "gesagt,",
+      "startMs": 740,
+      "endMs": 1040,
+      "page": 1
+    },
+    {
+      "id": 5,
+      "text": "was",
+      "startMs": 1240,
+      "endMs": 1320,
+      "page": 5
+    },
+    {
+      "id": 6,
+      "text": "ich",
+      "startMs": 1320,
+      "endMs": 1460,
+      "page": 5
+    },
+    {
+      "id": 7,
+      "text": "2027",
+      "startMs": 1460,
+      "endMs": 2740,
+      "page": 5
+    },
+    {
+      "id": 8,
+      "text": "erreichen",
+      "startMs": 2740,
+      "endMs": 3260,
+      "page": 5
+    },
+    {
+      "id": 9,
+      "text": "will.",
+      "startMs": 3260,
+      "endMs": 3600,
+      "page": 5
+    },
+    {
+      "id": 10,
+      "text": "Und",
+      "startMs": 3960,
+      "endMs": 4100,
+      "page": 10
+    },
+    {
+      "id": 11,
+      "text": "das",
+      "startMs": 4100,
+      "endMs": 4400,
+      "page": 10
+    },
+    {
+      "id": 12,
+      "text": "hier",
+      "startMs": 4400,
+      "endMs": 4600,
+      "page": 10
+    },
+    {
+      "id": 13,
+      "text": "hat",
+      "startMs": 4600,
+      "endMs": 4800,
+      "page": 10
+    },
+    {
+      "id": 14,
+      "text": "es",
+      "startMs": 4800,
+      "endMs": 4940,
+      "page": 10
+    },
+    {
+      "id": 15,
+      "text": "mir",
+      "startMs": 4940,
+      "endMs": 5080,
+      "page": 10
+    },
+    {
+      "id": 16,
+      "text": "gebaut.",
+      "startMs": 5080,
+      "endMs": 5440,
+      "page": 10
+    },
+    {
+      "id": 17,
+      "text": "Meinen",
+      "startMs": 5860,
+      "endMs": 6060,
+      "page": 17
+    },
+    {
+      "id": 18,
+      "text": "eigenen",
+      "startMs": 6060,
+      "endMs": 6580,
+      "page": 17
+    },
+    {
+      "id": 19,
+      "text": "interaktiven",
+      "startMs": 6580,
+      "endMs": 7520,
+      "page": 19
+    },
+    {
+      "id": 20,
+      "text": "Jahresplaner",
+      "startMs": 7520,
+      "endMs": 8360,
+      "page": 19
+    },
+    {
+      "id": 21,
+      "text": "mit",
+      "startMs": 8360,
+      "endMs": 8520,
+      "page": 21
+    },
+    {
+      "id": 22,
+      "text": "Punkten",
+      "startMs": 8520,
+      "endMs": 9020,
+      "page": 21
+    },
+    {
+      "id": 23,
+      "text": "von",
+      "startMs": 9020,
+      "endMs": 9200,
+      "page": 21
+    },
+    {
+      "id": 24,
+      "text": "0",
+      "startMs": 9200,
+      "endMs": 9540,
+      "page": 24
+    },
+    {
+      "id": 25,
+      "text": "bis",
+      "startMs": 9540,
+      "endMs": 9740,
+      "page": 24
+    },
+    {
+      "id": 26,
+      "text": "100.",
+      "startMs": 9740,
+      "endMs": 10180,
+      "page": 24
+    },
+    {
+      "id": 27,
+      "text": "Und",
+      "startMs": 10760,
+      "endMs": 10880,
+      "page": 27
+    },
+    {
+      "id": 28,
+      "text": "das",
+      "startMs": 10880,
+      "endMs": 11060,
+      "page": 27
+    },
+    {
+      "id": 29,
+      "text": "Beste?",
+      "startMs": 11060,
+      "endMs": 11420,
+      "page": 27
+    },
+    {
+      "id": 30,
+      "text": "Den",
+      "startMs": 11740,
+      "endMs": 11800,
+      "page": 30
+    },
+    {
+      "id": 31,
+      "text": "kannst",
+      "startMs": 11800,
+      "endMs": 12000,
+      "page": 30
+    },
+    {
+      "id": 32,
+      "text": "du",
+      "startMs": 12000,
+      "endMs": 12200,
+      "page": 30
+    },
+    {
+      "id": 33,
+      "text": "dir",
+      "startMs": 12200,
+      "endMs": 12300,
+      "page": 30
+    },
+    {
+      "id": 34,
+      "text": "in",
+      "startMs": 12300,
+      "endMs": 12460,
+      "page": 30
+    },
+    {
+      "id": 35,
+      "text": "zwei",
+      "startMs": 12460,
+      "endMs": 12780,
+      "page": 35
+    },
+    {
+      "id": 36,
+      "text": "Minuten",
+      "startMs": 12780,
+      "endMs": 13160,
+      "page": 35
+    },
+    {
+      "id": 37,
+      "text": "komplett",
+      "startMs": 13160,
+      "endMs": 13820,
+      "page": 37
+    },
+    {
+      "id": 38,
+      "text": "kostenlos",
+      "startMs": 13820,
+      "endMs": 14560,
+      "page": 37
+    },
+    {
+      "id": 39,
+      "text": "selber",
+      "startMs": 14560,
+      "endMs": 14880,
+      "page": 37
+    },
+    {
+      "id": 40,
+      "text": "bauen.",
+      "startMs": 14880,
+      "endMs": 15220,
+      "page": 37
+    },
+    {
+      "id": 41,
+      "text": "Mit",
+      "startMs": 15480,
+      "endMs": 15600,
+      "page": 41
+    },
+    {
+      "id": 42,
+      "text": "einem",
+      "startMs": 15600,
+      "endMs": 15840,
+      "page": 41
+    },
+    {
+      "id": 43,
+      "text": "einzigen",
+      "startMs": 15840,
+      "endMs": 16400,
+      "page": 41
+    },
+    {
+      "id": 44,
+      "text": "Prompt.",
+      "startMs": 16400,
+      "endMs": 16880,
+      "page": 41
+    },
+    {
+      "id": 45,
+      "text": "Du",
+      "startMs": 17300,
+      "endMs": 17400,
+      "page": 45
+    },
+    {
+      "id": 46,
+      "text": "öffnest",
+      "startMs": 17400,
+      "endMs": 17740,
+      "page": 45
+    },
+    {
+      "id": 47,
+      "text": "Claude,",
+      "startMs": 17740,
+      "endMs": 18240,
+      "page": 45
+    },
+    {
+      "id": 48,
+      "text": "fügst",
+      "startMs": 18520,
+      "endMs": 18780,
+      "page": 48
+    },
+    {
+      "id": 49,
+      "text": "den",
+      "startMs": 18780,
+      "endMs": 18860,
+      "page": 48
+    },
+    {
+      "id": 50,
+      "text": "Befehl",
+      "startMs": 18860,
+      "endMs": 19280,
+      "page": 48
+    },
+    {
+      "id": 51,
+      "text": "ein",
+      "startMs": 19280,
+      "endMs": 19540,
+      "page": 48
+    },
+    {
+      "id": 52,
+      "text": "und",
+      "startMs": 19540,
+      "endMs": 19860,
+      "page": 52
+    },
+    {
+      "id": 53,
+      "text": "die",
+      "startMs": 19860,
+      "endMs": 20020,
+      "page": 52
+    },
+    {
+      "id": 54,
+      "text": "KI",
+      "startMs": 20020,
+      "endMs": 20280,
+      "page": 52
+    },
+    {
+      "id": 55,
+      "text": "stellt",
+      "startMs": 20280,
+      "endMs": 20620,
+      "page": 55
+    },
+    {
+      "id": 56,
+      "text": "dir",
+      "startMs": 20620,
+      "endMs": 20760,
+      "page": 55
+    },
+    {
+      "id": 57,
+      "text": "vorher",
+      "startMs": 20760,
+      "endMs": 21040,
+      "page": 55
+    },
+    {
+      "id": 58,
+      "text": "fünf",
+      "startMs": 21040,
+      "endMs": 21420,
+      "page": 58
+    },
+    {
+      "id": 59,
+      "text": "kurze",
+      "startMs": 21420,
+      "endMs": 21880,
+      "page": 58
+    },
+    {
+      "id": 60,
+      "text": "Fragen.",
+      "startMs": 21880,
+      "endMs": 22260,
+      "page": 58
+    },
+    {
+      "id": 61,
+      "text": "Was",
+      "startMs": 22660,
+      "endMs": 22840,
+      "page": 61
+    },
+    {
+      "id": 62,
+      "text": "soll",
+      "startMs": 22840,
+      "endMs": 23080,
+      "page": 61
+    },
+    {
+      "id": 63,
+      "text": "Ende",
+      "startMs": 23080,
+      "endMs": 23340,
+      "page": 61
+    },
+    {
+      "id": 64,
+      "text": "2027",
+      "startMs": 23340,
+      "endMs": 24720,
+      "page": 61
+    },
+    {
+      "id": 65,
+      "text": "anders",
+      "startMs": 24720,
+      "endMs": 25200,
+      "page": 65
+    },
+    {
+      "id": 66,
+      "text": "sein?",
+      "startMs": 25200,
+      "endMs": 25580,
+      "page": 65
+    },
+    {
+      "id": 67,
+      "text": "Was",
+      "startMs": 25940,
+      "endMs": 26120,
+      "page": 67
+    },
+    {
+      "id": 68,
+      "text": "hat",
+      "startMs": 26120,
+      "endMs": 26300,
+      "page": 67
+    },
+    {
+      "id": 69,
+      "text": "dich",
+      "startMs": 26300,
+      "endMs": 26440,
+      "page": 67
+    },
+    {
+      "id": 70,
+      "text": "bisher",
+      "startMs": 26440,
+      "endMs": 26680,
+      "page": 67
+    },
+    {
+      "id": 71,
+      "text": "aufgehalten?",
+      "startMs": 26680,
+      "endMs": 27340,
+      "page": 67
+    },
+    {
+      "id": 72,
+      "text": "Wie",
+      "startMs": 27720,
+      "endMs": 27880,
+      "page": 72
+    },
+    {
+      "id": 73,
+      "text": "viel",
+      "startMs": 27880,
+      "endMs": 28080,
+      "page": 72
+    },
+    {
+      "id": 74,
+      "text": "Zeit",
+      "startMs": 28080,
+      "endMs": 28400,
+      "page": 72
+    },
+    {
+      "id": 75,
+      "text": "hast",
+      "startMs": 28400,
+      "endMs": 28660,
+      "page": 75
+    },
+    {
+      "id": 76,
+      "text": "du",
+      "startMs": 28660,
+      "endMs": 28780,
+      "page": 75
+    },
+    {
+      "id": 77,
+      "text": "am",
+      "startMs": 28780,
+      "endMs": 28900,
+      "page": 75
+    },
+    {
+      "id": 78,
+      "text": "Tag?",
+      "startMs": 28900,
+      "endMs": 29160,
+      "page": 75
+    },
+    {
+      "id": 79,
+      "text": "Welche",
+      "startMs": 29580,
+      "endMs": 29940,
+      "page": 79
+    },
+    {
+      "id": 80,
+      "text": "Gewohnheiten",
+      "startMs": 29940,
+      "endMs": 30580,
+      "page": 79
+    },
+    {
+      "id": 81,
+      "text": "sind",
+      "startMs": 30580,
+      "endMs": 30820,
+      "page": 81
+    },
+    {
+      "id": 82,
+      "text": "dir",
+      "startMs": 30820,
+      "endMs": 30980,
+      "page": 81
+    },
+    {
+      "id": 83,
+      "text": "wichtig?",
+      "startMs": 30980,
+      "endMs": 31260,
+      "page": 81
+    },
+    {
+      "id": 84,
+      "text": "Und",
+      "startMs": 31780,
+      "endMs": 31840,
+      "page": 84
+    },
+    {
+      "id": 85,
+      "text": "wie",
+      "startMs": 31840,
+      "endMs": 32320,
+      "page": 84
+    },
+    {
+      "id": 86,
+      "text": "viel",
+      "startMs": 32320,
+      "endMs": 32560,
+      "page": 84
+    },
+    {
+      "id": 87,
+      "text": "Wasser",
+      "startMs": 32560,
+      "endMs": 32880,
+      "page": 87
+    },
+    {
+      "id": 88,
+      "text": "und",
+      "startMs": 32880,
+      "endMs": 33080,
+      "page": 87
+    },
+    {
+      "id": 89,
+      "text": "Schlaf",
+      "startMs": 33080,
+      "endMs": 33460,
+      "page": 87
+    },
+    {
+      "id": 90,
+      "text": "peilst",
+      "startMs": 33460,
+      "endMs": 33840,
+      "page": 90
+    },
+    {
+      "id": 91,
+      "text": "du",
+      "startMs": 33840,
+      "endMs": 33980,
+      "page": 90
+    },
+    {
+      "id": 92,
+      "text": "an?",
+      "startMs": 33980,
+      "endMs": 34120,
+      "page": 90
+    },
+    {
+      "id": 93,
+      "text": "Danach",
+      "startMs": 34520,
+      "endMs": 34940,
+      "page": 93
+    },
+    {
+      "id": 94,
+      "text": "baut",
+      "startMs": 34940,
+      "endMs": 35180,
+      "page": 93
+    },
+    {
+      "id": 95,
+      "text": "sie",
+      "startMs": 35180,
+      "endMs": 35340,
+      "page": 93
+    },
+    {
+      "id": 96,
+      "text": "dir",
+      "startMs": 35340,
+      "endMs": 35460,
+      "page": 93
+    },
+    {
+      "id": 97,
+      "text": "deinen",
+      "startMs": 35460,
+      "endMs": 35700,
+      "page": 97
+    },
+    {
+      "id": 98,
+      "text": "fertigen",
+      "startMs": 35700,
+      "endMs": 36280,
+      "page": 97
+    },
+    {
+      "id": 99,
+      "text": "Planer.",
+      "startMs": 36280,
+      "endMs": 36780,
+      "page": 97
+    },
+    {
+      "id": 100,
+      "text": "Mit",
+      "startMs": 36980,
+      "endMs": 37100,
+      "page": 100
+    },
+    {
+      "id": 101,
+      "text": "Wassertracker,",
+      "startMs": 37100,
+      "endMs": 37800,
+      "page": 100
+    },
+    {
+      "id": 102,
+      "text": "Schlafanzeige",
+      "startMs": 38100,
+      "endMs": 38900,
+      "page": 102
+    },
+    {
+      "id": 103,
+      "text": "und",
+      "startMs": 38900,
+      "endMs": 39180,
+      "page": 103
+    },
+    {
+      "id": 104,
+      "text": "maximal",
+      "startMs": 39180,
+      "endMs": 39660,
+      "page": 103
+    },
+    {
+      "id": 105,
+      "text": "drei",
+      "startMs": 39660,
+      "endMs": 40100,
+      "page": 105
+    },
+    {
+      "id": 106,
+      "text": "Aufgaben",
+      "startMs": 40100,
+      "endMs": 40740,
+      "page": 105
+    },
+    {
+      "id": 107,
+      "text": "pro",
+      "startMs": 40740,
+      "endMs": 40900,
+      "page": 105
+    },
+    {
+      "id": 108,
+      "text": "Tag",
+      "startMs": 40900,
+      "endMs": 41200,
+      "page": 105
+    },
+    {
+      "id": 109,
+      "text": "statt",
+      "startMs": 41200,
+      "endMs": 41400,
+      "page": 109
+    },
+    {
+      "id": 110,
+      "text": "20",
+      "startMs": 41400,
+      "endMs": 41920,
+      "page": 109
+    },
+    {
+      "id": 111,
+      "text": "To-dos.",
+      "startMs": 41920,
+      "endMs": 42340,
+      "page": 109
+    },
+    {
+      "id": 113,
+      "text": "Hast",
+      "startMs": 42740,
+      "endMs": 42880,
+      "page": 113
+    },
+    {
+      "id": 114,
+      "text": "du",
+      "startMs": 42880,
+      "endMs": 43040,
+      "page": 113
+    },
+    {
+      "id": 115,
+      "text": "mal",
+      "startMs": 43040,
+      "endMs": 43160,
+      "page": 113
+    },
+    {
+      "id": 116,
+      "text": "einen",
+      "startMs": 43160,
+      "endMs": 43360,
+      "page": 116
+    },
+    {
+      "id": 117,
+      "text": "Tag",
+      "startMs": 43360,
+      "endMs": 43540,
+      "page": 116
+    },
+    {
+      "id": 118,
+      "text": "verpasst,",
+      "startMs": 43540,
+      "endMs": 44160,
+      "page": 116
+    },
+    {
+      "id": 119,
+      "text": "machst",
+      "startMs": 44260,
+      "endMs": 44380,
+      "page": 119
+    },
+    {
+      "id": 120,
+      "text": "du",
+      "startMs": 44380,
+      "endMs": 44540,
+      "page": 119
+    },
+    {
+      "id": 121,
+      "text": "einfach",
+      "startMs": 44540,
+      "endMs": 44760,
+      "page": 119
+    },
+    {
+      "id": 122,
+      "text": "weiter,",
+      "startMs": 44760,
+      "endMs": 45160,
+      "page": 119
+    },
+    {
+      "id": 123,
+      "text": "ohne",
+      "startMs": 45400,
+      "endMs": 45600,
+      "page": 123
+    },
+    {
+      "id": 124,
+      "text": "bei",
+      "startMs": 45600,
+      "endMs": 45800,
+      "page": 123
+    },
+    {
+      "id": 125,
+      "text": "Null",
+      "startMs": 45800,
+      "endMs": 46080,
+      "page": 123
+    },
+    {
+      "id": 126,
+      "text": "anzufangen.",
+      "startMs": 46080,
+      "endMs": 46620,
+      "page": 123
+    },
+    {
+      "id": 127,
+      "text": "Und",
+      "startMs": 46880,
+      "endMs": 46980,
+      "page": 127
+    },
+    {
+      "id": 128,
+      "text": "legst",
+      "startMs": 46980,
+      "endMs": 47340,
+      "page": 127
+    },
+    {
+      "id": 129,
+      "text": "ihn",
+      "startMs": 47340,
+      "endMs": 47440,
+      "page": 127
+    },
+    {
+      "id": 130,
+      "text": "dir",
+      "startMs": 47440,
+      "endMs": 47600,
+      "page": 127
+    },
+    {
+      "id": 131,
+      "text": "wie",
+      "startMs": 47600,
+      "endMs": 47820,
+      "page": 131
+    },
+    {
+      "id": 132,
+      "text": "eine",
+      "startMs": 47820,
+      "endMs": 48120,
+      "page": 131
+    },
+    {
+      "id": 133,
+      "text": "echte",
+      "startMs": 48120,
+      "endMs": 48500,
+      "page": 131
+    },
+    {
+      "id": 134,
+      "text": "App",
+      "startMs": 48500,
+      "endMs": 48780,
+      "page": 131
+    },
+    {
+      "id": 135,
+      "text": "auf",
+      "startMs": 48780,
+      "endMs": 48960,
+      "page": 135
+    },
+    {
+      "id": 136,
+      "text": "deinen",
+      "startMs": 48960,
+      "endMs": 49160,
+      "page": 135
+    },
+    {
+      "id": 137,
+      "text": "Startbildschirm.",
+      "startMs": 49160,
+      "endMs": 49980,
+      "page": 135
+    },
+    {
+      "id": 138,
+      "text": "Kommentiere",
+      "startMs": 50240,
+      "endMs": 50760,
+      "page": 138
+    },
+    {
+      "id": 139,
+      "text": "2027",
+      "startMs": 50760,
+      "endMs": 52100,
+      "page": 138
+    },
+    {
+      "id": 140,
+      "text": "und",
+      "startMs": 52100,
+      "endMs": 52520,
+      "page": 140
+    },
+    {
+      "id": 141,
+      "text": "ich",
+      "startMs": 52520,
+      "endMs": 52740,
+      "page": 140
+    },
+    {
+      "id": 142,
+      "text": "schicke",
+      "startMs": 52740,
+      "endMs": 53040,
+      "page": 140
+    },
+    {
+      "id": 143,
+      "text": "dir",
+      "startMs": 53040,
+      "endMs": 53140,
+      "page": 140
+    },
+    {
+      "id": 144,
+      "text": "den",
+      "startMs": 53140,
+      "endMs": 53280,
+      "page": 144
+    },
+    {
+      "id": 145,
+      "text": "fertigen",
+      "startMs": 53280,
+      "endMs": 53780,
+      "page": 144
+    },
+    {
+      "id": 146,
+      "text": "Prompt",
+      "startMs": 53780,
+      "endMs": 54200,
+      "page": 144
+    },
+    {
+      "id": 147,
+      "text": "direkt",
+      "startMs": 54200,
+      "endMs": 54480,
+      "page": 147
+    },
+    {
+      "id": 148,
+      "text": "als",
+      "startMs": 54480,
+      "endMs": 54820,
+      "page": 147
+    },
+    {
+      "id": 149,
+      "text": "kostenlose",
+      "startMs": 54820,
+      "endMs": 55600,
+      "page": 149
+    },
+    {
+      "id": 150,
+      "text": "PDF.",
+      "startMs": 55600,
+      "endMs": 55920,
+      "page": 149
+    }
+  ]
+}

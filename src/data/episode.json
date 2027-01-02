@@ -13,10 +13,10 @@
       "description": "Baut die *klickbare* App"
     },
     {
-      "brand": "openai",
-      "icon": "",
-      "title": "ChatGPT Canvas",
-      "description": "Klappt *genauso* kostenlos"
+      "brand": "",
+      "icon": "euro-plus",
+      "title": "100 % kostenlos",
+      "description": "Kein *Programmieren* nötig"
     },
     {
       "brand": "",
@@ -32,7 +32,7 @@
     },
     {
       "brand": "",
-      "icon": "rakete-3d",
+      "icon": "senden",
       "title": "0–100 Punkte",
       "description": "Wasser, Schlaf & *Ziele*"
     },

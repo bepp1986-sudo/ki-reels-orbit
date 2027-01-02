@@ -61,7 +61,7 @@ export function OrbitReel() {
   return (
     <AbsoluteFill
       style={{
-        background: "radial-gradient(ellipse at 50% 42%,#1F1909,#090805 77%)",
+        background: "radial-gradient(ellipse at 50% 42%,#302511,#0B0B0D 72%)",
         color: "white",
         fontFamily: "Plus Jakarta Sans",
         fontWeight: 800,
@@ -81,18 +81,18 @@ export function OrbitReel() {
           position: "absolute",
           right: 20,
           bottom: 0,
-          width: 420,
-          height: 520,
+          width: 378,
+          height: 468,
           overflow: "hidden",
           pointerEvents: "none",
         }}
       >
-        {[1, pointStart].map((from, i) => (
+        {[0, pointStart].map((from, i) => (
           <Sequence
             key={from}
             from={from}
             durationInFrames={
-              i ? durationInFrames - pointStart : pointStart - 1
+              i ? durationInFrames - pointStart : pointStart
             }
             layout="none"
           >
